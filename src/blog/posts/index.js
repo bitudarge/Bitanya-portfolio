@@ -5,10 +5,9 @@ export const POSTS = [
   {
     slug: "thinking-without-ai",
     title: "What happens when the AI goes away?",
-    date: "2026-12-15",
     summary:
-      "My senior inquiry tested whether practicing with an AI assistant changes how well students reason once it is gone.",
-    cover: "/assets/blog/senior-inquiry/accuracy.png",
+      "My neuroscience SI: if you practice with AI and then lose it, can you still solve the problems on your own?",
+    cover: "/assets/blog/senior-inquiry/cover.jpg",
     Body: SeniorInquiry,
   },
 ];
