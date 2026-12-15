@@ -1,203 +1,180 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import styles from "./SeniorInquiryWidgets.module.css";
 
-const OPTIONS = ["A, C, B, D", "C, A, B, D", "A, B, C, D", "D, A, C, B"];
-const ANSWER = 0;
-
-export function PuzzleTry() {
-  const [choice, setChoice] = useState(null);
-  const solved = choice === ANSWER;
-
-  return (
-    <div className={styles.card}>
-      <p className={styles.puzzle}>
-        Place four students, A, B, C and D, in line from first to fourth. A is before C. C is
-        before B. D is immediately after B. Which order is correct?
-      </p>
-      <div className={styles.options}>
-        {OPTIONS.map((opt, i) => (
-          <button
-            key={opt}
-            type="button"
-            className={`${styles.option} ${choice === i ? (solved ? styles.right : styles.wrong) : ""}`}
-            onClick={() => setChoice(i)}
-            aria-pressed={choice === i}
-          >
-            {opt}
-          </button>
-        ))}
-      </div>
-      <p className={styles.feedback} aria-live="polite">
-        {choice === null
-          ? ""
-          : solved
-            ? "Correct. A comes before C, C before B, and D right after B."
-            : "Not quite. Try again."}
-      </p>
-    </div>
-  );
-}
-
-// Fires once when the element scrolls into view.
-function useInView() {
-  const ref = useRef(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setSeen(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.4 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return [ref, seen];
-}
-
-export function UptakeDots() {
-  const [ref, seen] = useInView();
-  return (
-    <div ref={ref} className={`${styles.card} ${seen ? styles.seen : ""}`}>
-      <div className={styles.dots} role="img" aria-label="19 students had the chatbot. 5 used it.">
-        {Array.from({ length: 19 }, (_, i) => (
-          <span
-            key={i}
-            className={`${styles.dot} ${i < 5 ? styles.dotUsed : ""}`}
-            style={{ transitionDelay: `${i * 40}ms` }}
-          />
-        ))}
-      </div>
-      <div className={styles.legend}>
-        <span>
-          <i className={`${styles.swatch} ${styles.dotUsed}`} /> Used the chatbot (5)
-        </span>
-        <span>
-          <i className={styles.swatch} /> Never opened it (14)
-        </span>
-      </div>
-    </div>
-  );
-}
-
-// Group means from the paper (percent correct). The AI group is only 5 people.
-const SERIES = [
-  { key: "ai", label: "Used AI", n: 5, practice: 63.3, final: 26.7, color: "#db2777" },
-  { key: "no", label: "Didn’t use AI", n: 35, practice: 89.5, final: 88.6, color: "#0891b2" },
+const CLUES = [
+  "Omar finished before Mira.",
+  "Pia finished immediately after Mira.",
+  "Noor finished before Omar.",
 ];
+const OPTIONS = [
+  "Omar, Noor, Mira, Pia",
+  "Noor, Omar, Pia, Mira",
+  "Noor, Mira, Omar, Pia",
+  "Noor, Omar, Mira, Pia",
+];
+const ANSWER = 3;
+const SOLUTION =
+  "Noor is before Omar, and Omar is before Mira, so the order starts Noor, Omar, Mira. Pia comes right after Mira, so Pia is last: Noor, Omar, Mira, Pia.";
 
-const W = 440;
-const H = 300;
-const PAD = { top: 20, right: 64, bottom: 40, left: 48 };
-const X = { practice: PAD.left + 44, final: W - PAD.right - 24 };
-const y = (v) => PAD.top + (1 - v / 100) * (H - PAD.top - PAD.bottom);
+// A working copy of one practice puzzle from the study site, AI panel included.
+export function StudyPage() {
+  const [choice, setChoice] = useState(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [aiSolved, setAiSolved] = useState(false);
 
-export function AccuracyChart() {
-  const [revealed, setRevealed] = useState(false);
-  const [hover, setHover] = useState(null);
-
-  const points = SERIES.flatMap((s) => [
-    { s, phase: "practice", label: "Practice", value: s.practice },
-    ...(revealed ? [{ s, phase: "final", label: "Final test", value: s.final }] : []),
-  ]);
+  const pick = (i) => {
+    setChoice(i);
+    setSubmitted(false);
+  };
 
   return (
-    <div className={styles.card}>
-      <div className={styles.chartTop}>
-        <div className={styles.legend}>
-          {SERIES.map((s) => (
-            <span key={s.key}>
-              <i className={styles.swatch} style={{ background: s.color, borderColor: s.color }} />
-              {s.label} (n = {s.n})
-            </span>
+    <div className={styles.study}>
+      <div className={styles.task}>
+        <p className={styles.prompt}>
+          Four runners - Mira, Noor, Omar, and Pia - finished a race one at a time. Use the clues
+          to put them in order from first to fourth. Choose the only order that satisfies every
+          clue.
+        </p>
+        <ul className={styles.clues}>
+          {CLUES.map((c) => (
+            <li key={c}>{c}</li>
           ))}
+        </ul>
+        <p className={styles.selectLabel}>Select one answer:</p>
+        <div className={styles.options} role="radiogroup">
+          {OPTIONS.map((opt, i) => {
+            const state = submitted && choice === i ? (i === ANSWER ? styles.right : styles.wrong) : "";
+            return (
+              <label key={opt} className={`${styles.option} ${state}`}>
+                <input type="radio" name="study-answer" checked={choice === i} onChange={() => pick(i)} />
+                {opt}
+              </label>
+            );
+          })}
         </div>
-        <button type="button" className={styles.reveal} onClick={() => setRevealed((r) => !r)}>
-          {revealed ? "Give the AI back" : "Take the AI away"}
-        </button>
+        <div className={styles.taskButtons}>
+          <button type="button" className={styles.skip} onClick={() => { setChoice(ANSWER); setSubmitted(true); }}>
+            Skip
+          </button>
+          <button type="button" className={styles.submit} disabled={choice === null} onClick={() => setSubmitted(true)}>
+            Submit Answer
+          </button>
+        </div>
+        <p className={styles.feedback} aria-live="polite">
+          {submitted ? (choice === ANSWER ? "Correct." : "Not quite. Try another order.") : ""}
+        </p>
       </div>
 
-      <div className={styles.chartWrap}>
-        <svg viewBox={`0 0 ${W} ${H}`} className={styles.chart} role="img"
-          aria-label="Accuracy from practice to final test. Used AI: 63% to 27%. Didn't use AI: 90% to 89%.">
-          {[0, 25, 50, 75, 100].map((t) => (
-            <g key={t}>
-              <line x1={PAD.left} x2={W - PAD.right + 10} y1={y(t)} y2={y(t)} className={styles.grid} />
-              <text x={PAD.left - 10} y={y(t)} className={styles.tick} textAnchor="end" dominantBaseline="middle">
-                {t}%
-              </text>
-            </g>
-          ))}
-          <text x={X.practice} y={H - 12} className={styles.axis} textAnchor="middle">Practice</text>
-          <text x={X.final} y={H - 12} className={styles.axis} textAnchor="middle">Final test (no AI)</text>
-
-          {SERIES.map((s) => (
-            <g key={s.key}>
-              <line
-                x1={X.practice} y1={y(s.practice)} x2={X.final} y2={y(s.final)}
-                stroke={s.color} pathLength="1"
-                className={`${styles.line} ${revealed ? styles.lineOn : ""}`}
-              />
-              <text
-                x={X.final + 14} y={y(s.final)} dominantBaseline="middle"
-                className={`${styles.endLabel} ${revealed ? styles.fadeOn : ""}`}
-              >
-                {Math.round(s.final)}%
-              </text>
-            </g>
-          ))}
-
-          {points.map((p) => (
-            <g key={p.s.key + p.phase}
-              tabIndex={0}
-              className={p.phase === "final" ? styles.finalPoint : undefined}
-              onMouseEnter={() => setHover(p)} onMouseLeave={() => setHover(null)}
-              onFocus={() => setHover(p)} onBlur={() => setHover(null)}
-              onClick={() => setHover(p)}>
-              <circle cx={X[p.phase]} cy={y(p.value)} r="18" fill="transparent" />
-              <circle cx={X[p.phase]} cy={y(p.value)} r="6" fill={p.s.color} className={styles.point} />
-            </g>
-          ))}
-        </svg>
-
-        {hover && (
-          <div
-            className={`${styles.tooltip} ${hover.phase === "practice" ? styles.tipLeft : styles.tipRight}`}
-            style={{ left: `${(X[hover.phase] / W) * 100}%`, top: `${(y(hover.value) / H) * 100}%` }}
-          >
-            <strong>{hover.s.label}</strong>
-            <span>{hover.label}: {hover.value.toFixed(1)}% correct</span>
-          </div>
-        )}
+      <div className={styles.ai}>
+        <div className={styles.aiHeader}>
+          <span className={styles.aiDot} /> AI assistant
+        </div>
+        <div className={styles.aiBody} aria-live="polite">
+          {aiSolved ? (
+            <p className={styles.aiMessage}>{SOLUTION}</p>
+          ) : (
+            <p className={styles.aiEmpty}>
+              Ask anything about this puzzle. For a full worked solution, use the button below.
+            </p>
+          )}
+        </div>
+        <div className={styles.aiActions}>
+          <button type="button" className={styles.solve} onClick={() => setAiSolved(true)}>
+            Ask AI to solve this puzzle
+          </button>
+        </div>
       </div>
     </div>
   );
 }
 
 const STEPS = [
-  ["Questionnaire", "26 questions on how much you rely on AI day to day (Wu et al., 2026)."],
+  ["Questionnaire", "26 questions on how much you rely on AI day to day."],
   ["Warm-up", "3 puzzles on your own, with the answers explained after."],
-  ["Practice", "6 puzzles. Half the students, picked at random, had a Gemini chatbot on the page they could use however they wanted. The other half had no AI."],
+  ["Practice", "6 puzzles. Half the students, picked at random, had the AI assistant. The other half didn't."],
   ["Final test", "A quick anxiety check, then 3 new puzzles with no AI for anyone."],
 ];
 
 export function StudySteps() {
   return (
     <ol className={styles.steps}>
-      {STEPS.map(([title, text], i) => (
-        <li key={title}>
-          <span className={styles.stepNum}>{i + 1}</span>
-          <div>
-            <strong>{title}</strong>
-            <p>{text}</p>
-          </div>
+      {STEPS.map(([title, text]) => (
+        <li key={title} className={styles.step}>
+          <strong>{title}</strong>
+          <span>{text}</span>
         </li>
       ))}
     </ol>
+  );
+}
+
+// Means from the paper; SE values read off the paper's Figure 1.
+const SERIES = [
+  { key: "ai", label: "Used AI", n: 5, color: "#db2777", marker: "square",
+    points: [{ v: 63.3, se: 17.7 }, { v: 26.7, se: 16.3 }] },
+  { key: "no", label: "Did not use AI", n: 35, color: "#0891b2", marker: "circle",
+    points: [{ v: 89.5, se: 2.7 }, { v: 88.6, se: 3.9 }] },
+];
+
+const W = 440;
+const H = 300;
+const PAD = { top: 16, right: 40, bottom: 40, left: 52 };
+const XS = [PAD.left + 50, W - PAD.right - 50];
+const y = (v) => PAD.top + (1 - v / 100) * (H - PAD.top - PAD.bottom);
+
+function Marker({ shape, x, cy, color }) {
+  return shape === "square" ? (
+    <rect x={x - 6} y={cy - 6} width="12" height="12" rx="2" fill={color} stroke="#fff" strokeWidth="2" />
+  ) : (
+    <circle cx={x} cy={cy} r="6.5" fill={color} stroke="#fff" strokeWidth="2" />
+  );
+}
+
+export function AccuracyFigure() {
+  return (
+    <figure className={styles.figure}>
+      <p className={styles.figTitle}>
+        <strong>Figure 1.</strong> Mean reasoning accuracy by actual AI use across task phases
+      </p>
+      <div className={styles.legend}>
+        {SERIES.map((s) => (
+          <span key={s.key}>
+            <i className={styles.swatch} style={{ background: s.color, borderRadius: s.marker === "square" ? 2 : "50%" }} />
+            {s.label} (n = {s.n})
+          </span>
+        ))}
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} className={styles.chart} role="img"
+        aria-label="Used AI: 63.3% in practice, 26.7% on the final test. Did not use AI: 89.5% in practice, 88.6% on the final test.">
+        {[0, 20, 40, 60, 80, 100].map((t) => (
+          <g key={t}>
+            <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} className={styles.grid} />
+            <text x={PAD.left - 10} y={y(t)} className={styles.tick} textAnchor="end" dominantBaseline="middle">{t}</text>
+          </g>
+        ))}
+        <text transform={`translate(14 ${(H - PAD.bottom + PAD.top) / 2}) rotate(-90)`} className={styles.tick} textAnchor="middle">
+          Mean accuracy (%)
+        </text>
+        <text x={XS[0]} y={H - 12} className={styles.axis} textAnchor="middle">Learning</text>
+        <text x={XS[1]} y={H - 12} className={styles.axis} textAnchor="middle">Final (unaided)</text>
+
+        {SERIES.map((s) => (
+          <g key={s.key}>
+            <line x1={XS[0]} y1={y(s.points[0].v)} x2={XS[1]} y2={y(s.points[1].v)} stroke={s.color} strokeWidth="2.5" />
+            {s.points.map((p, i) => (
+              <g key={i} stroke={s.color} strokeWidth="1.5">
+                <line x1={XS[i]} x2={XS[i]} y1={y(p.v + p.se)} y2={y(p.v - p.se)} />
+                <line x1={XS[i] - 6} x2={XS[i] + 6} y1={y(p.v + p.se)} y2={y(p.v + p.se)} />
+                <line x1={XS[i] - 6} x2={XS[i] + 6} y1={y(p.v - p.se)} y2={y(p.v - p.se)} />
+              </g>
+            ))}
+            {s.points.map((p, i) => (
+              <Marker key={i} shape={s.marker} x={XS[i]} cy={y(p.v)} color={s.color} />
+            ))}
+          </g>
+        ))}
+      </svg>
+      <figcaption>Error bars represent ±1 SE.</figcaption>
+    </figure>
   );
 }

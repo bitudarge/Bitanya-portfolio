@@ -63,7 +63,6 @@ function Post({ post }) {
         &larr; All posts
       </a>
       <h1 className={styles.postTitle}>{post.title}</h1>
-      <img className={styles.postCover} src={post.cover} alt="" />
       <div className={styles.prose}>
         <Body />
       </div>

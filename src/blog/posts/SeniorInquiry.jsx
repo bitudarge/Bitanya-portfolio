@@ -1,4 +1,4 @@
-import { AccuracyChart, PuzzleTry, StudySteps, UptakeDots } from "./SeniorInquiryWidgets.jsx";
+import { AccuracyFigure, StudyPage, StudySteps } from "./SeniorInquiryWidgets.jsx";
 
 const DIR = "/assets/blog/senior-inquiry";
 
@@ -11,6 +11,14 @@ export function SeniorInquiry() {
         while: if you practice with AI helping you and then it gets taken away, can you still do
         the work on your own?
       </p>
+      <figure>
+        <img
+          src={`${DIR}/cover.jpg`}
+          alt="Bitanya standing next to her poster, Thinking Without AI: The Effects of AI Assistance on Independent Reasoning."
+          width="1200"
+          height="1600"
+        />
+      </figure>
 
       <h2>Why I wanted to study this</h2>
       <p>
@@ -37,9 +45,10 @@ export function SeniorInquiry() {
       <h2>What I did</h2>
       <p>
         I built the study as a website so everyone got the exact same setup. 42 students signed
-        up and 40 finished. The task was logic puzzles. Here&rsquo;s one from the study. Try it:
+        up and 40 finished. The task was logic puzzles. This is what a practice puzzle looked like
+        for someone with the AI assistant. Try it:
       </p>
-      <PuzzleTry />
+      <StudyPage />
       <p>Each session went like this:</p>
       <StudySteps />
       <p>
@@ -47,25 +56,15 @@ export function SeniorInquiry() {
         the drop would be bigger for people who depend on AI more in everyday life, and that
         feeling anxious about losing the AI would be part of why.
       </p>
-      <figure>
-        <img
-          src={`${DIR}/presenting.jpg`}
-          alt="Bitanya pointing to her poster, Thinking Without AI: The Effects of AI Assistance on Independent Reasoning."
-          loading="lazy"
-          width="1200"
-          height="1600"
-        />
-      </figure>
 
       <h2>What I found</h2>
-      <p>The first surprise showed up before I ran any stats.</p>
-      <UptakeDots />
       <p>
-        <strong>Only 5 of the 19 students</strong> who had the chatbot actually used it. The
+        The first surprise showed up before I ran any stats.{" "}
+        <strong>Only 5 of the 19 students</strong> who had the AI assistant actually used it. The
         other 14 never touched it.
       </p>
-      <p>Then the accuracy. Take the AI away and see what happened on the final test.</p>
-      <AccuracyChart />
+      <p>Here&rsquo;s how accuracy changed from practice to the final test:</p>
+      <AccuracyFigure />
       <p>
         The five students who used AI went from about <strong>63% correct</strong> during practice
         to about <strong>27%</strong> on the final test. Everyone else stayed around 89 to 90%.
