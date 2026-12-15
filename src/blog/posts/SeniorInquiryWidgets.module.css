@@ -1,0 +1,316 @@
+@import "../../vars.css";
+
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 1.6em;
+  box-shadow: 0 18px 40px -28px rgba(var(--color-accent-rgb), 0.55);
+}
+
+/* Puzzle */
+.puzzle {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin-bottom: 18px !important;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.option {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgb(219 39 119 / 0.25);
+  background: #fff;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.right {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.wrong {
+  border-color: rgb(0 0 0 / 0.25);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.feedback {
+  min-height: 1.6em;
+  margin: 14px 0 0 !important;
+  font-weight: 600;
+  color: var(--blog-accent-ink);
+}
+
+/* 19-dot uptake graphic */
+.dots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 28px);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgb(0 0 0 / 0.18);
+  background: #fff;
+  transform: scale(0.4);
+  opacity: 0;
+  transition: transform 260ms ease-out, opacity 260ms ease-out, background-color 260ms ease-out;
+}
+
+.seen .dot {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.dot.dotUsed,
+.swatch.dotUsed {
+  border-color: var(--color-accent);
+}
+
+.seen .dot.dotUsed,
+.swatch.dotUsed {
+  background: var(--color-accent);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgb(0 0 0 / 0.18);
+  background: #fff;
+}
+
+/* Accuracy chart */
+.chartTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.reveal {
+  min-height: 44px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 12px 24px -14px rgba(var(--color-accent-rgb), 0.8);
+}
+
+.chartWrap {
+  position: relative;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart g:focus {
+  outline: none;
+}
+
+.chart g:focus-visible .point {
+  stroke: var(--color-text);
+  stroke-width: 2;
+}
+
+.grid {
+  stroke: rgb(0 0 0 / 0.08);
+  stroke-width: 1;
+}
+
+.tick,
+.axis {
+  font-family: var(--font-body);
+  font-size: 15px;
+  fill: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.axis {
+  font-weight: 600;
+  fill: var(--color-text);
+}
+
+.line {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 700ms ease-out;
+}
+
+.lineOn {
+  stroke-dashoffset: 0;
+}
+
+.point {
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.finalPoint {
+  animation: fadeIn 250ms ease-out 600ms both;
+}
+
+.endLabel {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+
+.fadeOn {
+  opacity: 1;
+  transition-delay: 600ms;
+}
+
+.tooltip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 14px));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--color-text);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Anchor the tooltip inward so it never runs off the card on phones. */
+.tipLeft {
+  transform: translate(-24px, calc(-100% - 14px));
+}
+
+.tipRight {
+  transform: translate(calc(-100% + 24px), calc(-100% - 14px));
+}
+
+.tooltip strong {
+  color: #fff !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Study steps */
+.steps {
+  list-style: none;
+  padding: 0 !important;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 1.6em;
+}
+
+.steps li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin: 0 !important;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.steps p {
+  margin: 4px 0 0 !important;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.steps strong {
+  color: var(--color-text) !important;
+}
+
+.stepNum {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .line,
+  .endLabel,
+  .option {
+    transition: none;
+  }
+  .finalPoint {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 18px;
+  }
+  .options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: hover) {
+  .option:hover {
+    border-color: var(--color-accent);
+  }
+}

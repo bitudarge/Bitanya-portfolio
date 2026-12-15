@@ -2,13 +2,6 @@ import { useEffect } from "react";
 import styles from "./Blog.module.css";
 import { POSTS } from "./posts";
 
-const formatDate = (iso) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-
 // One page serves both /blog and /blog/<slug> (see the rewrites in
 // vercel.json and vite.config.js), so the path decides what to render.
 function currentSlug() {
@@ -51,9 +44,6 @@ function PostList() {
             <a className={styles.card} href={`/blog/${p.slug}`}>
               <img className={styles.cardImage} src={p.cover} alt="" loading="lazy" />
               <div>
-                <time className={styles.date} dateTime={p.date}>
-                  {formatDate(p.date)}
-                </time>
                 <h2 className={styles.cardTitle}>{p.title}</h2>
                 <p className={styles.cardSummary}>{p.summary}</p>
               </div>
@@ -72,10 +62,8 @@ function Post({ post }) {
       <a className={styles.back} href="/blog">
         &larr; All posts
       </a>
-      <time className={styles.date} dateTime={post.date}>
-        {formatDate(post.date)}
-      </time>
       <h1 className={styles.postTitle}>{post.title}</h1>
+      <img className={styles.postCover} src={post.cover} alt="" />
       <div className={styles.prose}>
         <Body />
       </div>
