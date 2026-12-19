@@ -28,16 +28,20 @@ export const ProjectCard = ({
   return (
     <motion.div
       className={styles.container}
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 36 }}
-      // Entrance delay lives on the entrance only - before, it also delayed
-      // every hover lift, which is what made the grid feel laggy/choppy.
-      whileInView={{
-        opacity: 1,
-        y: 0,
-        transition: {
-          duration: prefersReducedMotion ? 0 : 0.8,
-          delay: prefersReducedMotion ? 0 : index * 0.1,
-          ease: [0.22, 1, 0.36, 1],
+      initial={prefersReducedMotion ? false : "hidden"}
+      whileInView="shown"
+      variants={{
+        hidden: { opacity: 0, y: 36 },
+        // Entrance delay lives on the entrance only - before, it also delayed
+        // every hover lift, which is what made the grid feel laggy/choppy.
+        shown: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: prefersReducedMotion ? 0 : 0.8,
+            delay: prefersReducedMotion ? 0 : index * 0.1,
+            ease: [0.22, 1, 0.36, 1],
+          },
         },
       }}
       viewport={{ once: true, amount: 0.15 }}
@@ -49,12 +53,15 @@ export const ProjectCard = ({
       {imageSrc ? (
         <motion.div
           className={styles.imageWrap}
-          initial={prefersReducedMotion ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
-          whileInView={{
-            clipPath: "inset(0% 0% 0% 0%)",
-            transition: { duration: 0.9, delay: 0.15 + index * 0.1, ease: [0.22, 1, 0.36, 1] },
+          // Wipes in on the card's own in-view trigger: a fully clipped
+          // element never counts as visible, so it can't trigger itself.
+          variants={{
+            hidden: { clipPath: "inset(100% 0% 0% 0%)" },
+            shown: {
+              clipPath: "inset(0% 0% 0% 0%)",
+              transition: { duration: 0.9, delay: 0.15 + index * 0.1, ease: [0.22, 1, 0.36, 1] },
+            },
           }}
-          viewport={{ once: true, amount: 0.3 }}
         >
           <img
             src={getImageUrl(imageSrc)}
