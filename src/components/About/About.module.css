@@ -1,80 +1,72 @@
 @import "../../vars.css";
 
 .container {
-  padding: 96px 10%;
-  color: var(--color-text);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: clamp(24px, 5vw, 80px);
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(72px, 12vh, 140px) var(--page-x);
+  border-top: 1px solid var(--color-border);
 }
 
 .title {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(2rem, 4vw, 3rem);
-  margin-bottom: 28px;
+  line-height: 1.1;
 }
 
 .lede {
-  font-family: var(--font-body);
-  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  line-height: 1.7;
-  color: var(--color-text-muted);
-  max-width: 68ch;
-  margin-bottom: 24px;
-}
-
-.meta {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
-  margin: -8px 0 24px;
-}
-
-.techBlock {
-  margin-top: 48px;
-  max-width: 68ch;
-}
-
-.techHeading {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-  color: var(--color-text);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  max-width: 30ch;
+  margin-bottom: 32px;
+}
+
+.para {
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.75;
+  color: var(--color-text-muted);
+  max-width: 60ch;
   margin-bottom: 20px;
 }
 
-.techGrid {
+.num {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.tools {
+  margin-top: 48px;
+}
+
+.toolsHeading {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin-bottom: 14px;
+}
+
+.toolList {
   list-style: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-}
-
-.techItem {
-  display: flex;
-  align-items: center;
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 600;
+  gap: 8px 0;
+  max-width: 60ch;
   color: var(--color-text-muted);
-  background: rgba(var(--color-surface-rgb), 0.55);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  padding: 10px 20px;
-  transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
 }
 
-.techItem:hover {
-  border-color: var(--color-text-muted);
-  box-shadow: 0 12px 22px -10px rgba(var(--shadow-color), 0.16);
-  transform: translateY(-3px);
+.toolList li:not(:last-child)::after {
+  content: "·";
+  margin: 0 12px;
+  color: rgba(var(--shadow-color), 0.3);
 }
 
-@media (max-width: 720px) {
+@media (max-width: 830px) {
   .container {
-    padding: 72px 8%;
+    grid-template-columns: 1fr;
   }
 }

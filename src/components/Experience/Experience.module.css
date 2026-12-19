@@ -1,144 +1,84 @@
 @import "../../vars.css";
 
 .container {
-  padding: 96px 10% 0;
-  color: var(--color-text);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: clamp(24px, 5vw, 80px);
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(72px, 12vh, 140px) var(--page-x);
+  border-top: 1px solid var(--color-border);
 }
 
 .title {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(2rem, 4vw, 3rem);
-  margin-bottom: 48px;
-  text-align: center;
+  line-height: 1.1;
 }
 
-/* Shared step content */
-.role {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-  color: var(--color-text);
-  padding-right: 96px;
+.list {
+  list-style: none;
+  display: grid;
+  gap: clamp(40px, 6vh, 64px);
 }
 
-.org {
-  display: block;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--color-accent);
-  margin: 4px 0 20px;
+.item {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 24px;
 }
 
 .range {
-  position: absolute;
-  top: 0;
-  right: 0;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
+  padding-top: 0.45em;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
-  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.role {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.org {
+  color: var(--color-accent);
+  font-weight: 500;
+  margin: 4px 0 14px;
 }
 
 .summary {
-  font-family: var(--font-body);
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--color-text-muted);
-  margin-bottom: 20px;
-  max-width: 46ch;
+  max-width: 58ch;
 }
 
 .bullets {
-  margin: 0;
-  padding-left: 18px;
+  margin-top: 10px;
+  padding-left: 1.1em;
   color: var(--color-text-muted);
-  font-family: var(--font-body);
-  line-height: 1.6;
-}
-.bullets li {
-  margin: 6px 0;
+  line-height: 1.7;
+  max-width: 58ch;
 }
 
-/* One shared container for every sticky card, so cards stay stuck and
-   pile up instead of each scrolling away on its own. The bottom padding
-   is how long the finished pile holds before scrolling off. */
-.stackedList {
-  --card-h: 300px;
-  max-width: 820px;
-  margin: 0 auto;
-  padding-bottom: 12vh;
+.bullets li + li {
+  margin-top: 4px;
 }
 
-/* Scroll each card gets on its own before the next slides over it; the
-   one after the last card is how long the finished pile holds. */
-.pileGap {
-  height: 45vh;
-}
-
-/* Each card sticks centered on screen, a little lower than the last
-   (--peek), so earlier cards' top edges stay visible. */
-.stickyWrap {
-  position: sticky;
-  top: calc(50vh - var(--card-h) / 2 + var(--i) * var(--peek));
-  /* Evens out every wrapper's bottom edge so the whole pile lets go at the
-     same moment, instead of the lowest (last) card being pushed up first. */
-  padding-bottom: calc((var(--n) - 1 - var(--i)) * var(--peek));
-  pointer-events: none;
-}
-
-.stackedCard {
-  pointer-events: auto;
-}
-
-.stackedCard {
-  position: relative;
-  min-height: var(--card-h);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 -8px 24px -12px rgba(var(--shadow-color), 0.12),
-    0 24px 48px -24px rgba(var(--shadow-color), 0.22);
-  transform-origin: top center;
-  will-change: transform;
+@media (max-width: 830px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 560px) {
-  .stackedList {
-    --card-h: 420px;
+  .item {
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stickyWrap {
-    position: relative;
-    top: 0;
-    padding-bottom: 0;
-  }
-  .pileGap {
-    height: 24px;
-  }
-}
-
-.stackedCard .range {
-  top: 32px;
-  right: 32px;
-}
-
-@media (max-width: 560px) {
-  .role {
-    padding-right: 0;
-  }
-  .stackedCard .range {
-    position: static;
-    display: block;
-    margin: 4px 0 20px;
-  }
-  .stackedCard .org {
-    margin-bottom: 4px;
+  .range {
+    padding-top: 0;
   }
 }
