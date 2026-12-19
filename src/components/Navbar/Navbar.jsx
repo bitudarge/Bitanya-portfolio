@@ -51,6 +51,7 @@ export const Navbar = () => {
       <a className={styles.title} href="#home">
         Bitanya
       </a>
+      <div className={styles.progress} aria-hidden="true" />
       <div className={styles.menu}>
         <button
           type="button"
