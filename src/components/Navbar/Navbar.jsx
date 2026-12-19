@@ -11,14 +11,12 @@ const SECTIONS = [
 export const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
-  // Transparent over the hero video, then a frosted solid bar once About
-  // starts sliding under it (so text never collides with the nav links).
+  // Gains a hairline once the page scrolls, so content never runs into
+  // the links without a visible edge.
   const [solid, setSolid] = useState(false);
 
   useEffect(() => {
-    const about = document.getElementById("about");
-    if (!about) return;
-    const onScroll = () => setSolid(about.getBoundingClientRect().top <= 120);
+    const onScroll = () => setSolid(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -49,9 +47,8 @@ export const Navbar = () => {
   return (
     <nav className={`${styles.navbar} ${solid || menuOpen ? styles.solid : ""}`}>
       <a className={styles.title} href="#home">
-        Bitanya
+        Bitanya Darge
       </a>
-      <div className={styles.progress} aria-hidden="true" />
       <div className={styles.menu}>
         <button
           type="button"

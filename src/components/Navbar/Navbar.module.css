@@ -1,8 +1,6 @@
 @import "../../vars.css";
 
 .navbar {
-  /* Fixed (not sticky) so it floats over the hero video instead of
-     reserving its own strip above it. */
   position: fixed;
   top: 0;
   left: 0;
@@ -10,29 +8,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 10%;
+  padding: 22px var(--page-x);
   z-index: 10;
   background: rgba(var(--color-bg-rgb), 0);
   border-bottom: 1px solid transparent;
-  font-family: var(--font-body);
-  transition: background-color 350ms ease, box-shadow 350ms ease, border-color 350ms ease,
-    padding 350ms ease;
+  transition: background-color 250ms ease-out, border-color 250ms ease-out, padding 250ms ease-out;
 }
 
 .solid {
-  background: rgba(var(--color-bg-rgb), 0.86);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  background: rgba(var(--color-bg-rgb), 0.97);
   border-bottom-color: var(--color-border);
-  box-shadow: 0 8px 24px -18px rgba(var(--shadow-color), 0.35);
   padding-top: 14px;
   padding-bottom: 14px;
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 600;
+  font-size: 1.35rem;
+  font-weight: 500;
   text-decoration: none;
   color: var(--color-text);
 }
@@ -43,7 +36,10 @@
   border: none;
   color: var(--color-text);
   cursor: pointer;
-  padding: 4px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
 }
 
 .menu {
@@ -57,102 +53,50 @@
 }
 
 .menuItems a {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 450;
   color: var(--color-text-muted);
   text-decoration: none;
-  position: relative;
-  transition: color 160ms ease;
+  padding: 10px 0;
+  transition: color 160ms ease-out;
 }
 
-.menuItems a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -6px;
-  height: 2px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 200ms ease;
-}
-
-.menuItems a:hover,
 .menuItems a.active {
   color: var(--color-text);
 }
 
-.menuItems a:hover::after,
-.menuItems a.active::after {
-  transform: scaleX(1);
+@media (hover: hover) {
+  .menuItems a:hover {
+    color: var(--color-text);
+  }
 }
 
 @media screen and (max-width: 830px) {
-  .navbar {
-    padding: 16px 8%;
-  }
-
   .menu {
     position: relative;
   }
 
   .menuBtn {
-    display: block;
+    display: flex;
   }
 
   .menuItems {
     display: none;
     position: absolute;
-    top: calc(100% + 12px);
+    top: calc(100% + 8px);
     right: 0;
     flex-direction: column;
     align-items: flex-end;
-    gap: 16px;
-    border-radius: 12px;
-    background: var(--color-surface);
+    gap: 4px;
+    min-width: 180px;
+    border-radius: 8px;
+    background: var(--color-bg);
     border: 1px solid var(--color-border);
-    padding: 20px 24px;
-    box-shadow: 0 12px 24px rgba(var(--shadow-color), 0.12);
+    padding: 12px 20px;
+    box-shadow: 0 16px 32px -16px rgba(var(--shadow-color), 0.2);
   }
 
   .menuOpen {
     display: flex;
-  }
-}
-
-/* Reading progress along the bar's bottom edge, driven by page scroll.
-   Browsers without scroll timelines simply never show it. */
-.progress {
-  display: none;
-}
-
-@supports (animation-timeline: scroll()) {
-  .progress {
-    display: block;
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 2px;
-    background: var(--color-accent);
-    transform-origin: 0 50%;
-    opacity: 0;
-    transition: opacity 350ms ease;
-    animation: navProgress linear both;
-    animation-timeline: scroll(root);
-  }
-
-  .solid .progress {
-    opacity: 1;
-  }
-}
-
-@keyframes navProgress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
