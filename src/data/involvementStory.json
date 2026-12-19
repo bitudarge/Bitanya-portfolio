@@ -1,67 +1,40 @@
 [
   {
-    "type": "photo",
     "src": "involvement/dac-first-meeting.jpg",
-    "kicker": "Data Analytics Club",
-    "title": "First General Meeting",
-    "caption": "An opportunity to bring students together around data analytics, technical learning, and community."
+    "title": "Data Analytics Club",
+    "when": "Founded fall 2025",
+    "body": "There wasn't a place on campus for students who wanted to get better at data together, so I started one. We ran workshops on SQL, Python and AI, brought in speakers from Meta and John Deere, and grew to about 140 members before I handed the club to a new board this fall."
   },
   {
-    "type": "text",
-    "heading": "Building a Community",
-    "accent": "cursive",
-    "body": "Before the club existed, there wasn't really a space on campus for students who wanted to go deeper into data together. Building that space - workshops, a speaker series, mentorship, projects people actually cared about - became the thing I'm proudest of starting from zero."
-  },
-  {
-    "type": "photo",
     "src": "involvement/dac-datafest-award.jpg",
-    "kicker": "Data Analytics Club",
-    "title": "ASA Best Data Insight Winners",
-    "caption": "Led students to Chicago to compete in ASA DataFest, where our team won the Best Insight award."
+    "title": "Best Insight at ASA DataFest",
+    "when": "Loyola Chicago, spring 2026",
+    "body": "I took a team from the club to Chicago for DataFest. We had one weekend with a dataset none of us had seen before, and we came home with the Best Insight award."
   },
   {
-    "type": "text",
-    "heading": "Chicago",
-    "accent": "cursive",
-    "body": "Taking a team to Chicago for DataFest meant late nights with real data, real deadlines, and a group of people who trusted each other enough to compete together. Winning Best Insight was proof the club could hold its own."
-  },
-  {
-    "type": "photo",
-    "src": "involvement/ibm-techxchange.jpg",
-    "kicker": "IBM TechXchange",
-    "title": "IBM TechXchange Conference",
-    "caption": "2025"
-  },
-  {
-    "type": "text",
-    "heading": "Learning From Others",
-    "accent": "cursive",
-    "body": "IBM TechXchange was a chance to step outside Augustana and see how the technology I was learning in class gets used at scale - and to come back with new ideas for what the club, and the students in it, could try next."
-  },
-  {
-    "type": "text",
-    "heading": "Student Leadership",
-    "accent": "cursive",
-    "body": "As a Resident Advisor, I was responsible for 96 students across apartments and houses, planning events and building a community they actually wanted to be part of. As Multi Cultural Programing Board Co-Chair, I helped organize campus events with real cultural significance. As Marketing Chair for Student Government, I ran the social media accounts that gave campus life its voice."
-  },
-  {
-    "type": "photo",
     "src": "involvement/datathon-group.jpg",
-    "kicker": "Augustana Datathon",
-    "title": "Augustana's First Datathon",
-    "caption": "Organized the first datathon event at Augustana College."
+    "title": "Augustana's first datathon",
+    "when": "Data Analytics Club",
+    "body": "We organized the first datathon Augustana has had, with student teams working against the clock on a real dataset."
   },
   {
-    "type": "text",
-    "heading": "Where Research Meets Data",
-    "accent": "cursive",
-    "body": "My research with Dr. Corts sits right at the intersection I care about most: using data and analysis to understand how memory and attention actually work, not just what the textbook says they should."
+    "src": "involvement/ibm-techxchange.jpg",
+    "title": "IBM TechXchange",
+    "when": "2025",
+    "body": "I went to see how the tools I was learning in class get used at real scale, and came back with a list of things for the club to try."
   },
   {
-    "type": "photo",
     "src": "involvement/research-poster.jpg",
-    "kicker": "Research Assistant",
-    "title": "MPA Poster Presentation",
-    "caption": "Presented a directed forgetting research project."
+    "title": "Memory and attention research",
+    "when": "Research assistant with Dr. Corts",
+    "body": "I use data to help study how memory and attention work. I presented our directed forgetting project as a poster at MPA."
+  },
+  {
+    "title": "Around campus",
+    "roles": [
+      "Resident Advisor for 96 students across apartments and houses",
+      "Co-chair of the Multicultural Programming Board",
+      "Marketing chair for Student Government, running its social accounts"
+    ]
   }
 ]

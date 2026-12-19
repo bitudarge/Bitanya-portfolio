@@ -1,221 +1,103 @@
 @import "../../vars.css";
 
-/* The whole section is the pinned element (Involvement.jsx), sized to
-   exactly one screen so heading + gallery stay vertically centered and
-   nothing gets clipped. Top padding clears the fixed navbar. No background,
-   so the page's ambient glow flows straight through from Projects into
-   the footer instead of a hard white block. */
 .container {
-  height: 100vh;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 72px 0 24px;
-  color: var(--color-text);
-  overflow: hidden;
-}
-
-.heading {
-  padding: 0 10%;
-  margin-bottom: clamp(16px, 4vh, 40px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: clamp(24px, 5vw, 80px);
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(72px, 12vh, 140px) var(--page-x);
+  border-top: 1px solid var(--color-border);
 }
 
 .title {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(2rem, 4vw, 3rem);
-  margin-bottom: 10px;
+  line-height: 1.1;
 }
 
-.subtitle {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  color: var(--color-text-muted);
-}
-
-/* ---------- Pinned horizontal editorial track (every viewport) ----------
-   Pin distance is the track's real overflow width minus the viewport's
-   clipping width - never an artificial multiplier - so it's always
-   proportionate to how much content there actually is. Runs on touch
-   devices too, driven by the same scroll (Lenis handles touch natively;
-   GSAP just reads the resulting scroll position). */
-.galleryViewport {
-  overflow: hidden;
-  width: 100%;
-  touch-action: pan-y;
-}
-
-.track {
-  display: flex;
-  align-items: center;
-  gap: 56px;
-  padding: 28px 10vw 40px;
-  width: max-content;
-}
-
-@media (max-width: 560px) {
-  .track {
-    gap: 32px;
-    padding: 20px 8vw 32px;
-  }
-}
-
-.progressTrack {
-  margin: 0 10%;
-  height: 2px;
-  background: var(--color-border);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.progressBar {
-  height: 100%;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.beatSlot {
-  flex-shrink: 0;
-  transform-origin: center center;
-  will-change: transform, opacity;
-}
-
-/* ---------- Photo beats: every photo gets the same treatment ---------- */
-/* Capped by viewport height too, so the pinned one-screen frame never
-   overflows on short laptop screens. */
-.photoBeat {
-  width: min(clamp(260px, 30vw, 440px), 56vh);
-}
-
-@media (max-width: 560px) {
-  .photoBeat {
-    width: min(76vw, 52vh);
-  }
-}
-
-.beatImageWrap {
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 36px 64px -30px rgba(var(--shadow-color), 0.32);
-  aspect-ratio: 4 / 3;
-}
-
-.beatImageWrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.beatCaptionBlock {
-  margin-top: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.beatKicker {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.beatTitle {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.3rem;
-  color: var(--color-text);
-}
-
-.beatCaption {
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--color-text-muted);
-  max-width: 42ch;
-}
-
-/* ---------- Text beats: the editorial "typography moments" ---------- */
-.textBeat {
-  width: clamp(240px, 24vw, 400px);
-  display: flex;
-  align-items: center;
-}
-
-.textBeatInner {
-  padding: 8px 0;
-}
-
-.textHeading {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
-  color: var(--color-text);
-  margin-bottom: 16px;
-  line-height: 1.15;
-}
-
-.textHeadingCursive {
-  font-style: italic;
-  font-weight: 500;
-}
-
-.textBody {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--color-text-muted);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .beatSlot {
-    transform: none !important;
-  }
-}
-
-/* ---------- Reduced-motion fallback: vertical editorial story, no pin ---------- */
-.mobileStory {
+.list {
   list-style: none;
-  margin: 0;
-  padding: 0 8%;
   display: grid;
-  gap: 56px;
+  gap: clamp(56px, 9vh, 96px);
 }
 
-.mobileStory .beatImageWrap img {
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: end;
+}
+
+.item:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+
+.item:nth-child(even) .photo {
+  order: 2;
+}
+
+.photo {
   width: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
+  border-radius: 4px;
+  background: var(--color-surface);
 }
 
-.mobileStory .photoBeat,
-.mobileStory .textBeat {
-  width: 100%;
+.itemTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  line-height: 1.25;
 }
 
-.mobileStory .textBeatInner {
-  padding: 16px 0;
+.when {
+  color: var(--color-accent);
+  font-weight: 500;
+  margin: 4px 0 14px;
 }
 
-@media (max-width: 560px) {
-  .heading {
-    padding: 0 8%;
-  }
-  .textBeat {
-    width: 72vw;
-  }
+.body {
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  max-width: 46ch;
 }
 
-/* No pin in reduced motion - the vertical story list needs natural height. */
-@media (prefers-reduced-motion: reduce) {
+.textItem .when {
+  margin-bottom: 0;
+}
+
+.roles {
+  list-style: none;
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.roles li {
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  max-width: 58ch;
+}
+
+@media (max-width: 830px) {
   .container {
-    height: auto;
-    overflow: visible;
-    padding: 96px 0;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .item,
+  .item:nth-child(even) {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .item:nth-child(even) .photo {
+    order: 0;
   }
 }
