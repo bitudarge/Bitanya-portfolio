@@ -1,5 +1,9 @@
 {
-  "rewrites": [{ "source": "/connect", "destination": "/connect/index.html" }],
+  "rewrites": [
+    { "source": "/connect", "destination": "/connect/index.html" },
+    { "source": "/blog", "destination": "/blog/index.html" },
+    { "source": "/blog/:slug", "destination": "/blog/index.html" }
+  ],
   "headers": [
     {
       "source": "/bitanya-darge.pkpass",
