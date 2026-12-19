@@ -1,6 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import styles from "./About.module.css";
+import { RevealHeading } from "../motion/RevealHeading";
+import { ScrubText } from "../motion/ScrubText";
+import { CountUp } from "../motion/CountUp";
 
 const technologies = [
   "Python",
@@ -28,13 +31,9 @@ const itemVariants = {
 export const About = () => {
   return (
     <section className={styles.container} id="about">
-      <motion.div
-        initial={{ opacity: 0, y: 48 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <h2 className={styles.title}>About Me</h2>
+      <RevealHeading className={styles.title}>About Me</RevealHeading>
+
+      <ScrubText>
 
         <p className={styles.lede}>
           I&rsquo;m a <span className="text-accent">Data Science</span> and{" "}
@@ -46,21 +45,22 @@ export const About = () => {
           Right now I&rsquo;m a part-time student <span className="text-accent">Data Analyst</span>{" "}
           at <span className="text-accent">John Deere</span>, where I centralize product
           data and build dashboards that cut resolution time by{" "}
-          <span className="text-accent">80%</span>. I also work as a{" "}
+          <CountUp className="text-accent" to={80} suffix="%" />. I also work as a{" "}
           <span className="text-accent">Data Science Intern</span>, where I built a
-          predictive model with <span className="text-accent">85% accuracy</span> to flag
+          predictive model with <CountUp className="text-accent" to={85} suffix="%" />{" "}
+          <span className="text-accent">accuracy</span> to flag
           at-risk students early.
         </p>
 
         <p className={styles.lede}>
           Outside of work I founded and lead the{" "}
           <span className="text-accent">Data Analytics Club</span> (
-          <span className="text-accent">100+</span> members), and mentored{" "}
-          <span className="text-accent">90+</span> residents as an RA. I&rsquo;m drawn to
+          <CountUp className="text-accent" to={100} suffix="+" /> members), and mentored{" "}
+          <CountUp className="text-accent" to={90} suffix="+" /> residents as an RA. I&rsquo;m drawn to
           the space where data, product, and people meet, and I like projects where I get
           to build something real and watch it get used.
         </p>
-      </motion.div>
+      </ScrubText>
 
       <motion.div
         className={styles.techBlock}

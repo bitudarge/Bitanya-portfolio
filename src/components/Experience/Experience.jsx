@@ -1,8 +1,9 @@
 import { Fragment, useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./Experience.module.css";
+import { RevealHeading } from "../motion/RevealHeading";
 import history from "../../data/history.json";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -102,14 +103,7 @@ export const Experience = () => {
 
   return (
     <section className={styles.container} id="experience">
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: prefersReducedMotion ? 0 : 0.6 }}
-      >
-        <h2 className={styles.title}>Experience</h2>
-      </motion.div>
+      <RevealHeading className={styles.title}>Experience</RevealHeading>
 
       <StackedCards items={history} animate={!prefersReducedMotion} />
     </section>
