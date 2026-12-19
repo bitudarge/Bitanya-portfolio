@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { Magnetic } from "../motion/Magnetic";
 import styles from "./Footer.module.css";
 
 const LINKS = [
@@ -67,9 +68,11 @@ export function Footer() {
         Let&rsquo;s <span className="text-accent">connect</span>
       </h2>
       <p className={styles.lede}>My inbox is always open.</p>
-      <a className={styles.cta} href="mailto:bitanyagetahunn@gmail.com">
-        Say hello
-      </a>
+      <Magnetic>
+        <a className={styles.cta} href="mailto:bitanyagetahunn@gmail.com">
+          Say hello
+        </a>
+      </Magnetic>
       <div className={styles.iconsRow}>
         {LINKS.map((link) => (
           <a
