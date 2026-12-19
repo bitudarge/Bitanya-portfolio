@@ -1,7 +1,16 @@
+import { Nibbles } from "./Nibbles.jsx";
 import { SeniorInquiry } from "./SeniorInquiry.jsx";
 
 // Newest first. `slug` becomes the URL: bitanyadarge.com/blog/<slug>
 export const POSTS = [
+  {
+    slug: "building-nibbles",
+    title: "Building Nibbles, a reading app for my friends",
+    summary:
+      "My friends spent more time picking books than reading them, so I built an app with circles, streaks and a recommender that explains itself.",
+    cover: "/assets/projects/nibbles.png",
+    Body: Nibbles,
+  },
   {
     slug: "thinking-without-ai",
     title: "What happens when the AI goes away?",
