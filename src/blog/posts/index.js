@@ -1,8 +1,17 @@
+import { DataAnalyticsClub } from "./DataAnalyticsClub.jsx";
 import { Nibbles } from "./Nibbles.jsx";
 import { SeniorInquiry } from "./SeniorInquiry.jsx";
 
 // Newest first. `slug` becomes the URL: bitanyadarge.com/blog/<slug>
 export const POSTS = [
+  {
+    slug: "starting-the-data-analytics-club",
+    title: "Starting Augustana's first Data Analytics Club",
+    summary:
+      "There was nowhere for data students to grow outside of class, so I started a club. Two years later it has about 140 members and a DataFest award.",
+    cover: "/assets/blog/data-analytics-club/cover.jpg",
+    Body: DataAnalyticsClub,
+  },
   {
     slug: "building-nibbles",
     title: "Building Nibbles, a reading app for my friends",
