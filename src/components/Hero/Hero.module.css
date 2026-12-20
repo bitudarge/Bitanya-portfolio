@@ -22,7 +22,7 @@
   flex-direction: column;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(4.5rem, 19vw, 15rem);
+  font-size: clamp(4.5rem, 25vw, 15rem);
   line-height: 0.92;
   letter-spacing: -0.03em;
   margin-bottom: clamp(32px, 6vh, 56px);
