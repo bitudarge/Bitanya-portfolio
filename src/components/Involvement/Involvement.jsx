@@ -89,18 +89,7 @@ export const Involvement = () => {
       >
         <ol ref={trackRef} className={styles.track}>
           {story.map((item) => (
-            <li
-              key={item.title}
-              className={item.src || item.placeholder ? styles.card : styles.textCard}
-              data-card
-            >
-              {item.placeholder && (
-                <div className={styles.photoMask} data-mask>
-                  <div className={styles.placeholder} aria-hidden="true">
-                    {item.placeholder}
-                  </div>
-                </div>
-              )}
+            <li key={item.title} className={item.src ? styles.card : styles.textCard} data-card>
               {item.src && (
                 <div className={styles.photoMask} data-mask>
                   <img

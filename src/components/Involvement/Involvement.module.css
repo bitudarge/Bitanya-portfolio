@@ -97,21 +97,6 @@
   color: var(--color-text-muted);
 }
 
-.placeholder {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
-  color: rgba(var(--color-accent-rgb), 0.45);
-  background: linear-gradient(
-    135deg in oklab,
-    rgba(var(--color-accent-rgb), 0.1),
-    var(--color-surface)
-  );
-}
-
 .link {
   display: inline-block;
   margin-top: 12px;
