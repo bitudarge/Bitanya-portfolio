@@ -49,13 +49,11 @@ export const Experience = () => {
               <h3 className={styles.role}>{item.role}</h3>
               <p className={styles.org}>{item.org}</p>
               <p className={styles.summary}>{withNumbers(item.summary)}</p>
-              {item.bullets?.length > 0 && (
-                <ul className={styles.bullets}>
-                  {item.bullets.map((b) => (
-                    <li key={b}>{withNumbers(b)}</li>
-                  ))}
-                </ul>
-              )}
+              <ul className={styles.tools} aria-label="Tools">
+                {item.tools.map((tool) => (
+                  <li key={tool}>{tool}</li>
+                ))}
+              </ul>
             </div>
           </motion.li>
         ))}
