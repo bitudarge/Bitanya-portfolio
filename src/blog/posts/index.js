@@ -8,8 +8,8 @@ export const POSTS = [
     slug: "starting-the-data-analytics-club",
     title: "Starting Augustana's first Data Analytics Club",
     summary:
-      "There was nowhere for data students to grow outside of class, so I started a club. Two years later it has about 140 members and a DataFest award.",
-    cover: "/assets/blog/data-analytics-club/cover.jpg",
+      "Augustana had no club for data students, so I started one. It grew to about 140 members, won Best Insight at DataFest, and now belongs to a new board.",
+    cover: "/assets/involvement/dac-datafest-award.jpg",
     Body: DataAnalyticsClub,
   },
   {
