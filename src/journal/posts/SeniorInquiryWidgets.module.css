@@ -1,6 +1,6 @@
 @import "../../vars.css";
 
-/* Study page replica. Its colors copy the real study site, not the blog. */
+/* Study page replica. Its colors copy the real study site, not the journal. */
 .study {
   --study-blue: #2952a3;
   --study-border: #d5dbe3;

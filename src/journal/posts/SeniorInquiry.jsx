@@ -1,6 +1,6 @@
 import { AccuracyFigure, StudyPage, StudySteps } from "./SeniorInquiryWidgets.jsx";
 
-const DIR = "/assets/blog/senior-inquiry";
+const DIR = "/assets/journal/senior-inquiry";
 
 export function SeniorInquiry() {
   return (
@@ -11,14 +11,6 @@ export function SeniorInquiry() {
         while: if you practice with AI helping you and then it gets taken away, can you still do
         the work on your own?
       </p>
-      <figure>
-        <img
-          src={`${DIR}/cover.jpg`}
-          alt="Bitanya standing next to her poster, Thinking Without AI: The Effects of AI Assistance on Independent Reasoning."
-          width="1200"
-          height="1600"
-        />
-      </figure>
 
       <h2>Why I wanted to study this</h2>
       <p>

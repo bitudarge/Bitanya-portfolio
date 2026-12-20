@@ -1,28 +1,29 @@
 [
   {
-    "id": "Data-intern",
-    "role": "Data Science Intern",
-    "org": "Institutional Research",
-    "location": "",
-    "start": "2026-05",
-    "end": "2026-08",
-    "summary": "Built predictive analytics and data solutions to improve student retention.",
-    "bullets": [
-      "Developed an 85% accurate model identifying 300+ at-risk students.",
-      "Centralized student data and delivered executive dashboards for decision-making."
-    ]
-  },
-  {
     "id": "john-deere-2025",
     "role": "Data Analyst",
     "org": "John Deere",
     "location": "",
     "start": "2025-03",
-    "end": "Present",
-    "summary": "Rebuilt the manual lookup process support reps relied on and shipped the dashboards that replaced it.",
-    "bullets": [
-      "Automated a manual lookup workflow, cutting resolution time by 80%.",
-      "Built dashboards surfacing 50,000+ records for support operations."
+    "end": "2026-12",
+    "tools": [
+      "SQL",
+      "Python",
+      "Databricks",
+      "Power BI"
+    ]
+  },
+  {
+    "id": "Data-intern",
+    "role": "Data Science Intern",
+    "org": "Augustana College, Institutional Research",
+    "location": "",
+    "start": "2026-05",
+    "end": "2026-08",
+    "tools": [
+      "SQL",
+      "Tableau",
+      "Predictive modeling"
     ]
   },
   {
@@ -32,10 +33,10 @@
     "location": "",
     "start": "2025-09",
     "end": "2025-12",
-    "summary": "Cleaned and standardized Alzheimer's research data to make it usable for downstream modeling.",
-    "bullets": [
-      "Standardized 10+ datasets into a consistent, analysis-ready format.",
-      "Ran exploratory analysis and feature engineering to surface modeling-ready signal."
+    "tools": [
+      "Python",
+      "SQL",
+      "Machine learning"
     ]
   },
   {
@@ -45,10 +46,10 @@
     "location": "",
     "start": "2024-05",
     "end": "2026-05",
-    "summary": "Owned the roadmap and shipped the MVP for a fast-growing user base.",
-    "bullets": [
-      "Defined the product roadmap for 500+ users.",
-      "Delivered the MVP on a 30% faster release timeline."
+    "tools": [
+      "Roadmapping",
+      "User research",
+      "Usage analytics"
     ]
   }
 ]

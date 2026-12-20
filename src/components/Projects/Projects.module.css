@@ -1,51 +1,36 @@
 @import "../../vars.css";
 
 .container {
-  padding: 96px 8%;
-  color: var(--color-text);
+  display: grid;
+  gap: clamp(32px, 6vh, 56px);
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(72px, 12vh, 140px) var(--page-x);
+  border-top: 1px solid var(--color-border);
 }
 
 .title {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   font-size: clamp(2rem, 4vw, 3rem);
-  margin-bottom: 40px;
+  line-height: 1.1;
 }
 
-/* Flex-wrap (not grid) so a short last row is centered instead of leaving
-   one card stranded on the left. */
 .grid {
-  --gap: 24px;
-  --cols: 3;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--gap);
-  max-width: 1280px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px 32px;
 }
 
-.item {
-  display: flex;
-  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
-}
-
-.item > * {
-  width: 100%;
-  height: 100%;
-}
-
-@media (max-width: 1200px) {
+@media (max-width: 1100px) {
   .grid {
-    --cols: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 720px) {
-  .container {
-    padding: 72px 6%;
-  }
+@media (max-width: 620px) {
   .grid {
-    --cols: 1;
+    grid-template-columns: 1fr;
+    gap: 48px;
   }
 }

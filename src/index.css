@@ -4,27 +4,66 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: var(--font-body);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 html {
   overflow-x: hidden;
   /* Kills the browser's native rubber-band bounce at the top/bottom of
-     the page. Without this, a fast/momentum scroll past the very end of
-     the document (right after Involvement's pin releases, with only a
-     short footer left below it) overshoots and snaps back - which reads
-     exactly like the page "jumping back up" into the footer instead of
-     landing on it cleanly. */
+     the page, which reads as the page jumping after a fast scroll. */
   overscroll-behavior-y: none;
 }
 
 body {
+  font-family: var(--font-body);
   background: var(--color-bg);
   color: var(--color-text);
   overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
 }
 
-.text-accent {
-  color: var(--color-accent);
-  font-weight: 600;
+::selection {
+  background: rgba(var(--color-accent-rgb), 0.18);
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+/* Cross-page transition between the portfolio and the journal: the new
+   page wipes up over the old one. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: 600ms cubic-bezier(0.7, 0, 0.84, 0) both page-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 900ms cubic-bezier(0.16, 1, 0.3, 1) both page-in;
+  }
+}
+
+@keyframes page-out {
+  to {
+    transform: translateY(-6%);
+    opacity: 0.4;
+  }
+}
+
+@keyframes page-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }

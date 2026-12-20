@@ -2,53 +2,82 @@
   {
     "title": "Nibbles",
     "imageSrc": "projects/nibbles.png",
-    "description": "A social reading tracker with an explainable, circle-aware book recommender.",
-    "skills": ["React", "TypeScript", "Supabase", "Tailwind CSS", "Vite"],
+    "description": "A social reading app with personalized, explainable book recommendations.",
+    "skills": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS",
+      "Vite"
+    ],
     "source": "https://github.com/bitudarge/nibble",
     "demo": "https://readnibbles.vercel.app"
   },
   {
-    "title": "Campus Ex",
+    "title": "CampusEX",
     "imageSrc": "projects/campusex-logo.png",
     "imageFit": "contain",
-    "description": "A free, verified Vikings-only marketplace where Augustana students buy and sell furniture, textbooks, electronics, and more with each other.",
-    "skills": ["Next.js", "React", "Supabase"],
+    "description": "A student-only marketplace for buying and selling on campus.",
+    "skills": [
+      "Next.js",
+      "React",
+      "Supabase"
+    ],
     "demo": "https://www.campus-ex.com/"
   },
   {
     "title": "Alzheimer's Screening Model",
     "imageSrc": "projects/alzheimers.png",
-    "description": "A machine learning model built to catch early signs of Alzheimer's before symptoms are obvious.",
-    "skills": ["Python", "Machine Learning"],
+    "description": "Exploring early Alzheimer's detection through machine learning and biomarker data.",
+    "skills": [
+      "Python",
+      "Machine Learning"
+    ],
     "source": "https://github.com/bitudarge/Alzheimer-s-screening-model",
     "poster": "projects/alzheimers-poster.pdf"
   },
   {
     "title": "Digi Pet Bunny",
     "imageSrc": "projects/digi-pet-bunny.jpg",
-    "description": "A webcam-based virtual pet bunny: a rigged 3D character that tracks your hand with MediaPipe and reacts with a different pose for every gesture.",
-    "skills": ["JavaScript", "Three.js", "MediaPipe", "Vite"],
+    "description": "An interactive 3D bunny that responds to hand gestures.",
+    "skills": [
+      "JavaScript",
+      "Three.js",
+      "MediaPipe",
+      "Vite"
+    ],
     "demo": "https://digi-pet-bunny.vercel.app/"
   },
   {
     "title": "SaaS Churn Prediction",
     "imageSrc": "projects/saas.png",
-    "description": "A logistic regression model that flags which SaaS customers are about to churn, before they do.",
-    "skills": ["Python", "Logistic Regression"],
+    "description": "Predicting customer churn and identifying what drives it.",
+    "skills": [
+      "Python",
+      "Logistic Regression"
+    ],
     "source": "https://github.com/bitudarge/SaaS-Retention-model?tab=readme-ov-file#saas-churn-prediction-project"
   },
   {
     "title": "Disease Insights",
     "imageSrc": "projects/diseaseinsight.png",
-    "description": "Exploratory analysis of disease data, from raw numbers to the patterns worth acting on.",
-    "skills": ["Python", "numpy", "pandas", "matplotlib"],
+    "description": "Exploring patterns and relationships within disease data.",
+    "skills": [
+      "Python",
+      "numpy",
+      "pandas",
+      "matplotlib"
+    ],
     "source": "https://github.com/bitudarge/Disease-Insight"
   },
   {
-    "title": "Market Trends Prediction",
+    "title": "Market Trends Analysis",
     "imageSrc": "projects/retailanalytics.png",
-    "description": "A Tableau breakdown of sales data that turns raw transactions into the trends leadership actually needs.",
-    "skills": ["Tableau", "Data Analysis"],
+    "description": "An interactive dashboard exploring sales performance and regional trends.",
+    "skills": [
+      "Tableau",
+      "Data Analysis"
+    ],
     "source": "https://public.tableau.com/app/profile/bitanya.darge/viz/BitanyaDarge/SalesDetail"
   }
 ]

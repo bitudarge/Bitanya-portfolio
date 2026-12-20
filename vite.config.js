@@ -2,26 +2,26 @@ import { fileURLToPath } from "url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Mirrors the /blog rewrites in vercel.json so post URLs also work under
+// Mirrors the /journal rewrites in vercel.json so post URLs also work under
 // `vite` and `vite preview`.
-const blogRewrite = {
-  name: "blog-rewrite",
+const journalRewrite = {
+  name: "journal-rewrite",
   configureServer(server) {
-    server.middlewares.use(rewriteBlog);
+    server.middlewares.use(rewriteJournal);
   },
   configurePreviewServer(server) {
-    server.middlewares.use(rewriteBlog);
+    server.middlewares.use(rewriteJournal);
   },
 };
 
-function rewriteBlog(req, _res, next) {
-  if (/^\/blog(\/[^./]+)?\/?(\?.*)?$/.test(req.url)) req.url = "/blog/index.html";
+function rewriteJournal(req, _res, next) {
+  if (/^\/journal(\/[^./]+)?\/?(\?.*)?$/.test(req.url)) req.url = "/journal/index.html";
   next();
 }
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), blogRewrite],
+  plugins: [react(), journalRewrite],
   css: {
     modules: {
       localsConvention: "camelCase",
@@ -30,11 +30,11 @@ export default defineConfig({
   build: {
     rollupOptions: {
       // Three pages: the portfolio, the lightweight /connect page the
-      // NFC tag opens, and the blog.
+      // NFC tag opens, and the journal.
       input: {
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
         connect: fileURLToPath(new URL("./connect/index.html", import.meta.url)),
-        blog: fileURLToPath(new URL("./blog/index.html", import.meta.url)),
+        journal: fileURLToPath(new URL("./journal/index.html", import.meta.url)),
       },
     },
   },
