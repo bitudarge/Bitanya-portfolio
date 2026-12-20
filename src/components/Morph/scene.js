@@ -12,7 +12,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { buildShapes } from "./shapes";
 
-// A null shape means the points float spread across the whole screen.
+// A null shape means the points are hidden, scattered across the screen.
 // Stage 0 is the top of the page; every later stage starts at its section.
 const STAGES = [
   { id: "home", shape: null },
@@ -25,7 +25,6 @@ const STAGES = [
 
 const FOV = 30;
 const PHONE = "(max-width: 830px)";
-const FIELD_OPACITY = 0.45;
 const FIELD_DEPTH = 120;
 
 const vertexShader = /* glsl */ `
@@ -242,11 +241,14 @@ export function startScene(canvas) {
       material.uniforms.uRadius.value = lerp(FIELD_DEPTH, at.r, t);
       solid = t;
     } else {
-      for (let i = 0; i < count; i++) positions.set(fieldAt(i), i * 3);
-      material.uniforms.uRadius.value = FIELD_DEPTH;
+      points.visible = false;
+      renderer.render(scene, camera);
+      return;
     }
+    points.visible = true;
     geometry.attributes.position.needsUpdate = true;
-    material.uniforms.uOpacity.value = lerp(FIELD_OPACITY, 1, solid);
+    // Scattered points fade in fast as they start to gather and fade out as they spread.
+    material.uniforms.uOpacity.value = Math.min(1, solid * 3);
 
     renderer.render(scene, camera);
   }
