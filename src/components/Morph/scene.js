@@ -80,7 +80,7 @@ export function startScene(canvas) {
 
   const phone = window.matchMedia(PHONE).matches;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const count = phone ? 1600 : 6000;
+  const count = phone ? 3000 : 6000;
   const shapes = buildShapes(count);
 
   const rand = new Float32Array(count);
