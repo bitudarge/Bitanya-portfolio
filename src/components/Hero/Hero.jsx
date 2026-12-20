@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import styles from "./Hero.module.css";
+import { Typewriter } from "./Typewriter";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -13,6 +14,7 @@ const RADIUS = 280;
 export const Hero = () => {
   const rootRef = useRef(null);
   const nameRef = useRef(null);
+  const introRef = useRef(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -34,7 +36,7 @@ export const Hero = () => {
           }),
       });
 
-      gsap.to(name, {
+      gsap.to([name, introRef.current], {
         yPercent: -14,
         opacity: 0.2,
         ease: "none",
@@ -85,6 +87,10 @@ export const Hero = () => {
         <br />
         Darge
       </h1>
+      <div ref={introRef} className={styles.intro}>
+        <Typewriter />
+        <p className={styles.note}>Data science and neuroscience, Augustana College &rsquo;26</p>
+      </div>
     </section>
   );
 };
