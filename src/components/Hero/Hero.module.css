@@ -18,12 +18,26 @@
 }
 
 .name {
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(4.5rem, 19vw, 15rem);
   line-height: 0.92;
   letter-spacing: -0.03em;
   margin-bottom: clamp(32px, 6vh, 56px);
+}
+
+/* The global `*` reset sets the body font; SplitText's line and char divs need the name's. */
+.name * {
+  font-family: inherit;
+}
+
+/* Line masks clip at the tight line-height; pad them so ascenders and descenders show.
+   The h1 is a flex column (see .name) so these negative margins don't collapse. */
+.name > div {
+  padding-block: 0.12em;
+  margin-block: -0.12em;
 }
 
 .bottom {
