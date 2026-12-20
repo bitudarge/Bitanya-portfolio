@@ -89,31 +89,22 @@ export const Involvement = () => {
       >
         <ol ref={trackRef} className={styles.track}>
           {story.map((item) => (
-            <li key={item.title} className={item.src ? styles.card : styles.textCard} data-card>
-              {item.src && (
-                <div className={styles.photoMask} data-mask>
-                  <img
-                    className={styles.photo}
-                    src={getImageUrl(item.src)}
-                    alt={item.title}
-                    loading="lazy"
-                  />
-                </div>
-              )}
+            <li key={item.title} className={styles.card} data-card>
+              <div className={styles.photoMask} data-mask>
+                <img
+                  className={styles.photo}
+                  src={getImageUrl(item.src)}
+                  alt={item.title}
+                  loading="lazy"
+                />
+              </div>
               <h3 className={styles.itemTitle}>{item.title}</h3>
-              {item.when && <p className={styles.when}>{item.when}</p>}
-              {item.body && <p className={styles.body}>{item.body}</p>}
+              <p className={styles.when}>{item.when}</p>
+              <p className={styles.body}>{item.body}</p>
               {item.link && (
                 <a className={styles.link} href={item.link.href}>
                   {item.link.label} <span aria-hidden="true">↗</span>
                 </a>
-              )}
-              {item.roles && (
-                <ul className={styles.roles}>
-                  {item.roles.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
               )}
             </li>
           ))}
