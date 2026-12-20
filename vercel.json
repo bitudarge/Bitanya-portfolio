@@ -1,8 +1,12 @@
 {
   "rewrites": [
     { "source": "/connect", "destination": "/connect/index.html" },
-    { "source": "/blog", "destination": "/blog/index.html" },
-    { "source": "/blog/:slug", "destination": "/blog/index.html" }
+    { "source": "/journal", "destination": "/journal/index.html" },
+    { "source": "/journal/:slug", "destination": "/journal/index.html" }
+  ],
+  "redirects": [
+    { "source": "/blog", "destination": "/journal", "permanent": true },
+    { "source": "/blog/:slug", "destination": "/journal/:slug", "permanent": true }
   ],
   "headers": [
     {

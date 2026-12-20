@@ -1,6 +1,6 @@
 import { AccuracyFigure, StudyPage, StudySteps } from "./SeniorInquiryWidgets.jsx";
 
-const DIR = "/assets/blog/senior-inquiry";
+const DIR = "/assets/journal/senior-inquiry";
 
 export function SeniorInquiry() {
   return (

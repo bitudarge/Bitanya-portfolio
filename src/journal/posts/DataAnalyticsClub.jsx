@@ -1,4 +1,4 @@
-const DIR = "/assets/blog/data-analytics-club";
+const DIR = "/assets/journal/data-analytics-club";
 
 export function DataAnalyticsClub() {
   return (

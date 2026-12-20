@@ -78,7 +78,7 @@ export const Navbar = () => {
             </li>
           ))}
           <li>
-            <a href="/blog">Blog</a>
+            <a href="/journal">Journal</a>
           </li>
         </ul>
       </div>

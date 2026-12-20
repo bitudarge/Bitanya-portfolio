@@ -36,7 +36,7 @@ a {
   text-underline-offset: 0.2em;
 }
 
-/* Cross-page transition between the portfolio and the blog: the new
+/* Cross-page transition between the portfolio and the journal: the new
    page wipes up over the old one. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {

@@ -1,20 +1,20 @@
 import { useEffect } from "react";
-import styles from "./Blog.module.css";
+import styles from "./Journal.module.css";
 import { POSTS } from "./posts";
 
-// One page serves both /blog and /blog/<slug> (see the rewrites in
+// One page serves both /journal and /journal/<slug> (see the rewrites in
 // vercel.json and vite.config.js), so the path decides what to render.
 function currentSlug() {
-  const match = window.location.pathname.match(/^\/blog\/([^/]+)\/?$/);
+  const match = window.location.pathname.match(/^\/journal\/([^/]+)\/?$/);
   return match ? decodeURIComponent(match[1]) : null;
 }
 
-export function Blog() {
+export function Journal() {
   const slug = currentSlug();
   const post = slug ? POSTS.find((p) => p.slug === slug) : null;
 
   useEffect(() => {
-    document.title = post ? `${post.title} · Bitanya Darge` : "Blog · Bitanya Darge";
+    document.title = post ? `${post.title} · Bitanya Darge` : "Journal · Bitanya Darge";
   }, [post]);
 
   return (
@@ -27,8 +27,8 @@ export function Blog() {
           <a className={styles.navLink} href="/">
             Portfolio
           </a>
-          <a className={`${styles.navLink} ${styles.current}`} href="/blog">
-            Blog
+          <a className={`${styles.navLink} ${styles.current}`} href="/journal">
+            Journal
           </a>
         </nav>
       </header>
@@ -43,9 +43,9 @@ function PostList() {
   const [featured, ...rest] = POSTS;
   return (
     <>
-      <h1 className={styles.listTitle}>Blog</h1>
+      <h1 className={styles.listTitle}>Journal</h1>
 
-      <a className={styles.featured} href={`/blog/${featured.slug}`}>
+      <a className={styles.featured} href={`/journal/${featured.slug}`}>
         <div className={styles.coverWrap}>
           <img className={styles.cover} src={featured.cover} alt="" />
         </div>
@@ -59,7 +59,7 @@ function PostList() {
       <ul className={styles.list}>
         {rest.map((p) => (
           <li key={p.slug}>
-            <a className={styles.row} href={`/blog/${p.slug}`}>
+            <a className={styles.row} href={`/journal/${p.slug}`}>
               <span className={styles.topic}>{p.topic}</span>
               <div>
                 <h2 className={styles.rowTitle}>{p.title}</h2>
@@ -81,7 +81,7 @@ function Post({ post }) {
   const next = POSTS[(POSTS.indexOf(post) + 1) % POSTS.length];
   return (
     <article className={styles.article}>
-      <a className={styles.back} href="/blog">
+      <a className={styles.back} href="/journal">
         &larr; All posts
       </a>
       <h1 className={styles.postTitle}>{post.title}</h1>
@@ -90,7 +90,7 @@ function Post({ post }) {
         <Body />
       </div>
       {next !== post && (
-        <a className={styles.next} href={`/blog/${next.slug}`}>
+        <a className={styles.next} href={`/journal/${next.slug}`}>
           <span className={styles.label}>Next post</span>
           <span className={styles.nextTitle}>{next.title} &rarr;</span>
         </a>
@@ -103,7 +103,7 @@ function NotFound() {
   return (
     <div>
       <h1 className={styles.listTitle}>Post not found</h1>
-      <a className={styles.back} href="/blog">
+      <a className={styles.back} href="/journal">
         &larr; All posts
       </a>
     </div>
