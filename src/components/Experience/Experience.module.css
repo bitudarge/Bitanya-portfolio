@@ -2,8 +2,7 @@
 
 .container {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-  gap: clamp(24px, 5vw, 80px);
+  gap: clamp(32px, 6vh, 56px);
   max-width: var(--max-w);
   margin: 0 auto;
   padding: clamp(72px, 12vh, 140px) var(--page-x);
@@ -63,14 +62,13 @@
   max-width: 58ch;
 }
 
-.bullets li + li {
-  margin-top: 4px;
+.num {
+  color: var(--color-accent);
+  font-weight: 500;
 }
 
-@media (max-width: 830px) {
-  .container {
-    grid-template-columns: 1fr;
-  }
+.bullets li + li {
+  margin-top: 4px;
 }
 
 @media (max-width: 560px) {
