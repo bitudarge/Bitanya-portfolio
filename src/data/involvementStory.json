@@ -2,32 +2,58 @@
   {
     "src": "involvement/dac-first-meeting.jpg",
     "title": "Data Analytics Club",
-    "when": "Founded fall 2025",
-    "body": "There wasn't a place on campus for students who wanted to get better at data together, so I started one. We ran workshops on SQL, Python and AI, brought in speakers from Meta and John Deere, and grew to about 140 members before I handed the club to a new board this fall."
+    "when": "Founder & President · 2025–2026",
+    "body": "Built a community of 140 members around technical learning, collaboration, and professional growth.",
+    "link": {
+      "href": "/blog/starting-the-data-analytics-club",
+      "label": "Read the story"
+    }
   },
   {
     "src": "involvement/dac-datafest-award.jpg",
-    "title": "Best Insight at ASA DataFest",
-    "when": "Loyola Chicago, spring 2026",
-    "body": "I took a team from the club to Chicago for DataFest. We had one weekend with a dataset none of us had seen before, and we came home with the Best Insight award."
+    "title": "ASA DataFest",
+    "when": "Loyola University Chicago · March 2026",
+    "body": "Earned the Best Insight Award alongside my team during a weekend-long data competition."
   },
   {
     "src": "involvement/datathon-group.jpg",
-    "title": "Augustana's first datathon",
-    "when": "Data Analytics Club",
-    "body": "We organized the first datathon Augustana has had, with student teams working against the clock on a real dataset."
+    "title": "Augustana's First Datathon",
+    "when": "November 2025",
+    "body": "Organized Augustana's first datathon, bringing students together to tackle real-world data challenges."
+  },
+  {
+    "placeholder": "SHPE",
+    "title": "SHPE National Convention",
+    "when": "October 2026",
+    "body": "Shared my Alzheimer's research and connected with researchers and professionals across STEM."
+  },
+  {
+    "src": "blog/data-analytics-club/chicago-datanight.jpg",
+    "title": "Chicago Data Night",
+    "when": "November 2026",
+    "body": "Brought six Augustana students to connect with Chicago's data and technology community."
   },
   {
     "src": "involvement/ibm-techxchange.jpg",
     "title": "IBM TechXchange",
     "when": "2025",
-    "body": "I went to see how the tools I was learning in class get used at real scale, and came back with a list of things for the club to try."
+    "body": "Explored emerging technologies and their applications across industries."
+  },
+  {
+    "src": "blog/senior-inquiry/cover.jpg",
+    "title": "Senior Inquiry Research",
+    "when": "Research with Dr. Corts · Fall 2026",
+    "body": "Studied whether people who practice with AI can still solve problems on their own once it's gone.",
+    "link": {
+      "href": "/blog/thinking-without-ai",
+      "label": "Read the research"
+    }
   },
   {
     "src": "involvement/research-poster.jpg",
-    "title": "Memory and attention research",
-    "when": "Research assistant with Dr. Corts",
-    "body": "I use data to help study how memory and attention work. I presented our directed forgetting project as a poster at MPA."
+    "title": "Memory & Attention Research",
+    "when": "Research with Dr. Corts",
+    "body": "Investigated directed forgetting and presented our research at the Midwestern Psychological Association conference."
   },
   {
     "title": "Around campus",
