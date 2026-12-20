@@ -11,6 +11,7 @@ import { Experience } from "./components/Experience/Experience";
 import { Projects } from "./components/Projects/Projects";
 import { Involvement } from "./components/Involvement/Involvement";
 import { Footer } from "./components/Footer/Footer";
+import { Morph } from "./components/Morph/Morph";
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.ticker.lagSmoothing(0);
@@ -69,6 +70,7 @@ function App() {
         options={{ autoRaf: false, lerp: 0.1, duration: 1.1, anchors: true }}
       >
         <LenisScrollTriggerBridge />
+        <Morph />
         <div className={styles.App}>
           <Navbar />
           <Hero />

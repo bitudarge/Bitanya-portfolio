@@ -10,7 +10,7 @@ export const Projects = () => {
 
       <div className={styles.grid}>
         {projects.map((proj, idx) => (
-          <ProjectCard key={proj.title} project={proj} index={idx % 3} />
+          <ProjectCard key={proj.title} project={proj} index={idx % 2} />
         ))}
       </div>
     </section>
