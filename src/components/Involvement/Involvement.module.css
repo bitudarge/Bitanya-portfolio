@@ -91,6 +91,10 @@
   margin: 4px 0 12px;
 }
 
+.itemTitle + .body {
+  margin-top: 12px;
+}
+
 .body {
   line-height: 1.65;
   color: var(--color-text-muted);

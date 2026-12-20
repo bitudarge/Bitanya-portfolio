@@ -99,7 +99,7 @@ export const Involvement = () => {
                 />
               </div>
               <h3 className={styles.itemTitle}>{item.title}</h3>
-              <p className={styles.when}>{item.when}</p>
+              {item.when && <p className={styles.when}>{item.when}</p>}
               <p className={styles.body}>{item.body}</p>
               {item.link && (
                 <a className={styles.link} href={item.link.href}>
