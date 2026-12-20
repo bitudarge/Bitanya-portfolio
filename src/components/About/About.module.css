@@ -47,7 +47,7 @@
 }
 
 .num {
-  color: var(--color-text);
+  color: var(--color-accent);
   font-weight: 500;
 }
 
