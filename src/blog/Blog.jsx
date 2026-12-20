@@ -21,11 +21,16 @@ export function Blog() {
     <div className={styles.page}>
       <header className={styles.header}>
         <a className={styles.name} href="/">
-          Bitanya
+          Bitanya Darge
         </a>
-        <a className={styles.navLink} href="/blog">
-          Blog
-        </a>
+        <nav className={styles.nav}>
+          <a className={styles.navLink} href="/">
+            Portfolio
+          </a>
+          <a className={`${styles.navLink} ${styles.current}`} href="/blog">
+            Blog
+          </a>
+        </nav>
       </header>
       <main className={styles.main}>
         {slug && !post ? <NotFound /> : post ? <Post post={post} /> : <PostList />}
@@ -35,18 +40,31 @@ export function Blog() {
 }
 
 function PostList() {
+  const [featured, ...rest] = POSTS;
   return (
     <>
       <h1 className={styles.listTitle}>Blog</h1>
-      <ul className={styles.list}>
-        {POSTS.map((p) => (
+
+      <a className={styles.featured} href={`/blog/${featured.slug}`}>
+        <div className={styles.coverWrap}>
+          <img className={styles.cover} src={featured.cover} alt="" />
+        </div>
+        <div>
+          <p className={styles.label}>Latest</p>
+          <h2 className={styles.featuredTitle}>{featured.title}</h2>
+          <p className={styles.summary}>{featured.summary}</p>
+        </div>
+      </a>
+
+      <ul className={styles.grid}>
+        {rest.map((p) => (
           <li key={p.slug}>
             <a className={styles.card} href={`/blog/${p.slug}`}>
-              <img className={styles.cardImage} src={p.cover} alt="" loading="lazy" />
-              <div>
-                <h2 className={styles.cardTitle}>{p.title}</h2>
-                <p className={styles.cardSummary}>{p.summary}</p>
+              <div className={styles.coverWrap}>
+                <img className={styles.cover} src={p.cover} alt="" loading="lazy" />
               </div>
+              <h2 className={styles.cardTitle}>{p.title}</h2>
+              <p className={styles.summary}>{p.summary}</p>
             </a>
           </li>
         ))}
@@ -57,22 +75,30 @@ function PostList() {
 
 function Post({ post }) {
   const { Body } = post;
+  const next = POSTS[(POSTS.indexOf(post) + 1) % POSTS.length];
   return (
     <article className={styles.article}>
       <a className={styles.back} href="/blog">
         &larr; All posts
       </a>
       <h1 className={styles.postTitle}>{post.title}</h1>
+      <p className={styles.dek}>{post.summary}</p>
       <div className={styles.prose}>
         <Body />
       </div>
+      {next !== post && (
+        <a className={styles.next} href={`/blog/${next.slug}`}>
+          <span className={styles.label}>Next post</span>
+          <span className={styles.nextTitle}>{next.title} &rarr;</span>
+        </a>
+      )}
     </article>
   );
 }
 
 function NotFound() {
   return (
-    <div className={styles.notFound}>
+    <div>
       <h1 className={styles.listTitle}>Post not found</h1>
       <a className={styles.back} href="/blog">
         &larr; All posts
