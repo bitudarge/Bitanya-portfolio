@@ -10,13 +10,13 @@
   justify-content: space-between;
   padding: 22px var(--page-x);
   z-index: 10;
-  background: rgba(var(--color-bg-rgb), 0);
+  background: transparent;
   border-bottom: 1px solid transparent;
   transition: background-color 250ms ease-out, border-color 250ms ease-out, padding 250ms ease-out;
 }
 
 .solid {
-  background: rgba(var(--color-bg-rgb), 0.97);
+  background: color-mix(in srgb, var(--color-bg) 97%, transparent);
   border-bottom-color: var(--color-border);
   padding-top: 14px;
   padding-bottom: 14px;

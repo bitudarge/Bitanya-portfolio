@@ -34,6 +34,33 @@ function App() {
     return () => gsap.ticker.remove(update);
   }, []);
 
+  useEffect(() => {
+    // From Involvement down, the page turns dark. Tweening the color
+    // tokens themselves flips every section, the nav and the footer together.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tween = gsap.to(document.documentElement, {
+      "--color-bg": "#1b1714",
+      "--color-surface": "#2a2420",
+      "--color-text": "#f3ede6",
+      "--color-text-muted": "#b5aaa1",
+      "--color-border": "rgba(246, 242, 236, 0.14)",
+      "--color-accent": "#e3a0aa",
+      duration: reduced ? 0 : 0.7,
+      ease: "power2.inOut",
+      paused: true,
+    });
+    const trigger = ScrollTrigger.create({
+      trigger: "#involvement",
+      start: "top 55%",
+      onEnter: () => tween.play(),
+      onLeaveBack: () => tween.reverse(),
+    });
+    return () => {
+      trigger.kill();
+      tween.revert();
+    };
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <ReactLenis

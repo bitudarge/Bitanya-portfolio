@@ -2,11 +2,10 @@
   /* Warm ivory paper, near-black ink, one deep wine accent.
      Contrast on --color-bg: text 16:1, muted 6.4:1, accent 8.3:1. */
   --color-bg: #f6f2ec;
-  --color-bg-rgb: 246, 242, 236;
   --color-surface: #ede6dc;
   --color-text: #1b1714;
   --color-text-muted: #5f5650;
-  --color-border: rgb(27 23 20 / 0.12);
+  --color-border: rgba(27, 23, 20, 0.12);
 
   --color-accent: #7a2e3a;
   --color-accent-rgb: 122, 46, 58;
