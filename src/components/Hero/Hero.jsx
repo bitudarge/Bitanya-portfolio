@@ -89,7 +89,6 @@ export const Hero = () => {
       </h1>
       <div ref={introRef} className={styles.intro}>
         <Typewriter />
-        <p className={styles.note}>Data science and neuroscience, Augustana College &rsquo;26</p>
       </div>
     </section>
   );

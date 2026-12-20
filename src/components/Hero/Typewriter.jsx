@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import styles from "./Hero.module.css";
 
-// Each fact comes from the About and Experience sections. A `typo` is typed first, then fixed.
+// A `typo` is typed first, then fixed.
 const PHRASES = [
-  { text: "a data scientist." },
-  { text: "a neuroscience grad.", typo: "a neurosceince" },
-  { text: "an Alzheimer’s ML researcher." },
-  { text: "a data club founder.", typo: "a data clun" },
   { text: "a data analyst." },
+  { text: "a builder.", typo: "a buidl" },
+  { text: "a researcher." },
 ];
 
 const SUMMARY = new Intl.ListFormat("en").format(PHRASES.map((p) => p.text.replace(/\.$/, ""))) + ".";

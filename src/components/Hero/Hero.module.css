@@ -30,18 +30,13 @@
 }
 
 .intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px 32px;
   margin-bottom: clamp(32px, 6vh, 56px);
 }
 
 /* One line tall at every width so typing never shifts the layout. */
 .line {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 5.2vw, 2.5rem);
+  font-size: clamp(1.5rem, 6.5vw, 2.5rem);
   line-height: 1.2;
   white-space: nowrap;
   min-height: 1.2em;
@@ -58,11 +53,6 @@
   margin-left: 0.06em;
   vertical-align: -0.1em;
   background: var(--color-accent);
-}
-
-.note {
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
 }
 
 .srOnly {
