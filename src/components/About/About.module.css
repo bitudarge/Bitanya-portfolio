@@ -53,28 +53,49 @@
 
 .tools {
   margin-top: 48px;
+  max-width: 60ch;
 }
 
 .toolsHeading {
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 400;
   color: var(--color-text);
-  margin-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+.toolGroups {
+  display: grid;
+  gap: 14px;
+}
+
+.toolGroup {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.toolGroup dt {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
 }
 
 .toolList {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 0;
-  max-width: 60ch;
-  color: var(--color-text-muted);
+  gap: 8px;
 }
 
-.toolList li:not(:last-child)::after {
-  content: "·";
-  margin: 0 12px;
-  color: var(--color-border);
+.toolList li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(var(--color-accent-rgb), 0.08);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.2);
+  color: var(--color-accent);
+  font-size: 0.92rem;
+  font-weight: 500;
 }
 
 @media (max-width: 830px) {
@@ -84,6 +105,11 @@
 
   .side {
     position: static;
+  }
+
+  .toolGroup {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
   .morph {
