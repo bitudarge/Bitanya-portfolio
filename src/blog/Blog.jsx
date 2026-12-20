@@ -49,22 +49,25 @@ function PostList() {
         <div className={styles.coverWrap}>
           <img className={styles.cover} src={featured.cover} alt="" />
         </div>
-        <div>
-          <p className={styles.label}>Latest</p>
+        <div className={styles.featuredText}>
+          <p className={styles.label}>Latest · {featured.topic}</p>
           <h2 className={styles.featuredTitle}>{featured.title}</h2>
           <p className={styles.summary}>{featured.summary}</p>
         </div>
       </a>
 
-      <ul className={styles.grid}>
+      <ul className={styles.list}>
         {rest.map((p) => (
           <li key={p.slug}>
-            <a className={styles.card} href={`/blog/${p.slug}`}>
-              <div className={styles.coverWrap}>
+            <a className={styles.row} href={`/blog/${p.slug}`}>
+              <span className={styles.topic}>{p.topic}</span>
+              <div>
+                <h2 className={styles.rowTitle}>{p.title}</h2>
+                <p className={styles.summary}>{p.summary}</p>
+              </div>
+              <div className={styles.thumb}>
                 <img className={styles.cover} src={p.cover} alt="" loading="lazy" />
               </div>
-              <h2 className={styles.cardTitle}>{p.title}</h2>
-              <p className={styles.summary}>{p.summary}</p>
             </a>
           </li>
         ))}
