@@ -38,7 +38,11 @@ export const ProjectCard = ({
       </a>
       <h3 className={styles.title}>{title}</h3>
       <p className={styles.description}>{description}</p>
-      <p className={styles.skills}>{skills.join(" · ")}</p>
+      <ul className={styles.skills} aria-label="Tools">
+        {skills.map((skill) => (
+          <li key={skill}>{skill}</li>
+        ))}
+      </ul>
       <div className={styles.links}>
         {links.map((l) => (
           <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className={styles.link}>

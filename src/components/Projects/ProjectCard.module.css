@@ -49,9 +49,21 @@
 }
 
 .skills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-top: 14px;
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
+}
+
+.skills li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(var(--color-accent-rgb), 0.08);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.2);
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
 .links {

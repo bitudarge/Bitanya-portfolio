@@ -2,7 +2,7 @@
   {
     "title": "Nibbles",
     "imageSrc": "projects/nibbles.png",
-    "description": "A reading tracker for me and my friends, with a book recommender that tells you why it picked each book.",
+    "description": "A social reading app with personalized, explainable book recommendations.",
     "skills": [
       "React",
       "TypeScript",
@@ -14,10 +14,10 @@
     "demo": "https://readnibbles.vercel.app"
   },
   {
-    "title": "Campus Ex",
+    "title": "CampusEX",
     "imageSrc": "projects/campusex-logo.png",
     "imageFit": "contain",
-    "description": "A marketplace just for Augustana students to buy and sell furniture, textbooks and electronics with each other. Free, and you need a school email to join.",
+    "description": "A student-only marketplace for buying and selling on campus.",
     "skills": [
       "Next.js",
       "React",
@@ -28,7 +28,7 @@
   {
     "title": "Alzheimer's Screening Model",
     "imageSrc": "projects/alzheimers.png",
-    "description": "A machine learning model that screens for early signs of Alzheimer's.",
+    "description": "Exploring early Alzheimer's detection through machine learning and biomarker data.",
     "skills": [
       "Python",
       "Machine Learning"
@@ -39,7 +39,7 @@
   {
     "title": "Digi Pet Bunny",
     "imageSrc": "projects/digi-pet-bunny.jpg",
-    "description": "A 3D bunny that watches your hand through the webcam and strikes a different pose for each gesture.",
+    "description": "An interactive 3D bunny that responds to hand gestures.",
     "skills": [
       "JavaScript",
       "Three.js",
@@ -51,7 +51,7 @@
   {
     "title": "SaaS Churn Prediction",
     "imageSrc": "projects/saas.png",
-    "description": "A logistic regression model that predicts which SaaS customers are likely to cancel.",
+    "description": "Predicting customer churn and identifying what drives it.",
     "skills": [
       "Python",
       "Logistic Regression"
@@ -61,7 +61,7 @@
   {
     "title": "Disease Insights",
     "imageSrc": "projects/diseaseinsight.png",
-    "description": "An exploratory look at disease data in Python, to find which patterns actually matter.",
+    "description": "Exploring patterns and relationships within disease data.",
     "skills": [
       "Python",
       "numpy",
@@ -71,9 +71,9 @@
     "source": "https://github.com/bitudarge/Disease-Insight"
   },
   {
-    "title": "Market Trends Prediction",
+    "title": "Market Trends Analysis",
     "imageSrc": "projects/retailanalytics.png",
-    "description": "A Tableau dashboard that breaks sales data down by segment and region.",
+    "description": "An interactive dashboard exploring sales performance and regional trends.",
     "skills": [
       "Tableau",
       "Data Analysis"
