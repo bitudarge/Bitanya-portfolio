@@ -6,7 +6,6 @@ const EMAIL = "bitanyagetahunn@gmail.com";
 const LINKS = [
   { label: "LinkedIn", href: "https://linkedin.com/in/bitanya-darge-8260b02b2/" },
   { label: "GitHub", href: "https://github.com/bitudarge" },
-  { label: "Résumé", href: "/Bitanya_Darge_Resume.pdf" },
 ];
 
 export function Footer() {
