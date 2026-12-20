@@ -19,7 +19,7 @@
   font-size: clamp(4.5rem, 25vw, 15rem);
   line-height: 0.92;
   letter-spacing: -0.03em;
-  margin-bottom: clamp(32px, 6vh, 56px);
+  margin-bottom: clamp(20px, 4vh, 36px);
 }
 
 /* Line masks clip at the tight line-height; pad them so ascenders and descenders show.
@@ -27,4 +27,62 @@
 .name > div {
   padding-block: 0.12em;
   margin-block: -0.12em;
+}
+
+.intro {
+  margin-bottom: clamp(32px, 6vh, 56px);
+}
+
+/* One line tall at every width so typing never shifts the layout. */
+.line {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 6.5vw, 2.5rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  min-height: 1.2em;
+}
+
+.typed {
+  color: var(--color-accent);
+}
+
+.caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.9em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
+  background: var(--color-accent);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro > * {
+    animation: introIn 500ms ease-out 1s both;
+  }
+
+  .blink {
+    animation: blink 1.05s steps(1) infinite;
+  }
+}
+
+@keyframes introIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
