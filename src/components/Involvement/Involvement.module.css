@@ -34,16 +34,20 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
 }
 
-.item:nth-child(even) .photo {
+.item:nth-child(even) .photoMask {
   order: 2;
+}
+
+.photoMask {
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-surface);
 }
 
 .photo {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 4px;
-  background: var(--color-surface);
 }
 
 .itemTitle {
@@ -97,7 +101,7 @@
     gap: 18px;
   }
 
-  .item:nth-child(even) .photo {
+  .item:nth-child(even) .photoMask {
     order: 0;
   }
 }
