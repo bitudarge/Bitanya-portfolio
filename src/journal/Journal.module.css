@@ -91,6 +91,18 @@
   margin-bottom: clamp(56px, 10vh, 104px);
 }
 
+.featuredPlain {
+  display: block;
+  max-width: 760px;
+  color: inherit;
+  text-decoration: none;
+  margin-bottom: clamp(56px, 10vh, 104px);
+}
+
+.featuredPlain .featuredTitle {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+}
+
 .featured .coverWrap {
   aspect-ratio: 16 / 10;
 }
@@ -264,6 +276,7 @@
   .back:hover,
   .next:hover .nextTitle,
   .featured:hover .featuredTitle,
+  .featuredPlain:hover .featuredTitle,
   .row:hover .rowTitle {
     color: var(--color-accent);
   }

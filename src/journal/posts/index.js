@@ -10,7 +10,6 @@ export const POSTS = [
     topic: "Research",
     summary:
       "My neuroscience SI: if you practice with AI and then lose it, can you still solve the problems on your own?",
-    cover: "/assets/journal/senior-inquiry/cover.jpg",
     Body: SeniorInquiry,
   },
   {

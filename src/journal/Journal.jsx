@@ -45,10 +45,15 @@ function PostList() {
     <>
       <h1 className={styles.listTitle}>Journal</h1>
 
-      <a className={styles.featured} href={`/journal/${featured.slug}`}>
-        <div className={styles.coverWrap}>
-          <img className={styles.cover} src={featured.cover} alt="" />
-        </div>
+      <a
+        className={featured.cover ? styles.featured : styles.featuredPlain}
+        href={`/journal/${featured.slug}`}
+      >
+        {featured.cover && (
+          <div className={styles.coverWrap}>
+            <img className={styles.cover} src={featured.cover} alt="" />
+          </div>
+        )}
         <div className={styles.featuredText}>
           <p className={styles.label}>Latest · {featured.topic}</p>
           <h2 className={styles.featuredTitle}>{featured.title}</h2>
@@ -65,9 +70,11 @@ function PostList() {
                 <h2 className={styles.rowTitle}>{p.title}</h2>
                 <p className={styles.summary}>{p.summary}</p>
               </div>
-              <div className={styles.thumb}>
-                <img className={styles.cover} src={p.cover} alt="" loading="lazy" />
-              </div>
+              {p.cover && (
+                <div className={styles.thumb}>
+                  <img className={styles.cover} src={p.cover} alt="" loading="lazy" />
+                </div>
+              )}
             </a>
           </li>
         ))}
