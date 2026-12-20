@@ -6,7 +6,6 @@
     "location": "",
     "start": "2025-03",
     "end": "2026-12",
-    "summary": "Support reps used to look things up by hand. I rebuilt that process and made the dashboards they use now.",
     "tools": [
       "SQL",
       "Python",
@@ -21,7 +20,6 @@
     "location": "",
     "start": "2026-05",
     "end": "2026-08",
-    "summary": "Worked on helping the college notice students who might leave before they do.",
     "tools": [
       "SQL",
       "Tableau",
@@ -35,7 +33,6 @@
     "location": "",
     "start": "2025-09",
     "end": "2025-12",
-    "summary": "Cleaned up Alzheimer's research data so it could actually be used for modeling.",
     "tools": [
       "Python",
       "SQL",
@@ -49,7 +46,6 @@
     "location": "",
     "start": "2024-05",
     "end": "2026-05",
-    "summary": "Owned the roadmap and shipped the first version of the product.",
     "tools": [
       "Roadmapping",
       "User research",

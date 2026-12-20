@@ -14,19 +14,6 @@ function formatRange(start, end) {
   return `${fmt(start)} – ${end && end.toLowerCase() !== "present" ? fmt(end) : "Present"}`;
 }
 
-// Wraps figures like "80%", "50,000+" or "300+" so they stand out.
-function withNumbers(text) {
-  return text.split(/(\d+(?:[,.]\d+)*\+?%?)/).map((part, i) =>
-    i % 2 ? (
-      <span key={i} className={styles.num}>
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  );
-}
-
 export const Experience = () => {
   const reduced = useReducedMotion();
 
@@ -48,7 +35,6 @@ export const Experience = () => {
             <div>
               <h3 className={styles.role}>{item.role}</h3>
               <p className={styles.org}>{item.org}</p>
-              <p className={styles.summary}>{withNumbers(item.summary)}</p>
               <ul className={styles.tools} aria-label="Tools">
                 {item.tools.map((tool) => (
                   <li key={tool}>{tool}</li>
