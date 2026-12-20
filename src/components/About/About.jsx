@@ -18,7 +18,10 @@ const technologies = [
 export const About = () => {
   return (
     <section className={styles.container} id="about">
-      <RevealHeading className={styles.title}>About</RevealHeading>
+      <div className={styles.side}>
+        <RevealHeading className={styles.title}>About</RevealHeading>
+        <div className={styles.morph} data-morph-slot="about" aria-hidden="true" />
+      </div>
 
       <div className={styles.body}>
         <p className={styles.lede}>

@@ -1,7 +1,7 @@
 import styles from "./Footer.module.css";
 import { RevealHeading } from "../motion/RevealHeading";
 
-const EMAIL = "bitanyagetahunn@gmail.com";
+const EMAIL = "bitanyadarge@gmail.com";
 
 const LINKS = [
   { label: "LinkedIn", href: "https://linkedin.com/in/bitanya-darge-8260b02b2/" },
@@ -11,12 +11,12 @@ const LINKS = [
 export function Footer() {
   return (
     <footer id="contact" className={styles.footer}>
-      <RevealHeading className={styles.heading}>Say hello</RevealHeading>
+      <div>
+        <RevealHeading className={styles.heading}>Say hello</RevealHeading>
+        <div className={styles.morph} data-morph-slot="contact" aria-hidden="true" />
+      </div>
 
       <div>
-        <p className={styles.lede}>
-          If you want to work together, or just want to talk about data, my inbox is open.
-        </p>
         <a className={styles.cta} href={`mailto:${EMAIL}`}>
           {EMAIL}
         </a>

@@ -90,123 +90,36 @@ function normalize(points) {
   return points;
 }
 
-function brain(n, rnd) {
-  const hemisphere = (side) => ({
-    weight: 0.42,
+function sphere(n, rnd) {
+  const shell = { sample: () => unitVector(rnd).map((v) => v * (0.85 + rnd() * 0.15)) };
+  return fill([{ weight: 1, sample: shell.sample }], n, rnd);
+}
+
+// A small neural network: layers of nodes joined by dotted lines.
+function network(n, rnd) {
+  const layers = [4, 6, 6, 2];
+  const nodes = layers.map((count, l) =>
+    Array.from({ length: count }, (_, k) => [-0.9 + l * 0.6, ((count - 1) / 2 - k) * 0.3, 0]),
+  );
+  const node = ([cx, cy, cz]) => ({
+    weight: 1,
     sample() {
       const u = unitVector(rnd);
-      u[0] = Math.abs(u[0]) * side;
-      // Folds: a ripple on the surface so it reads as a brain, not an egg.
-      const fold = 1 + 0.07 * Math.sin(10 * u[1] + 3 * Math.sin(7 * u[2])) * Math.sin(9 * u[2] + 4 * u[0]);
-      let y = u[1] * 0.62 * fold;
-      if (y < -0.28) y = -0.28 + (y + 0.28) * 0.35;
-      return [u[0] * 0.55 * fold + side * 0.05, y, u[2] * 0.85 * fold];
+      const r = 0.075 * Math.cbrt(rnd());
+      return [cx + u[0] * r, cy + u[1] * r, cz + u[2] * r];
     },
   });
-  const cerebellum = {
-    weight: 0.1,
-    sample() {
-      const u = unitVector(rnd);
-      const r = 1 + 0.05 * Math.sin(28 * u[1]);
-      return [u[0] * 0.42 * r, -0.42 + u[1] * 0.2 * r, -0.52 + u[2] * 0.26 * r];
-    },
-  };
-  const stem = {
-    weight: 0.06,
-    sample() {
-      const t = rnd();
-      const a = rnd() * Math.PI * 2;
-      return [Math.cos(a) * 0.11, -0.4 - t * 0.5, -0.22 - t * 0.12 + Math.sin(a) * 0.11];
-    },
-  };
-  // Built front-to-back along z; turned so it shows its side profile.
-  return fill([hemisphere(-1), hemisphere(1), cerebellum, stem], n, rnd).map((v, i, a) =>
-    i % 3 === 0 ? a[i + 2] : i % 3 === 2 ? -a[i - 2] : v,
-  );
-}
-
-function barChart(n, rnd) {
-  const heights = [0.45, 0.75, 0.6, 1.05, 1.5];
-  const base = -0.75;
-  const bars = heights.map((h, i) => box(-0.76 + i * 0.38, base + h / 2, 0, 0.26, h, 0.26));
-  const axis = line([
-    [-1.0, 0.85, 0],
-    [-1.0, base, 0],
-    [1.0, base, 0],
-  ]);
-  return fill(
-    [...bars.map((b) => ({ weight: b.area, sample: b.sample })), { weight: axis.length * 0.12, sample: axis.sample }],
-    n,
-    rnd,
-  );
-}
-
-function laptop(n, rnd) {
-  const base = box(0, -0.35, 0.1, 1.7, 0.06, 1.1);
-  const screen = box(0, 0.55, 0, 1.7, 1.1, 0.04);
-  const tilt = (15 * Math.PI) / 180;
-  const hinge = [0, -0.32, -0.45];
-  const screenSample = () => {
-    const [x, y, z] = screen.sample(rnd);
-    return [x, hinge[1] + y * Math.cos(tilt) - z * Math.sin(tilt), hinge[2] - y * Math.sin(tilt) + z * Math.cos(tilt)];
-  };
-  const keys = {
-    sample() {
-      const x = Math.round((rnd() - 0.5) * 14) / 10;
-      const z = -0.32 + Math.round(rnd() * 5) / 10;
-      return [x + (rnd() - 0.5) * 0.05, -0.31, z + (rnd() - 0.5) * 0.05];
-    },
-  };
+  const edges = [];
+  for (let l = 1; l < nodes.length; l++) {
+    for (const a of nodes[l - 1]) for (const b of nodes[l]) edges.push(line([a, b], 0.008));
+  }
+  const nodeParts = nodes.flat().map(node);
+  const nodeWeight = 0.45 / nodeParts.length;
+  const edgeLength = edges.reduce((sum, e) => sum + e.length, 0);
   return fill(
     [
-      { weight: 0.38, sample: base.sample },
-      { weight: 0.47, sample: screenSample },
-      { weight: 0.15, sample: keys.sample },
-    ],
-    n,
-    rnd,
-  );
-}
-
-function trophy(n, rnd) {
-  const profile = (y) => {
-    if (y > 0.1) {
-      const t = (0.85 - y) / 0.75;
-      return 0.12 + 0.48 * Math.sqrt(Math.max(0, 1 - t * t));
-    }
-    return 0.08 + 0.06 * Math.exp(-((y + 0.15) ** 2) / 0.004);
-  };
-  const body = {
-    sample() {
-      for (;;) {
-        const y = -0.45 + rnd() * 1.3;
-        const r = profile(y);
-        if (rnd() * 0.6 < r) {
-          const a = rnd() * Math.PI * 2;
-          return [Math.cos(a) * r, y, Math.sin(a) * r];
-        }
-      }
-    },
-  };
-  const handle = (side) => ({
-    sample() {
-      const a = (rnd() - 0.5) * Math.PI * 1.1;
-      const tube = rnd() * Math.PI * 2;
-      const R = 0.2;
-      const r = 0.03;
-      const cx = side * (0.56 + Math.cos(a) * (R + r * Math.cos(tube)));
-      return [cx, 0.5 + Math.sin(a) * (R + r * Math.cos(tube)), r * Math.sin(tube)];
-    },
-  });
-  const plinth = box(0, -0.6, 0, 0.75, 0.3, 0.75);
-  const step = box(0, -0.42, 0, 0.45, 0.06, 0.45);
-  return fill(
-    [
-      { weight: 0.55, sample: body.sample },
-      { weight: 0.07, sample: handle(-1).sample },
-      { weight: 0.07, sample: handle(1).sample },
-      { weight: 0.25, sample: plinth.sample },
-      { weight: 0.06, sample: step.sample },
+      ...nodeParts.map((p) => ({ weight: nodeWeight, sample: p.sample })),
+      ...edges.map((e) => ({ weight: (0.55 * e.length) / edgeLength, sample: e.sample })),
     ],
     n,
     rnd,
@@ -247,5 +160,5 @@ function envelope(n, rnd) {
 }
 
 export function buildShapes(n) {
-  return [brain, barChart, laptop, trophy, envelope].map((make, i) => make(n, random(7 + i)));
+  return { sphere: sphere(n, random(7)), network: network(n, random(8)), envelope: envelope(n, random(9)) };
 }

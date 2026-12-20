@@ -11,12 +11,6 @@
   padding: 120px var(--page-x) clamp(40px, 8vh, 80px);
 }
 
-.intro {
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-  margin-bottom: 16px;
-}
-
 .name {
   display: flex;
   flex-direction: column;
@@ -33,40 +27,4 @@
 .name > div {
   padding-block: 0.12em;
   margin-block: -0.12em;
-}
-
-.bottom {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px 48px;
-  padding-top: 24px;
-  border-top: 1px solid var(--color-border);
-}
-
-.lede {
-  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
-  line-height: 1.6;
-  color: var(--color-text-muted);
-  max-width: 42ch;
-}
-
-.primary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 26px;
-  border-radius: 999px;
-  background: var(--color-text);
-  color: var(--color-bg);
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color 200ms ease-out;
-}
-
-@media (hover: hover) {
-  .primary:hover {
-    background: var(--color-accent);
-  }
 }

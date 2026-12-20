@@ -1,20 +1,19 @@
 @import "../../vars.css";
 
 .container {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-  gap: clamp(24px, 5vw, 80px);
   max-width: var(--max-w);
   margin: 0 auto;
   padding: clamp(72px, 12vh, 140px) var(--page-x);
   border-top: 1px solid var(--color-border);
 }
 
-/* Pinned: one screen tall, the row centered in it. */
+/* Pinned: one screen tall, the heading and row centered in it. */
 .container[data-pinned] {
   min-height: 100vh;
   min-height: 100svh;
-  align-content: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding-block: 96px 48px;
 }
 
@@ -23,19 +22,20 @@
   font-weight: 400;
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.1;
+  margin-bottom: clamp(32px, 5vh, 56px);
 }
 
-.gallery {
-  min-width: 0;
-}
-
+/* The row runs to both screen edges; its padding lines the first card up
+   with the heading. */
 .viewport {
+  --edge: max(var(--page-x), calc((100vw - var(--max-w)) / 2 + var(--page-x)));
+  margin-inline: calc(-1 * var(--edge));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  margin-right: calc(-1 * var(--page-x));
-  padding-right: var(--page-x);
 }
 
 .viewport::-webkit-scrollbar {
@@ -44,16 +44,11 @@
 
 .viewport:focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 6px;
+  outline-offset: -2px;
 }
 
-/* Pinned rows slide past the right edge of the screen but stop at the
-   left column, so they never cross the heading or the 3D object. */
 [data-pinned] .viewport {
-  overflow: visible;
-  margin-right: 0;
-  padding-right: 0;
-  clip-path: inset(-50% -100vw -50% 0);
+  overflow: hidden;
 }
 
 .track {
@@ -65,7 +60,7 @@
 
 .card,
 .textCard {
-  width: clamp(260px, 28vw, 380px);
+  width: clamp(280px, 30vw, 400px);
   scroll-snap-align: start;
 }
 
@@ -116,29 +111,7 @@
   border-top: 1px solid var(--color-border);
 }
 
-.progress {
-  display: none;
-}
-
-[data-pinned] .progress {
-  display: block;
-  height: 1px;
-  margin-top: clamp(24px, 4vh, 40px);
-  background: var(--color-border);
-}
-
-.progressBar {
-  height: 100%;
-  background: var(--color-text);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-}
-
 @media (max-width: 830px) {
-  .container {
-    grid-template-columns: 1fr;
-  }
-
   .card,
   .textCard {
     width: min(78vw, 360px);

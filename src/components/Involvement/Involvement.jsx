@@ -15,7 +15,6 @@ export const Involvement = () => {
   const sectionRef = useRef(null);
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
-  const progressRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -35,7 +34,11 @@ export const Involvement = () => {
     // Computer: the section holds still while the row slides left.
     mm.add("(min-width: 831px) and (prefers-reduced-motion: no-preference)", () => {
       section.dataset.pinned = "";
-      const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const distance = () => {
+        const { paddingLeft, paddingRight } = getComputedStyle(viewport);
+        const room = viewport.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+        return Math.max(0, track.scrollWidth - room);
+      };
 
       const slide = gsap.to(track, {
         x: () => -distance(),
@@ -47,7 +50,6 @@ export const Involvement = () => {
           scrub: 0.5,
           pin: true,
           invalidateOnRefresh: true,
-          onUpdate: (self) => gsap.set(progressRef.current, { scaleX: self.progress }),
         },
       });
 
@@ -78,44 +80,39 @@ export const Involvement = () => {
     <section ref={sectionRef} className={styles.container} id="involvement">
       <RevealHeading className={styles.title}>Involvement</RevealHeading>
 
-      <div className={styles.gallery}>
-        <div
-          ref={viewportRef}
-          className={styles.viewport}
-          tabIndex={0}
-          role="region"
-          aria-label="Involvement, scrolls sideways"
-        >
-          <ol ref={trackRef} className={styles.track}>
-            {story.map((item) => (
-              <li key={item.title} className={item.src ? styles.card : styles.textCard} data-card>
-                {item.src && (
-                  <div className={styles.photoMask} data-mask>
-                    <img
-                      className={styles.photo}
-                      src={getImageUrl(item.src)}
-                      alt={item.title}
-                      loading="lazy"
-                    />
-                  </div>
-                )}
-                <h3 className={styles.itemTitle}>{item.title}</h3>
-                {item.when && <p className={styles.when}>{item.when}</p>}
-                {item.body && <p className={styles.body}>{item.body}</p>}
-                {item.roles && (
-                  <ul className={styles.roles}>
-                    {item.roles.map((r) => (
-                      <li key={r}>{r}</li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className={styles.progress} aria-hidden="true">
-          <div ref={progressRef} className={styles.progressBar} />
-        </div>
+      <div
+        ref={viewportRef}
+        className={styles.viewport}
+        tabIndex={0}
+        role="region"
+        aria-label="Involvement, scrolls sideways"
+      >
+        <ol ref={trackRef} className={styles.track}>
+          {story.map((item) => (
+            <li key={item.title} className={item.src ? styles.card : styles.textCard} data-card>
+              {item.src && (
+                <div className={styles.photoMask} data-mask>
+                  <img
+                    className={styles.photo}
+                    src={getImageUrl(item.src)}
+                    alt={item.title}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <h3 className={styles.itemTitle}>{item.title}</h3>
+              {item.when && <p className={styles.when}>{item.when}</p>}
+              {item.body && <p className={styles.body}>{item.body}</p>}
+              {item.roles && (
+                <ul className={styles.roles}>
+                  {item.roles.map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

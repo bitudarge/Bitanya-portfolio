@@ -34,15 +34,6 @@ export const Hero = () => {
           }),
       });
 
-      gsap.from(root.querySelectorAll("[data-hero-fade]"), {
-        opacity: 0,
-        y: 16,
-        duration: 0.8,
-        ease: "power3.out",
-        delay: 0.6,
-        stagger: 0.1,
-      });
-
       gsap.to(name, {
         yPercent: -14,
         opacity: 0.2,
@@ -89,22 +80,11 @@ export const Hero = () => {
 
   return (
     <section id="home" ref={rootRef} className={styles.container}>
-      <p className={styles.intro} data-hero-fade>
-        Data science and neuroscience, Augustana College
-      </p>
       <h1 ref={nameRef} className={styles.name}>
         Bitanya
         <br />
         Darge
       </h1>
-      <div className={styles.bottom}>
-        <p className={styles.lede} data-hero-fade>
-          I&rsquo;m a data analyst at John Deere. I like building things people actually use.
-        </p>
-        <a className={styles.primary} href="#projects" data-hero-fade>
-          See my work
-        </a>
-      </div>
     </section>
   );
 };
