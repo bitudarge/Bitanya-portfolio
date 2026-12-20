@@ -60,7 +60,8 @@ export function Nibbles() {
         Explaining recommendations also showed me a bug I wouldn&rsquo;t have noticed otherwise. For
         people who had only taken the quiz, the &ldquo;why&rdquo; text said things like &ldquo;because
         you rated&hellip;&rdquo; when they hadn&rsquo;t rated anything. The recommendation was fine,
-        but the reason was made up. If you&rsquo;re going to show your reasoning, it has to be true.
+        but the reason was made up, so I rewrote the explanations to only mention what you&rsquo;d
+        actually done.
       </p>
 
       <h2>Redesigning based on real use</h2>
@@ -79,14 +80,14 @@ export function Nibbles() {
       <p>
         Streaks went the same way. I built a system where you could bank &ldquo;rest days&rdquo; to
         protect your streak, and it was clever but confusing. I replaced it with a simple daily
-        streak: tap &ldquo;I read today&rdquo; and it counts. Simpler worked better.
+        streak: tap &ldquo;I read today&rdquo; and it counts.
       </p>
 
       <h2>Where it is now</h2>
       <p>
-        57 people use Nibbles now, including the friends it started with. Building it taught me that
-        the technical work is only half of it. The other half is noticing where people get stuck and
-        being willing to throw out something you worked hard on when a simpler version is better.
+        57 people use Nibbles now, including the friends it started with. The code was the part I
+        expected to be hard. The harder part was watching where people got stuck, and throwing out
+        things I&rsquo;d worked hard on when a simpler version worked better.
       </p>
     </>
   );
