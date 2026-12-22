@@ -114,7 +114,7 @@ export function createStage({ host, root, lite }) {
       if (pointer.seen) {
         const link = pointer.link?.getBoundingClientRect();
         best.x = pointer.x;
-        best.y = link ? link.top - best.size * 0.45 : pointer.y - 46;
+        best.y = Math.max(H * 0.2, link ? link.top - best.size * 0.45 : pointer.y - 46);
       } else {
         best.x += Math.sin(t * 0.62) * W * 0.36;
         best.y += Math.sin(t * 1.24) * H * 0.08;
