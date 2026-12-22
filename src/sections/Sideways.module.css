@@ -1,0 +1,273 @@
+.sideways {
+  position: relative;
+}
+
+/* Large viewport height, so the flowers stay rooted when a phone's address
+   bar slides away; panels use the small one, so their text always fits. */
+.inner {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: clip;
+}
+
+.track {
+  --pad: clamp(28px, 7vw, 120px);
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(36px, 6vw, 104px);
+  flex: none;
+  height: 100vh;
+  height: 100svh;
+  padding: 88px var(--pad) max(120px, 20svh);
+}
+
+.perch {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+.home {
+  --bee-x: 76%;
+  --bee-y: 55%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  width: 96vw;
+  padding-left: var(--page-x);
+  padding-bottom: max(140px, 24svh);
+}
+
+.name {
+  flex: 1;
+  min-height: 0;
+  width: min(70vw, 1120px);
+}
+
+.name span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tagline {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin-bottom: clamp(18px, 3.4svh, 36px);
+}
+
+.lede {
+  width: min(80vw, 660px);
+}
+
+.big {
+  font-size: clamp(1.25rem, 2.1vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+.tools {
+  width: min(78vw, 420px);
+}
+
+.tools dl {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.tools dt {
+  font-weight: 700;
+}
+
+.tools dd {
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.copy {
+  width: min(80vw, 480px);
+}
+
+.org {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: clamp(1.7rem, 3vw, 2.7rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.role {
+  margin-top: 10px;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-weight: 600;
+}
+
+.dates {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+}
+
+.text {
+  margin-top: 18px;
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.tools .text {
+  margin-top: 0;
+}
+
+.used {
+  margin-top: 14px;
+  color: var(--color-text-muted);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2svh, 22px);
+  width: min(78vw, 46svh, 460px);
+}
+
+.comb {
+  width: 100%;
+  overflow: visible;
+}
+
+.figure figcaption {
+  font-size: 1.15rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.figure b {
+  display: inline-block;
+  min-width: 2.2em;
+  margin-right: 4px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.pair {
+  align-items: flex-start;
+  gap: clamp(120px, 24vw, 420px);
+  padding-top: 38svh;
+}
+
+.pair .copy {
+  width: min(74vw, 400px);
+}
+
+.members {
+  width: min(84vw, 56svh, 580px);
+  aspect-ratio: 1;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.bloom {
+  justify-content: center;
+  width: 100vw;
+}
+
+.flower {
+  width: min(70vw, 54svh);
+  aspect-ratio: 1;
+}
+
+@media (max-width: 700px) {
+  .home {
+    --bee-x: 66%;
+    --bee-y: 65%;
+    padding-top: 100px;
+  }
+  .name {
+    flex: none;
+    width: 88vw;
+    height: 33svh;
+  }
+}
+
+/* Reduced motion, no WebGL or a very short screen: an ordinary page. */
+:global([data-plain]) .sideways {
+  height: auto;
+}
+:global([data-plain]) .inner {
+  position: static;
+  height: auto;
+}
+:global([data-plain]) .track {
+  position: relative;
+  flex-direction: column;
+  width: auto;
+  height: auto;
+}
+:global([data-plain]) .panel {
+  flex-wrap: wrap;
+  width: auto;
+  height: auto;
+  padding-block: clamp(48px, 9vh, 96px);
+}
+:global([data-plain]) .panel:nth-of-type(even) {
+  background: var(--butter);
+}
+:global([data-plain]) .home {
+  padding-top: 140px;
+}
+:global([data-plain]) .name {
+  flex: none;
+  width: auto;
+}
+:global([data-plain]) .name span {
+  position: static;
+  clip-path: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4rem, 15vw, 12rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+:global([data-plain]) .members,
+:global([data-plain]) .panel.bloom {
+  display: none;
+}

@@ -1,20 +1,25 @@
 :root {
-  /* Warm ivory paper, near-black ink, one deep wine accent.
-     Contrast on --color-bg: text 16:1, muted 6.4:1, accent 8.3:1. */
-  --color-bg: #f6f2ec;
-  --color-surface: #ede6dc;
-  --color-text: #1b1714;
-  --color-text-muted: #5f5650;
-  --color-border: rgba(27, 23, 20, 0.12);
+  /* Soft sky, butter and blush with navy ink. Muted text and the rose accent
+     keep at least 4.5:1 on every background used. */
+  --sky: #d3eafb;
+  --butter: #ffefb8;
+  --blush: #ffdfe7;
+  --honey: #ffd257;
 
-  --color-accent: #7a2e3a;
-  --color-accent-rgb: 122, 46, 58;
+  --color-bg: #f5fafe;
+  --color-surface: #e3f1fb;
+  --color-text: #1c3354;
+  --color-text-muted: #465c7a;
+  --color-border: rgba(28, 51, 84, 0.14);
 
-  --shadow-color: 27, 23, 20;
+  --color-accent: #a83256;
+  --color-accent-rgb: 168, 50, 86;
 
-  --font-display: "Newsreader Variable", Georgia, serif;
-  --font-body: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-color: 28, 51, 84;
 
-  --page-x: clamp(16px, 6vw, 96px);
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-body: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --page-x: clamp(20px, 6vw, 96px);
   --max-w: 1180px;
 }

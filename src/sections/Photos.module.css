@@ -1,0 +1,83 @@
+.photos {
+  position: relative;
+  padding: clamp(72px, 12vh, 128px) var(--page-x) clamp(96px, 16vh, 180px);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin-bottom: clamp(32px, 6vh, 64px);
+}
+
+.perch {
+  position: absolute;
+  top: clamp(90px, 15vh, 160px);
+  right: 14%;
+  width: 1px;
+  height: 1px;
+}
+
+.pile {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 4vh, 48px) clamp(16px, 2.4vw, 36px);
+  max-width: 1320px;
+  margin: 0 auto;
+  list-style: none;
+}
+
+.pile li {
+  position: relative;
+}
+
+.pile button {
+  display: block;
+  width: 100%;
+  padding: 8px 8px 14px;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 36px -20px rgba(var(--shadow-color), 0.45);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+
+.pile span {
+  display: block;
+  padding: 12px 8px 0;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .pile {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pile span {
+    min-height: calc(12px + 2.5em);
+    font-size: 0.95rem;
+    white-space: normal;
+  }
+}
+
+:global([data-plain]) .photos {
+  background: var(--blush);
+}

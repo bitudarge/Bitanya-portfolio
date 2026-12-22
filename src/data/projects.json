@@ -26,9 +26,9 @@
     "demo": "https://www.campus-ex.com/"
   },
   {
-    "title": "Alzheimer's Screening Model",
+    "title": "Alzheimer’s Screening Model",
     "imageSrc": "projects/alzheimers.png",
-    "description": "Exploring early Alzheimer's detection through machine learning and biomarker data.",
+    "description": "Exploring early Alzheimer’s detection through machine learning and biomarker data.",
     "skills": [
       "Python",
       "Machine Learning"

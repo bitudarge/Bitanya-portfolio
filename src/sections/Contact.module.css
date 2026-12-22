@@ -1,0 +1,53 @@
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100lvh;
+  padding: 100px 20px max(200px, 30vh);
+  text-align: center;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.4rem, 10vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+/* The gap above leaves room for the bee to land. */
+.email {
+  margin-top: clamp(110px, 19vh, 180px);
+  padding: 14px 30px;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  text-decoration: none;
+  transition: background-color 160ms ease-out;
+}
+
+.contact ul {
+  display: flex;
+  gap: 28px;
+  margin-top: 18px;
+  list-style: none;
+}
+
+.contact li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+@media (hover: hover) {
+  .email:hover {
+    background: var(--color-accent);
+  }
+}
