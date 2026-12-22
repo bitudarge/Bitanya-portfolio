@@ -4,9 +4,9 @@ const EMAIL = "bitanyadarge@gmail.com";
 
 export function Contact() {
   return (
-    <footer id="contact" data-bg="#cfe8fb" className={styles.contact}>
-      <h2 className={styles.title}>Say hello</h2>
-      <a className={styles.email} href={`mailto:${EMAIL}`} data-perch data-land data-size="150" data-yaw="-0.35">
+    <footer id="contact" data-bg="#e9ede0" className={styles.contact}>
+      <h2 className={styles.title}>Say hello.</h2>
+      <a className={styles.email} href={`mailto:${EMAIL}`} data-perch data-land data-size="135" data-yaw="-0.35">
         {EMAIL}
       </a>
       <ul>

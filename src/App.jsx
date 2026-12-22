@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
+import "@fontsource-variable/newsreader";
 import { Sideways } from "./sections/Sideways";
-import { Projects } from "./sections/Projects";
 import { Photos } from "./sections/Photos";
 import { Contact } from "./sections/Contact";
 import { Menu } from "./sections/Menu";
@@ -13,7 +13,7 @@ const SLEEP_MS = 1100;
 
 function canFly() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  if (window.innerHeight < 480) return false;
+  if (window.innerHeight < 590 || (window.innerWidth < 760 && window.innerHeight < 640)) return false;
   return Boolean(document.createElement("canvas").getContext("webgl2"));
 }
 
@@ -145,8 +145,7 @@ export default function App() {
       <div data-backdrop className="backdrop" />
       <Menu onGo={onGo} />
       <main>
-        <Sideways />
-        <Projects onOpen={setItem} onVisit={onVisit} />
+        <Sideways onOpen={setItem} onVisit={onVisit} onGo={onGo} />
         <Photos onOpen={setItem} />
       </main>
       <Contact />

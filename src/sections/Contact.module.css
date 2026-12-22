@@ -51,3 +51,9 @@
     background: var(--color-accent);
   }
 }
+
+.title{font-family:var(--font-editorial);font-weight:470;font-size:clamp(3.4rem,8vw,7.4rem);letter-spacing:-.025em;}
+.contact{padding-bottom:max(125px,18vh);}
+.email{margin-top:clamp(86px,13vh,135px);border-radius:3px;background:transparent;color:var(--color-text);border:1px solid var(--color-text);font-size:clamp(1rem,1.9vw,1.4rem);}
+.email:hover{background:var(--color-text);color:var(--color-bg);}
+.contact li a{font-size:1rem;}

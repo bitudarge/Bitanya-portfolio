@@ -6,7 +6,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 const R = 0.42;
 const X = R * 2;
 const CAP = 1.36;
-const THICK = 0.185;
+const THICK = 0.125;
 
 const arc = (cx, cy, rx, ry, from, to, steps = 18) =>
   Array.from({ length: steps + 1 }, (_, i) => {
@@ -97,11 +97,11 @@ const LINE = 1.9;
 export function createLetters(lines) {
   const group = new THREE.Group();
   const material = new THREE.MeshPhysicalMaterial({
-    color: "#ff9db5",
-    roughness: 0.32,
-    clearcoat: 0.9,
-    clearcoatRoughness: 0.18,
-    envMapIntensity: 0.55,
+    color: "#788c6d",
+    roughness: 0.69,
+    clearcoat: 0.16,
+    clearcoatRoughness: 0.52,
+    envMapIntensity: 0.42,
   });
   const cache = {};
   let widest = 0;

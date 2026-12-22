@@ -2,9 +2,9 @@ import { useRef } from "react";
 import styles from "./Menu.module.css";
 
 const LINKS = [
+  ["#projects", "Work"],
   ["#about", "About"],
   ["#experience", "Experience"],
-  ["#projects", "Projects"],
   ["#involvement", "Involvement"],
   ["#contact", "Contact"],
 ];
@@ -18,9 +18,8 @@ export function Menu({ onGo }) {
         <a className={styles.name} href="#home" onClick={onGo}>
           Bitanya Darge
         </a>
-        <button type="button" className={styles.toggle} onClick={() => ref.current.showModal()}>
-          Menu
-        </button>
+        <div className={styles.headerRight}><nav className={styles.direct} aria-label="Quick navigation"><a href="#projects" onClick={onGo}>Work</a><a href="#about" onClick={onGo}>About</a><a href="/journal">Journal</a><a href="#contact" onClick={onGo}>Contact</a></nav><button type="button" className={styles.toggle} onClick={() => ref.current.showModal()} aria-label="Open full menu">Menu</button></div>
+        <div className={styles.progress} aria-hidden="true"><i data-progress /></div>
       </header>
       <dialog
         ref={ref}

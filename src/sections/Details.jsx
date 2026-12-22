@@ -31,7 +31,7 @@ export function Details({ item, onClose }) {
           <img
             src={getImageUrl(item.imageSrc ?? item.src)}
             alt=""
-            style={item.imageFit === "contain" ? { objectFit: "contain" } : undefined}
+            style={item.imageSrc ? { objectFit: "contain" } : undefined}
           />
           <div className={styles.text}>
             <h2 id="details-title">{item.title}</h2>

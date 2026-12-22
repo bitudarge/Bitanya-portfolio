@@ -1,7 +1,7 @@
 import styles from "./Sideways.module.css";
 import history from "../data/history.json";
 import { HexGrid } from "./HexGrid";
-import { Cloud } from "./Cloud";
+import { Projects } from "./Projects";
 
 const TOOLS = [
   { label: "Languages", tools: ["Python", "SQL", "JavaScript"] },
@@ -36,31 +36,29 @@ function Job({ id, children, tools = true }) {
   );
 }
 
-export function Sideways() {
+export function Sideways({ onOpen, onVisit, onGo }) {
   return (
     <section data-sideways className={styles.sideways}>
       <div data-inner className={styles.inner}>
         <div data-track className={styles.track}>
-          <Cloud depth={0.35} style={{ left: "52vw", top: "6%", width: "min(520px, 70vw)" }} />
-          <Cloud depth={0.55} flip style={{ left: "4vw", top: "44%", width: "min(380px, 54vw)" }} />
-          <Cloud depth={0.25} style={{ left: "150vw", top: "2%", width: "min(460px, 64vw)" }} />
-          <Cloud depth={0.45} flip style={{ left: "214vw", top: "3%", width: "min(600px, 80vw)" }} />
-          <Cloud depth={0.3} style={{ left: "290vw", top: "8%", width: "min(480px, 66vw)" }} />
 
-          <div data-panel data-bg="#cfe8fb" id="home" className={`${styles.panel} ${styles.home}`}>
+          <div data-panel data-bg="#f5f2e9" id="home" className={`${styles.panel} ${styles.home}`}>
             <h1 data-name className={styles.name}>
               <span>
                 Bitanya <br />
                 Darge
               </span>
             </h1>
-            <p className={styles.tagline}>Data analyst, builder and researcher.</p>
-            <Perch size="290" yaw="-0.55" style={{ left: "var(--bee-x)", top: "var(--bee-y)" }} />
+            <div className={styles.heroBottom}><p className={styles.tagline}>Data analyst, builder and researcher.</p><a className={styles.heroLink} href="#projects" onClick={onGo}>Explore my work <span aria-hidden="true">→</span></a></div>
+            <div className={styles.flightOrbit} aria-hidden="true"><i/><i/><i/></div>
+            <Perch size="225" yaw="-0.55" style={{ left: "var(--bee-x)", top: "var(--bee-y)" }} />
           </div>
 
-          <div data-panel data-bg="#e2f2fd" id="about" className={styles.panel}>
+          <Projects onOpen={onOpen} onVisit={onVisit} />
+
+          <div data-panel data-bg="#f1f0e5" id="about" className={styles.panel}>
             <div className={styles.lede}>
-              <h2 className={styles.title}>About</h2>
+              <h2 className={styles.title}>A little about me.</h2>
               <p className={styles.big}>
                 I just graduated from Augustana College with a degree in data science and neuroscience.
                 I like taking something messy and making it useful to the people who need it.
@@ -79,12 +77,12 @@ export function Sideways() {
                 ))}
               </dl>
             </div>
-            <Perch size="170" yaw="-0.5" style={{ right: "calc(var(--pad) * 0.6)", top: "27%" }} />
+            <Perch size="135" yaw="-0.5" style={{ right: "calc(var(--pad) * 0.6)", top: "17%" }} />
           </div>
 
-          <div data-panel data-bg="#ffefb8" id="experience" className={styles.panel}>
+          <div data-panel data-bg="#f1eee1" id="experience" className={styles.panel}>
             <div className={styles.copy}>
-              <h2 className={styles.title}>Experience</h2>
+              <h2 className={styles.title}>What I’ve done.</h2>
               <Job id="john-deere-2025">
                 Automated a manual part-number lookup with SQL and Databricks, which cut search time by 80%.
               </Job>
@@ -102,10 +100,10 @@ export function Sideways() {
                 <b data-number="deere-cells">80%</b> less search time
               </figcaption>
             </figure>
-            <Perch size="150" yaw="-0.6" style={{ right: "calc(var(--pad) * 0.5)", top: "25%" }} />
+            <Perch size="130" yaw="-0.6" style={{ right: "calc(var(--pad) * 0.5)", top: "18%" }} />
           </div>
 
-          <div data-panel data-bg="#ffe0e8" className={styles.panel}>
+          <div data-panel data-bg="#edf0e4" className={styles.panel}>
             <figure className={styles.figure}>
               <HexGrid
                 id="research-cells"
@@ -124,23 +122,23 @@ export function Sideways() {
                 students who needed support earlier.
               </Job>
             </div>
-            <Perch size="150" yaw="-0.7" style={{ right: "calc(var(--pad) * 0.7)", top: "25%" }} />
+            <Perch size="130" yaw="-0.7" style={{ right: "calc(var(--pad) * 0.7)", top: "25%" }} />
           </div>
 
-          <div data-panel data-bg="#d6ecfc" className={`${styles.panel} ${styles.pair}`}>
+          <div data-panel data-bg="#eceee1" className={`${styles.panel} ${styles.pair}`}>
             <div className={styles.copy}>
               <Job id="augustana-research-2025" />
             </div>
-            <Perch size="190" yaw="0.5" style={{ left: "50%", top: "27%" }} />
+            <Perch size="140" yaw="0.5" style={{ left: "50%", top: "18%" }} />
             <div className={styles.copy}>
               <Job id="osl-2024" tools={false} />
             </div>
           </div>
 
-          <div data-panel data-bg="#eef6e4" id="club" className={styles.panel}>
+          <div data-panel data-bg="#e5e9d9" id="club" className={styles.panel}>
             <div data-members className={styles.members} role="img" aria-label="140 flowers, one for each club member" />
             <div className={styles.copy}>
-              <h3 className={styles.org}>Data Analytics Club</h3>
+              <p className={styles.eyebrow}>Community</p><h3 className={styles.org}>Data Analytics Club</h3>
               <p className={styles.role}>Founder and President</p>
               <p className={styles.text}>
                 I founded Augustana’s Data Analytics Club and grew it to about 140 members before handing
@@ -150,11 +148,11 @@ export function Sideways() {
                 Read the story
               </a>
             </div>
-            <Perch size="150" yaw="-0.6" style={{ right: "calc(var(--pad) * 0.6)", top: "24%" }} />
+            <Perch size="130" yaw="-0.6" style={{ right: "calc(var(--pad) * 0.6)", top: "17%" }} />
           </div>
 
-          <div data-panel data-bg="#d6ecfc" className={`${styles.panel} ${styles.bloom}`}>
-            <div data-bloom className={styles.flower} />
+          <div data-panel data-bg="#eceee1" className={`${styles.panel} ${styles.bloom}`}>
+            <div data-bloom className={styles.flower} /><p className={styles.bloomHint}>A few memories from along the way <span aria-hidden="true">↓</span></p>
           </div>
         </div>
       </div>

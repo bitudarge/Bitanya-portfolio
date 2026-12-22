@@ -1,6 +1,6 @@
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (v) => v * v * (3 - 2 * v);
-const DIVE_SCREENS = 1.5;
+const DIVE_SCREENS = 0.85;
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
@@ -17,6 +17,7 @@ export function createScroll(root) {
   const track = q("[data-track]");
   const backdrop = q("[data-backdrop]");
   const pile = q("[data-pile]");
+  const progress = q("[data-progress]");
   const m = { W: 1, H: 1, distance: 1, dive: 1 };
   let stops = [];
   let fills = [];
@@ -112,6 +113,7 @@ export function createScroll(root) {
     state.offset = clamp(y, 0, m.distance);
     state.dive = clamp((y - m.distance) / m.dive);
     state.past = Math.max(0, y - m.end);
+    if (progress) progress.style.transform = `scaleX(${clamp(y / Math.max(1,m.page-m.H))})`;
     track.style.transform = `translate3d(${-state.offset}px, 0, 0)`;
 
     const color = mix(y);

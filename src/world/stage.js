@@ -6,6 +6,7 @@ import { createLetters } from "./letters.js";
 
 const FOV = 30;
 const BEE_UNITS = 2.6;
+const BEE_SCALE = 0.7;
 const GOLDEN = 2.39996;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (v) => v * v * (3 - 2 * v);
@@ -31,7 +32,7 @@ export function createStage({ host, root, lite, onOpen }) {
   pmrem.dispose();
   scene.environment = environment;
   scene.environmentIntensity = 0.42;
-  scene.add(new THREE.HemisphereLight("#ffffff", "#f3cfdc", 0.7));
+  scene.add(new THREE.HemisphereLight("#fffdf7", "#d4dac5", 0.68));
   const sun = new THREE.DirectionalLight("#fff3e0", 1.15);
   sun.position.set(-3, 6, 7);
   scene.add(sun);
@@ -71,7 +72,7 @@ export function createStage({ host, root, lite, onOpen }) {
   const POLLEN = 90;
   const pollen = new THREE.InstancedMesh(
     new THREE.IcosahedronGeometry(1, 1),
-    new THREE.MeshBasicMaterial({ color: "#ffd257" }),
+    new THREE.MeshBasicMaterial({ color: "#be9d56" }),
     POLLEN
   );
   pollen.frustumCulled = false;
@@ -86,7 +87,7 @@ export function createStage({ host, root, lite, onOpen }) {
       g.p.set(x, y, 90);
       g.v.set(Math.cos(a) * s, Math.sin(a) * s + force * 0.25, (Math.random() - 0.5) * s);
       g.max = g.life = 0.7 + Math.random() * 0.8;
-      g.size = 2 + Math.random() * 3.2;
+      g.size = 1.4 + Math.random() * 1.9;
     }
   }
 
@@ -118,8 +119,8 @@ export function createStage({ host, root, lite, onOpen }) {
     const track = root.querySelector("[data-track]");
     const trackEnd = inTrack(root.querySelector("[data-bloom]"), track).x - (small ? 0 : W * 0.05);
     const add = (parent, x, floor, scale) => {
-      const size = (small ? 17 : 27) * (0.75 + rand() * 0.75) * scale;
-      const height = (small ? 34 : 56) * (0.65 + rand() * 1.25) * scale;
+      const size = (small ? 10 : 17) * (0.75 + rand() * 0.75) * scale;
+      const height = (small ? 25 : 42) * (0.65 + rand() * 1.25) * scale;
       const f = createFlower({
         kind: FLOWER_KINDS[Math.floor(rand() * FLOWER_KINDS.length)],
         size,
@@ -133,14 +134,17 @@ export function createStage({ host, root, lite, onOpen }) {
       flowers.push({ f, down: parent === down, kick: 0, speed: 0, bloom: 0 });
     };
     // Planted in loose bunches rather than an even row.
-    const step = small ? 34 : 58;
+    const step = small ? 64 : 105;
     for (let x = step; x < trackEnd; x += step * (0.7 + rand() * 0.8)) {
-      if (Math.sin(x / (small ? 120 : 260)) + rand() * 0.7 < -0.2) continue;
+      if (Math.sin(x / (small ? 165 : 315)) + rand() * 0.4 < 0.5) continue;
       add(side, x, -H, 1);
     }
     const contact = root.querySelector("#contact");
     const foot = -(contact.offsetTop + contact.offsetHeight);
-    for (let x = step * 0.4; x < W; x += step * (0.55 + rand() * 0.5)) add(down, x, foot, small ? 1.15 : 1.5);
+    for (let x = step * 0.65; x < W; x += step * (0.9 + rand() * 0.8)) {
+      if (x > W * 0.24 && x < W * 0.78) continue;
+      add(down, x, foot, small ? 1.05 : 1.2);
+    }
   }
 
   let planted = "";
@@ -183,7 +187,7 @@ export function createStage({ host, root, lite, onOpen }) {
     if (e.target.closest?.("a, button, dialog")) return;
     if (Math.hypot(e.clientX - pos.x, e.clientY + pos.y) > size * 0.5) return;
     roll = 1;
-    puff(34, pos.x, pos.y, 330);
+    puff(18, pos.x, pos.y, 235);
   };
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("pointerdown", onDown);
@@ -192,7 +196,7 @@ export function createStage({ host, root, lite, onOpen }) {
   const vel = new THREE.Vector3();
   const target = new THREE.Vector3();
   const beeSpace = new THREE.Vector3();
-  let size = 260;
+  let size = 180;
   let yaw = 0;
   let roll = 0;
   let flap = 0;
@@ -203,7 +207,10 @@ export function createStage({ host, root, lite, onOpen }) {
     if (diving > 0.02 && diving < 1) return { x: 0, y: 0, dive: true };
     if (override?.isConnected) {
       const r = override.getBoundingClientRect();
-      return { x: r.left + r.width / 2, y: r.top + r.height * 0.08, size: Math.min(r.width * 0.62, 120), yaw: 0.35 };
+      if (r.right > 0 && r.left < W && r.top < H && r.bottom > 0) {
+        return { x: clamp(r.right - 32, 45, W - 45), y: Math.max(95, r.top - 9), size: Math.min(r.width * 0.36, 86), yaw: 0.35 };
+      }
+      override = null;
     }
     let best = null;
     let score = Infinity;
@@ -214,7 +221,7 @@ export function createStage({ host, root, lite, onOpen }) {
       const s = Math.hypot((x - W / 2) / W, (y - H / 2) / H);
       if (s < score) {
         score = s;
-        const px = Number(el.dataset.size ?? 120) * (W < 700 ? 0.62 : 1);
+        const px = Number(el.dataset.size ?? 120) * BEE_SCALE * (W < 700 ? 0.73 : 1);
         const land = "land" in el.dataset;
         best = { x, y: land ? r.top - px * 0.36 : y, size: px, yaw: Number(el.dataset.yaw ?? 0), land };
       }
@@ -237,7 +244,7 @@ export function createStage({ host, root, lite, onOpen }) {
     const grown = clamp((W * 1.02 - left) / (W * 0.5));
     const px = pointer.x - left;
     const py = -(pointer.y - field.y);
-    const unit = field.r * 0.092;
+    const unit = field.r * 0.078;
     members.forEach((f, i) => {
       const x = Math.cos(f.a + t * 0.02) * f.r * field.r * 0.93;
       const y = Math.sin(f.a + t * 0.02) * f.r * field.r * 0.93;
@@ -301,7 +308,7 @@ export function createStage({ host, root, lite, onOpen }) {
 
     let perch;
     if (!flying) {
-      perch = { x: W / 2, y: H * 0.46, size: Math.min(W * 0.5, H * 0.34, 330), yaw: -0.45 };
+      perch = { x: W / 2, y: H * 0.46, size: Math.min(W * 0.42, H * 0.25, 205), yaw: -0.45 };
     } else perch = choosePerch(s.dive);
     if (!perch) return;
 
@@ -310,14 +317,14 @@ export function createStage({ host, root, lite, onOpen }) {
       const from = bloomAt.x - s.offset;
       perch.x = from + (W / 2 - from) * k + Math.sin(s.dive * 14) * W * 0.12 * (1 - k);
       perch.y = bloomAt.y + (H / 2 - bloomAt.y) * k;
-      perch.size = (W < 700 ? 90 : 150) * (1 - k * 0.45);
+      perch.size = (W < 700 ? 68 : 106) * (1 - k * 0.45);
       perch.yaw = Math.sin(s.dive * 9) * 0.8;
     }
 
     target.set(perch.x, -perch.y, 0);
     if (flying && pointer.seen && !perch.land && !override) {
-      target.x += clamp((pointer.x - perch.x) * 0.12, -70, 70);
-      target.y += clamp((-pointer.y + perch.y) * 0.12, -50, 50);
+      target.x += clamp((pointer.x - perch.x) * 0.08, -37, 37);
+      target.y += clamp((-pointer.y + perch.y) * 0.08, -30, 30);
     }
     if (!placed) {
       pos.copy(target);
@@ -336,7 +343,7 @@ export function createStage({ host, root, lite, onOpen }) {
     size += (perch.size - size) * Math.min(1, dt * 4);
 
     const pace = Math.hypot(vel.x, vel.y);
-    if (flying && pace > 420 && Math.random() < dt * 26) puff(1, pos.x, pos.y - size * 0.2, 40);
+    if (flying && pace > 310 && Math.random() < dt * 16) puff(1, pos.x, pos.y - size * 0.2, 40);
 
     const turn = clamp(vel.x * 0.0021, -1.15, 1.15);
     yaw += (turn + perch.yaw * (1 - Math.min(1, Math.abs(turn) * 1.4)) - yaw) * Math.min(1, dt * 7);

@@ -1,25 +1,20 @@
 :root {
-  /* Soft sky, butter and blush with navy ink. Muted text and the rose accent
-     keep at least 4.5:1 on every background used. */
-  --sky: #d3eafb;
-  --butter: #ffefb8;
-  --blush: #ffdfe7;
-  --honey: #ffd257;
-
-  --color-bg: #f5fafe;
-  --color-surface: #e3f1fb;
-  --color-text: #1c3354;
-  --color-text-muted: #465c7a;
-  --color-border: rgba(28, 51, 84, 0.14);
-
-  --color-accent: #a83256;
-  --color-accent-rgb: 168, 50, 86;
-
-  --shadow-color: 28, 51, 84;
-
-  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
-  --font-body: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  --page-x: clamp(20px, 6vw, 96px);
-  --max-w: 1180px;
+  /* A warm, restrained botanical palette. The bee and flower heads carry the color. */
+  --sky:#f5f2e9;
+  --butter:#f1ecdd;
+  --blush:#f0ede2;
+  --honey:#c4a15e;
+  --color-bg:#f5f2e9;
+  --color-surface:#e8eadf;
+  --color-text:#293c30;
+  --color-text-muted:#556657;
+  --color-border:rgba(41,60,48,.22);
+  --color-accent:#8a6438;
+  --color-accent-rgb:138,100,56;
+  --shadow-color:41,60,48;
+  --font-display:"Bricolage Grotesque Variable",system-ui,sans-serif;
+  --font-editorial:"Newsreader Variable",Georgia,serif;
+  --font-body:"Figtree Variable",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --page-x:clamp(22px,6vw,100px);
+  --max-w:1180px;
 }
