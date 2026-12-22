@@ -14,14 +14,13 @@
 .heading {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3.5rem, 11vw, 9rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  margin: 8px 0 36px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  margin: 8px 0 28px;
 }
 
 .morph {
-  width: min(64vw, 320px);
+  width: min(56vw, 220px);
   aspect-ratio: 1;
 }
 
@@ -58,16 +57,6 @@
   text-decoration-color: var(--color-border);
   text-decoration-thickness: 1px;
   transition: text-decoration-color 200ms ease-out, color 200ms ease-out;
-}
-
-/* Fixed width so "Copied" does not move the links beside it. */
-.copy {
-  justify-content: center;
-  min-width: 6em;
-  background: none;
-  border: 0;
-  font-size: inherit;
-  cursor: pointer;
 }
 
 .fine {

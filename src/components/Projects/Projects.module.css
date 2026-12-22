@@ -9,42 +9,6 @@
   border-top: 1px solid var(--color-border);
 }
 
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
-}
-
-.filters {
-  display: flex;
-  gap: 24px;
-}
-
-.filter {
-  min-width: 44px;
-  min-height: 44px;
-  background: none;
-  border: 0;
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: underline transparent 2px;
-  text-underline-offset: 0.45em;
-  transition: color 160ms ease-out, text-decoration-color 160ms ease-out;
-}
-
-.filter[aria-pressed="true"] {
-  color: var(--color-accent);
-  text-decoration-color: currentColor;
-}
-
-.filter:focus-visible {
-  outline: 2px solid var(--color-accent);
-}
-
 .title {
   font-family: var(--font-display);
   font-weight: 400;
@@ -52,46 +16,21 @@
   line-height: 1.1;
 }
 
-/* Images share one height, worked out from the column width, so a card that
-   spans two columns still lines up with its neighbor. */
-.frame {
-  container-type: inline-size;
-}
-
 .grid {
-  --columns: 3;
-  --gap: 32px;
-  --image-height: calc((100cqw - (var(--columns) - 1) * var(--gap)) / var(--columns) * 0.75);
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  gap: 64px var(--gap);
-}
-
-/* Seven cards fill three full rows: the first and fourth take two columns. */
-@media (min-width: 1101px) {
-  .grid[data-all] > :first-child,
-  .grid[data-all] > :nth-child(4) {
-    grid-column: span 2;
-  }
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 64px 32px;
 }
 
 @media (max-width: 1100px) {
   .grid {
-    --columns: 2;
-  }
-}
-
-/* Two columns: only the first card is wide, which again leaves no gap. */
-@media (min-width: 621px) and (max-width: 1100px) {
-  .grid[data-all] > :first-child {
-    grid-column: span 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 620px) {
   .grid {
-    --columns: 1;
-    row-gap: 48px;
+    grid-template-columns: 1fr;
+    gap: 48px;
   }
 }

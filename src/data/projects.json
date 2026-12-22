@@ -1,9 +1,7 @@
 [
   {
     "title": "Nibbles",
-    "kind": "app",
     "imageSrc": "projects/nibbles.png",
-    "imagePosition": "50% 80%",
     "description": "A social reading app with personalized, explainable book recommendations.",
     "skills": [
       "React",
@@ -17,7 +15,6 @@
   },
   {
     "title": "CampusEX",
-    "kind": "app",
     "imageSrc": "projects/campusex-logo.png",
     "imageFit": "contain",
     "description": "A student-only marketplace for buying and selling on campus.",
@@ -30,8 +27,7 @@
   },
   {
     "title": "Alzheimer's Screening Model",
-    "kind": "data",
-    "imageSrc": "projects/alzheimers.webp",
+    "imageSrc": "projects/alzheimers.png",
     "description": "Exploring early Alzheimer's detection through machine learning and biomarker data.",
     "skills": [
       "Python",
@@ -42,9 +38,7 @@
   },
   {
     "title": "Digi Pet Bunny",
-    "kind": "app",
     "imageSrc": "projects/digi-pet-bunny.jpg",
-    "imagePosition": "50% 45%",
     "description": "An interactive 3D bunny that responds to hand gestures.",
     "skills": [
       "JavaScript",
@@ -56,7 +50,6 @@
   },
   {
     "title": "SaaS Churn Prediction",
-    "kind": "data",
     "imageSrc": "projects/saas.png",
     "description": "Predicting customer churn and identifying what drives it.",
     "skills": [
@@ -67,7 +60,6 @@
   },
   {
     "title": "Disease Insights",
-    "kind": "data",
     "imageSrc": "projects/diseaseinsight.png",
     "description": "Exploring patterns and relationships within disease data.",
     "skills": [
@@ -80,7 +72,6 @@
   },
   {
     "title": "Market Trends Analysis",
-    "kind": "data",
     "imageSrc": "projects/retailanalytics.png",
     "description": "An interactive dashboard exploring sales performance and regional trends.",
     "skills": [
