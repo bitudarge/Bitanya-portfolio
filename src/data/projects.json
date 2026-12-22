@@ -1,7 +1,7 @@
 [
   {
     "title": "Nibbles",
-    "imageSrc": "projects/nibbles.png",
+    "imageSrc": "projects/nibbles-site.webp",
     "description": "A social reading app with personalized, explainable book recommendations.",
     "skills": [
       "React",
@@ -15,8 +15,7 @@
   },
   {
     "title": "CampusEX",
-    "imageSrc": "projects/campusex-logo.png",
-    "imageFit": "contain",
+    "imageSrc": "projects/campusex-site.webp",
     "description": "A student-only marketplace for buying and selling on campus.",
     "skills": [
       "Next.js",
@@ -50,7 +49,8 @@
   },
   {
     "title": "SaaS Churn Prediction",
-    "imageSrc": "projects/saas.png",
+    "imageSrc": "projects/saas-chart.webp",
+    "imageFit": "contain",
     "description": "Predicting customer churn and identifying what drives it.",
     "skills": [
       "Python",
@@ -60,7 +60,8 @@
   },
   {
     "title": "Disease Insights",
-    "imageSrc": "projects/diseaseinsight.png",
+    "imageSrc": "projects/disease-heatmap.webp",
+    "imageFit": "contain",
     "description": "Exploring patterns and relationships within disease data.",
     "skills": [
       "Python",
