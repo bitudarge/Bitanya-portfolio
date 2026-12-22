@@ -1,6 +1,7 @@
 @import "../../vars.css";
 
 .container {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -11,12 +12,38 @@
   padding: 120px var(--page-x) clamp(40px, 8vh, 80px);
 }
 
+/* The 3D dots form inside this button: drag turns them, a click moves on. */
+.shape {
+  position: absolute;
+  top: calc(50% + 24px);
+  right: var(--page-x);
+  width: min(46%, 74vh, 640px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shape:active {
+  cursor: grabbing;
+}
+
+.shape:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
 .name {
+  align-self: flex-start;
   display: flex;
   flex-direction: column;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3.75rem, 20vw, 12rem);
+  font-size: clamp(3.75rem, 13.4vw, 12rem);
   line-height: 0.92;
   letter-spacing: -0.03em;
   margin-bottom: clamp(20px, 4vh, 36px);
@@ -84,5 +111,25 @@
 @keyframes blink {
   50% {
     opacity: 0;
+  }
+}
+
+@media (max-width: 830px) {
+  .container {
+    padding-top: 84px;
+  }
+
+  .shape {
+    position: static;
+    transform: none;
+    flex: 1 1 0;
+    min-height: 200px;
+    width: 100%;
+    aspect-ratio: auto;
+    margin-bottom: 16px;
+  }
+
+  .name {
+    font-size: clamp(3.75rem, 20vw, 9rem);
   }
 }

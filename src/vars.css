@@ -16,5 +16,5 @@
   --font-body: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --page-x: clamp(16px, 6vw, 96px);
-  --max-w: 1180px;
+  --max-w: 1440px;
 }

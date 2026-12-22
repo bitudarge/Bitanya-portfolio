@@ -159,6 +159,143 @@ function envelope(n, rnd) {
   );
 }
 
+// The 12 edges of a box, so a dotted solid keeps crisp corners.
+function boxEdges(cx, cy, cz, sx, sy, sz) {
+  const at = (a, b, c) => [cx + a * sx, cy + b * sy, cz + c * sz];
+  const h = 0.5;
+  const edges = [];
+  for (const u of [-h, h]) {
+    for (const v of [-h, h]) {
+      edges.push(line([at(-h, u, v), at(h, u, v)]), line([at(u, -h, v), at(u, h, v)]), line([at(u, v, -h), at(u, v, h)]));
+    }
+  }
+  return edges;
+}
+
+const byLength = (lines, weight) => {
+  const total = lines.reduce((sum, l) => sum + l.length, 0);
+  return lines.map((l) => ({ weight: (weight * l.length) / total, sample: l.sample }));
+};
+
+const byArea = (solids, weight) => {
+  const total = solids.reduce((sum, b) => sum + b.area, 0);
+  return solids.map((b) => ({ weight: (weight * b.area) / total, sample: b.sample }));
+};
+
+// Data analyst: rising bars with a trend line over them.
+function chart(n, rnd) {
+  const heights = [0.4, 0.7, 0.55, 0.95, 1.3];
+  const base = -0.75;
+  const x = (i) => -0.8 + i * 0.4;
+  const specs = heights.map((h, i) => [x(i), base + h / 2, 0, 0.27, h, 0.27]);
+  const trend = heights.map((h, i) => [x(i), base + h + 0.24, 0]);
+  const markers = trend.map((c) => ({
+    weight: 0.1 / trend.length,
+    sample() {
+      const u = unitVector(rnd);
+      return c.map((v, a) => v + u[a] * 0.055);
+    },
+  }));
+  return fill(
+    [
+      ...byArea(specs.map((b) => box(...b)), 0.46),
+      ...byLength(specs.flatMap((b) => boxEdges(...b)), 0.3),
+      ...byLength([line(trend, 0.02)], 0.08),
+      ...byLength([line([[-1.08, 0.8, 0], [-1.08, base, 0], [1.08, base, 0]])], 0.06),
+      ...markers,
+    ],
+    n,
+    rnd,
+  );
+}
+
+// Builder: a laptop with a code tag on its screen.
+function laptop(n, rnd) {
+  const tilt = (14 * Math.PI) / 180;
+  const hinge = [0, -0.42, -0.45];
+  const lean = (sample) => () => {
+    const [x, y, z] = sample(rnd);
+    return [x, hinge[1] + y * Math.cos(tilt) - z * Math.sin(tilt), hinge[2] - y * Math.sin(tilt) + z * Math.cos(tilt)];
+  };
+  const onScreen = (parts) => parts.map((p) => ({ ...p, sample: lean(p.sample) }));
+  const z = 0.04;
+  const glyph = [
+    line([[-0.3, 0.82, z], [-0.55, 0.57, z], [-0.3, 0.32, z]], 0.045),
+    line([[0.09, 0.87, z], [-0.09, 0.27, z]], 0.045),
+    line([[0.3, 0.82, z], [0.55, 0.57, z], [0.3, 0.32, z]], 0.045),
+  ];
+  const keys = {
+    weight: 0.13,
+    sample() {
+      const kx = Math.round((rnd() - 0.5) * 13) / 9;
+      const kz = -0.3 + Math.round(rnd() * 4) / 9;
+      return [kx + (rnd() - 0.5) * 0.06, -0.4, kz + (rnd() - 0.5) * 0.06];
+    },
+  };
+  return fill(
+    [
+      ...byArea([box(0, -0.45, 0.1, 1.8, 0.05, 1.1)], 0.14),
+      ...byLength(boxEdges(0, -0.45, 0.1, 1.8, 0.05, 1.1), 0.15),
+      ...onScreen(byArea([box(0, 0.57, 0, 1.8, 1.14, 0.03)], 0.14)),
+      ...onScreen(byLength(boxEdges(0, 0.57, 0, 1.8, 1.14, 0.03), 0.17)),
+      ...onScreen(byLength(glyph, 0.27)),
+      keys,
+    ],
+    n,
+    rnd,
+  );
+}
+
+// Researcher: a brain in side profile. Points in the grooves are thinned
+// out, which is what makes the folds visible.
+function brain(n, rnd) {
+  const cortex = (side) => ({
+    weight: 0.42,
+    sample() {
+      for (;;) {
+        const u = unitVector(rnd);
+        u[0] = Math.abs(u[0]) * side;
+        const wave = Math.sin(9 * u[1] + 3.2 * Math.sin(5 * u[2] + u[0]) + 2 * Math.cos(6 * u[2]));
+        const ridge = 1 - Math.abs(wave);
+        if (rnd() < ridge * 1.15 - 0.1) continue;
+        const r = 1 - 0.1 * ridge;
+        let y = u[1] * 0.66 * r;
+        if (y < -0.26) y = -0.26 + (y + 0.26) * 0.35;
+        return [u[0] * 0.55 * r + side * 0.04, y, u[2] * 0.88 * r];
+      }
+    },
+  });
+  const cerebellum = {
+    weight: 0.11,
+    sample() {
+      for (;;) {
+        const u = unitVector(rnd);
+        if (Math.abs(Math.sin(16 * u[1])) < rnd() * 0.9) continue;
+        return [u[0] * 0.4, -0.42 + u[1] * 0.2, -0.5 + u[2] * 0.28];
+      }
+    },
+  };
+  const stem = {
+    weight: 0.05,
+    sample() {
+      const t = rnd();
+      const a = rnd() * Math.PI * 2;
+      return [Math.cos(a) * 0.1, -0.36 - t * 0.5, -0.16 - t * 0.14 + Math.sin(a) * 0.1];
+    },
+  };
+  // Built facing z, then turned a quarter so it faces sideways.
+  return fill([cortex(-1), cortex(1), cerebellum, stem], n, rnd).map((v, i, a) =>
+    i % 3 === 0 ? a[i + 2] : i % 3 === 2 ? -a[i - 2] : v,
+  );
+}
+
 export function buildShapes(n) {
-  return { sphere: sphere(n, random(7)), network: network(n, random(8)), envelope: envelope(n, random(9)) };
+  return {
+    sphere: sphere(n, random(7)),
+    network: network(n, random(8)),
+    envelope: envelope(n, random(9)),
+    chart: chart(n, random(10)),
+    laptop: laptop(n, random(11)),
+    brain: brain(n, random(12)),
+  };
 }
