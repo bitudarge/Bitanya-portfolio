@@ -242,8 +242,8 @@ const ball = (radius, material, position) => {
  * bee space), wake (0 asleep .. 1 awake), shake (0..1), flap (0 still .. 1 flying).
  */
 export function createBee({ lite = false } = {}) {
-  const shells = lite ? 18 : 34;
-  const segments = lite ? 14 : 22;
+  const shells = lite ? 18 : 30;
+  const segments = lite ? 9 : 13;
   const fur = (o) => furPart({ shells, segments, ...o });
 
   const group = new THREE.Group();

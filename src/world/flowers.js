@@ -3,10 +3,10 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 
 // Head radius is 1 for every kind; callers scale to pixels.
 const KINDS = {
-  daisy: { petals: 13, layers: 1, width: 0.2, cup: 0.12, tip: "#ffffff", base: "#fff3cf", heart: "#ffc94a", heartSize: 0.3 },
-  cosmos: { petals: 8, layers: 1, width: 0.36, cup: 0.18, tip: "#ffc4d1", base: "#ff9fb4", heart: "#ffd35c", heartSize: 0.2 },
-  bluebell: { petals: 5, layers: 1, width: 0.52, cup: 0.22, tip: "#bfe0f8", base: "#ffffff", heart: "#ffd86b", heartSize: 0.17 },
-  butter: { petals: 7, layers: 2, width: 0.42, cup: 0.34, tip: "#fff0a8", base: "#ffd968", heart: "#f4b13a", heartSize: 0.2 },
+  daisy: { petals: 13, layers: 1, width: 0.2, cup: 0.12, tip: "#fffdf6", base: "#ffe9a8", heart: "#ffc53a", heartSize: 0.3 },
+  cosmos: { petals: 8, layers: 1, width: 0.36, cup: 0.18, tip: "#ff9fb8", base: "#f0688c", heart: "#ffd35c", heartSize: 0.2 },
+  bluebell: { petals: 5, layers: 1, width: 0.52, cup: 0.22, tip: "#7dbdf0", base: "#e2f2ff", heart: "#ffd86b", heartSize: 0.17 },
+  butter: { petals: 7, layers: 2, width: 0.42, cup: 0.34, tip: "#ffdf6b", base: "#fbb92e", heart: "#e8962a", heartSize: 0.2 },
 };
 
 export const FLOWER_KINDS = Object.keys(KINDS);
@@ -32,7 +32,7 @@ function petal({ width, cup, tip, base }, size, detail) {
     const v = p.getY(i) + 0.5;
     along.push(v);
     const half = width * Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + v * 0.9)), 0.62) * (0.55 + v * 0.6);
-    const notch = Math.pow(v, 6) * (0.05 * Math.cos(u * Math.PI * 1.5));
+    const notch = Math.pow(v, 6) * (0.018 * Math.cos(u * Math.PI * 1.5));
     p.setXYZ(
       i,
       u * half * size,
@@ -73,7 +73,7 @@ export function flowerHead(kind, detail = 8) {
     for (let i = 0; i < seeds; i++) {
       const r = Math.sqrt((i + 0.5) / seeds);
       const a = i * 2.39996;
-      const s = new THREE.IcosahedronGeometry(k.heartSize * 0.115, 1);
+      const s = new THREE.IcosahedronGeometry(k.heartSize * 0.115, detail > 8 ? 4 : 1);
       s.deleteAttribute("uv");
       s.translate(
         Math.cos(a) * r * k.heartSize * 0.96,
@@ -97,7 +97,7 @@ export function flowerHead(kind, detail = 8) {
 export const petalMaterial = () =>
   new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, side: THREE.DoubleSide, envMapIntensity: 0.55 });
 
-const stemMaterial = new THREE.MeshStandardMaterial({ color: "#8fc79a", roughness: 0.8, side: THREE.DoubleSide, envMapIntensity: 0.5 });
+const stemMaterial = new THREE.MeshStandardMaterial({ color: "#6fb384", roughness: 0.8, side: THREE.DoubleSide, envMapIntensity: 0.5 });
 
 /** A flower whose group origin is the foot of the stem. Sizes are in pixels. */
 export function createFlower({ kind, size, height, lean = 0, tilt = 0.35 }) {
@@ -109,7 +109,7 @@ export function createFlower({ kind, size, height, lean = 0, tilt = 0.35 }) {
     top,
   ]);
   const stem = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, size * 0.045, 8), stemMaterial);
-  const leafGeo = petal({ width: 0.2, cup: 0.3, tip: "#8fc79a", base: "#8fc79a" }, size * 0.95, 6);
+  const leafGeo = petal({ width: 0.2, cup: 0.3, tip: "#6fb384", base: "#6fb384" }, size * 0.95, 6);
   const leaves = [-1, 1].map((side) => {
     const leaf = new THREE.Mesh(leafGeo, stemMaterial);
     curve.getPoint(side < 0 ? 0.28 : 0.45, leaf.position);
@@ -121,5 +121,5 @@ export function createFlower({ kind, size, height, lean = 0, tilt = 0.35 }) {
   head.scale.setScalar(size);
   head.rotation.set(-tilt, 0, lean * 0.002);
   group.add(stem, ...leaves, head);
-  return { group, head, size, seed: Math.random() * 10, kick: 0, spin: 0, bloom: 0 };
+  return { group, head, seed: Math.random() * 10 };
 }
