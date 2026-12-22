@@ -1,11 +1,13 @@
+import { forwardRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import styles from "./ProjectCard.module.css";
 import { getImageUrl } from "../../utils";
 
-export const ProjectCard = ({
-  project: { title, imageSrc, imageFit, description, skills, demo, source, poster },
+// The ref lets AnimatePresence lift a filtered-out card from the layout.
+export const ProjectCard = forwardRef(function ProjectCard({
+  project: { title, imageSrc, imageFit, imagePosition, description, skills, demo, source, poster },
   index = 0,
-}) => {
+}, ref) {
   const reduced = useReducedMotion();
   const links = [
     demo && { label: "Live", href: demo },
@@ -15,11 +17,19 @@ export const ProjectCard = ({
 
   return (
     <motion.article
+      ref={ref}
+      layout={reduced ? false : "position"}
       className={styles.container}
       initial={reduced ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, transition: { duration: 0.15 } }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, delay: reduced ? 0 : index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: 0.7,
+        delay: reduced ? 0 : index * 0.08,
+        ease: [0.22, 1, 0.36, 1],
+        layout: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+      }}
     >
       <a
         className={styles.imageWrap}
@@ -33,6 +43,7 @@ export const ProjectCard = ({
           src={getImageUrl(imageSrc)}
           alt=""
           loading="lazy"
+          style={{ objectPosition: imagePosition }}
           className={imageFit === "contain" ? styles.imageContain : styles.image}
         />
       </a>
@@ -52,4 +63,4 @@ export const ProjectCard = ({
       </div>
     </motion.article>
   );
-};
+});

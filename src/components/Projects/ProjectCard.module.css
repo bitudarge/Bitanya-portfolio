@@ -8,7 +8,7 @@
 
 .imageWrap {
   display: block;
-  aspect-ratio: 4 / 3;
+  height: var(--image-height);
   overflow: hidden;
   border-radius: 4px;
   background: var(--color-surface);
