@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
-import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/playfair/opsz.css";
 import "@fontsource-variable/figtree";
 import "./index.css";
 import "./site.css";

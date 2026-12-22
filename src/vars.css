@@ -1,25 +1,24 @@
 :root {
-  /* Soft sky, butter and blush with navy ink. Muted text and the rose accent
-     keep at least 4.5:1 on every background used. */
-  --sky: #d3eafb;
-  --butter: #ffefb8;
-  --blush: #ffdfe7;
-  --honey: #ffd257;
+  /* White and light blue with navy ink. Pink and yellow only ever touch text:
+     pink is the accent (at least 4.5:1 on every background used), yellow marks. */
+  --sky: #cfe6f8;
+  --pink-mark: #ffc4d6;
+  --yellow-mark: #ffe48a;
 
-  --color-bg: #f5fafe;
-  --color-surface: #e3f1fb;
-  --color-text: #1c3354;
-  --color-text-muted: #465c7a;
-  --color-border: rgba(28, 51, 84, 0.14);
+  --color-bg: #f8fbfe;
+  --color-surface: #e6f1fa;
+  --color-text: #17304f;
+  --color-text-muted: #48607c;
+  --color-border: rgba(23, 48, 79, 0.14);
 
-  --color-accent: #a83256;
-  --color-accent-rgb: 168, 50, 86;
+  --color-accent: #a8325f;
+  --color-accent-rgb: 168, 50, 95;
 
-  --shadow-color: 28, 51, 84;
+  --shadow-color: 23, 48, 79;
 
-  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-display: "Playfair Variable", Georgia, serif;
   --font-body: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --page-x: clamp(20px, 6vw, 96px);
+  --page-x: clamp(20px, 5vw, 80px);
   --max-w: 1180px;
 }
