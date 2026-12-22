@@ -15,6 +15,7 @@ export const Hero = () => {
   const rootRef = useRef(null);
   const nameRef = useRef(null);
   const introRef = useRef(null);
+  const typewriterRef = useRef(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -82,13 +83,20 @@ export const Hero = () => {
 
   return (
     <section id="home" ref={rootRef} className={styles.container}>
+      <button
+        type="button"
+        className={styles.shape}
+        data-morph-slot="home"
+        aria-label="Next role"
+        onClick={() => typewriterRef.current?.next()}
+      />
       <h1 ref={nameRef} className={styles.name}>
         Bitanya
         <br />
         Darge
       </h1>
       <div ref={introRef} className={styles.intro}>
-        <Typewriter />
+        <Typewriter controls={typewriterRef} />
       </div>
     </section>
   );

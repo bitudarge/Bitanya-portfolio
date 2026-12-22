@@ -15,6 +15,7 @@ export const Involvement = () => {
   const sectionRef = useRef(null);
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
+  const progressRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -50,6 +51,7 @@ export const Involvement = () => {
           scrub: 0.5,
           pin: true,
           invalidateOnRefresh: true,
+          onUpdate: (self) => gsap.set(progressRef.current, { scaleX: self.progress }),
         },
       });
 
@@ -109,6 +111,9 @@ export const Involvement = () => {
             </li>
           ))}
         </ol>
+      </div>
+      <div className={styles.progress} aria-hidden="true">
+        <span ref={progressRef} />
       </div>
     </section>
   );
