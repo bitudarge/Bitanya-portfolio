@@ -50,10 +50,10 @@
 
 .text h2 {
   font-family: var(--font-display);
-  font-weight: 750;
+  font-weight: 400;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
 }
 
 .muted {

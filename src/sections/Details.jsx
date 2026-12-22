@@ -2,15 +2,7 @@ import { useEffect, useRef } from "react";
 import styles from "./Details.module.css";
 import { getImageUrl } from "../utils";
 
-const linksOf = (item) =>
-  [
-    item.demo && { href: item.demo, label: "Visit" },
-    item.source && { href: item.source, label: item.source.includes("tableau") ? "Dashboard" : "Code" },
-    item.poster && { href: getImageUrl(item.poster), label: "Poster" },
-    item.link,
-  ].filter(Boolean);
-
-/** Dialog for a project or an involvement photo. */
+/** Dialog for an involvement photo. */
 export function Details({ item, onClose }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -28,22 +20,13 @@ export function Details({ item, onClose }) {
     >
       {item && (
         <div className={styles.body}>
-          <img
-            src={getImageUrl(item.imageSrc ?? item.src)}
-            alt=""
-            style={item.imageFit === "contain" ? { objectFit: "contain" } : undefined}
-          />
+          <img src={getImageUrl(item.src)} alt="" />
           <div className={styles.text}>
             <h2 id="details-title">{item.title}</h2>
             {item.when && <p className={styles.muted}>{item.when}</p>}
-            <p>{item.description ?? item.body}</p>
-            {item.skills && <p className={styles.muted}>{item.skills.join(", ")}</p>}
+            <p>{item.body}</p>
             <div className={styles.actions}>
-              {linksOf(item).map(({ href, label }) => (
-                <a key={href} href={href} {...(!href.startsWith("/journal") && { target: "_blank", rel: "noopener noreferrer" })}>
-                  {label}
-                </a>
-              ))}
+              {item.link && <a href={item.link.href}>{item.link.label}</a>}
               <button type="button" onClick={() => ref.current.close()}>
                 Close
               </button>

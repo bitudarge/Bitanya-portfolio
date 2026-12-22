@@ -1,0 +1,155 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--page-x);
+  pointer-events: none;
+  transition: opacity 300ms ease-out;
+}
+
+/* Fades page text out as it passes under the links. */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -20px;
+  z-index: -1;
+  background: linear-gradient(var(--now, var(--sky)) 62%, transparent);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+:global([data-down]) .header::before,
+:global([data-plain]) .header::before {
+  opacity: 1;
+}
+
+:global([data-loading]) .header {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+.header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+
+.links ul {
+  display: flex;
+  gap: clamp(18px, 2.4vw, 36px);
+  list-style: none;
+}
+
+.links a {
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) / 0 1px no-repeat;
+  transition: background-size 220ms ease-out;
+}
+
+.toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.toggle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.panel {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  background: linear-gradient(var(--sky), #fff);
+  color: var(--color-text);
+  overscroll-behavior: contain;
+  transition: opacity 240ms ease-out, display 240ms allow-discrete, overlay 240ms allow-discrete;
+  opacity: 0;
+}
+
+.panel[open] {
+  opacity: 1;
+}
+
+@starting-style {
+  .panel[open] {
+    opacity: 0;
+  }
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 14px var(--page-x) 48px;
+}
+
+.nav .toggle {
+  display: grid;
+  align-self: flex-end;
+}
+
+.nav ul {
+  margin: auto 0;
+  list-style: none;
+}
+
+.nav a {
+  display: block;
+  padding: 10px 0;
+  color: inherit;
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(2.2rem, 6.4svh, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .links a:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@media (max-width: 760px) {
+  .links {
+    display: none;
+  }
+  .toggle {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .links a {
+    transition: none;
+  }
+}

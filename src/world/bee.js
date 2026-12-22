@@ -239,7 +239,7 @@ const ball = (radius, material, position) => {
 /**
  * A fuzzy bee facing +Z, about 2.6 units long.
  * `update(t, dt, pose)` takes: lookX/lookY (-1..1), velocity (THREE.Vector3 in
- * bee space), wake (0 asleep .. 1 awake), shake (0..1), flap (0 still .. 1 flying).
+ * bee space).
  */
 export function createBee({ lite = false } = {}) {
   const shells = lite ? 18 : 30;
@@ -376,21 +376,18 @@ export function createBee({ lite = false } = {}) {
   let nextBlink = 2;
 
   function update(t, dt, pose) {
-    const { lookX = 0, lookY = 0, velocity, wake = 1, shake = 0, flap = 1 } = pose;
-    const wob = Math.sin(t * 34) * shake;
+    const { lookX, lookY, velocity } = pose;
 
     head.rotation.set(
-      -lookY * 0.35 + (1 - wake) * 0.32 + Math.sin(t * 1.7) * 0.025,
-      lookX * 0.55 + wob * 0.3,
-      -lookX * 0.12 + wob * 0.22
+      -lookY * 0.35 + Math.sin(t * 1.7) * 0.025,
+      lookX * 0.55,
+      -lookX * 0.12
     );
     abdomen.rotation.x = 0.22 + Math.sin(t * 2.3 + 1) * 0.05;
-    abdomen.rotation.y = -wob * 0.25;
-    abdomen.scale.setScalar(1 + Math.sin(t * (wake > 0.5 ? 3.1 : 1.6)) * 0.015);
+    abdomen.scale.setScalar(1 + Math.sin(t * 3.1) * 0.015);
 
     if (t > nextBlink + 0.16) nextBlink = t + 1.8 + Math.random() * 3.2;
-    const blink = t > nextBlink ? Math.sin(((t - nextBlink) / 0.16) * Math.PI) : 0;
-    const closed = Math.max(1 - wake, blink);
+    const closed = t > nextBlink ? Math.sin(((t - nextBlink) / 0.16) * Math.PI) : 0;
     eyes.forEach(({ globe, lid, glints }) => {
       // The lid dome points up when open, tucked behind the eye, and rolls forward to close.
       lid.rotation.x = -0.95 + closed * 2.35;
@@ -399,7 +396,7 @@ export function createBee({ lite = false } = {}) {
       glints.forEach((g) => (g.visible = closed < 0.45));
     });
 
-    const targetX = -velocity.x * 0.5 + wob * 0.6;
+    const targetX = -velocity.x * 0.5;
     const targetY = -velocity.y * 0.35;
     spring.vx += ((targetX - spring.x) * 130 - spring.vx * 9) * dt;
     spring.vy += ((targetY - spring.y) * 130 - spring.vy * 9) * dt;
@@ -407,10 +404,10 @@ export function createBee({ lite = false } = {}) {
     spring.y += spring.vy * dt;
     antennae.forEach((a, i) => {
       a.rotation.z = spring.x * 0.5 + Math.sin(t * 2.2 + i * 1.4) * 0.05;
-      a.rotation.x = -spring.y * 0.5 + (1 - wake) * 0.5 + Math.sin(t * 1.9 + i) * 0.05;
+      a.rotation.x = -spring.y * 0.5 + Math.sin(t * 1.9 + i) * 0.05;
     });
 
-    bend.set(-velocity.x * 0.7 + wob, -velocity.y * 0.7, -Math.abs(velocity.z) * 0.6);
+    bend.set(-velocity.x * 0.7, -velocity.y * 0.7, -Math.abs(velocity.z) * 0.6);
     bend.x += Math.sin(t * 2.6) * 0.06;
     furs.forEach((f) => f.material.uniforms.uBend.value.lerp(bend, 0.25));
 
@@ -419,10 +416,10 @@ export function createBee({ lite = false } = {}) {
       leg.rotation.z = -spring.x * 0.25;
     });
 
-    const beat = Math.sin(t * 74) * 0.62 * flap;
+    const beat = Math.sin(t * 74) * 0.62;
     wings.forEach(({ root, side }) => {
-      root.rotation.z = side * (0.5 + beat - (1 - flap) * 0.5);
-      root.rotation.y = side * (0.32 + (1 - flap) * 0.55 + beat * 0.2);
+      root.rotation.z = side * (0.5 + beat);
+      root.rotation.y = side * (0.32 + beat * 0.2);
     });
   }
 

@@ -1,39 +1,46 @@
 .contact {
+  position: relative;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
   min-height: 100lvh;
-  padding: 100px 20px max(200px, 30vh);
+  padding: 100px 20px 18vh;
+  overflow: clip;
   text-align: center;
 }
 
-.title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(3.4rem, 10vw, 9rem);
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+.trail {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
 }
 
-/* The gap above leaves room for the bee to land. */
+.contact h2 {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
 .email {
-  margin-top: clamp(110px, 19vh, 180px);
-  padding: 14px 30px;
-  border-radius: 999px;
-  background: var(--color-text);
-  color: #fff;
-  font-weight: 600;
-  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  margin: 14px 0 26px;
+  color: inherit;
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(1.9rem, 6.4vw, 6.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   text-decoration: none;
-  transition: background-color 160ms ease-out;
+  background: linear-gradient(currentColor, currentColor) 0 96% / 0 2px no-repeat;
+  transition: background-size 300ms ease-out;
 }
 
 .contact ul {
   display: flex;
-  gap: 28px;
-  margin-top: 18px;
+  gap: 32px;
   list-style: none;
 }
 
@@ -42,12 +49,15 @@
   align-items: center;
   min-height: 44px;
   color: inherit;
-  font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
 }
 
 @media (hover: hover) {
   .email:hover {
-    background: var(--color-accent);
+    background-size: 100% 2px;
   }
+}
+
+:global([data-plain]) .contact {
+  min-height: 70svh;
 }

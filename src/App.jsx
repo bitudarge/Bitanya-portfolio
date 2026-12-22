@@ -4,30 +4,20 @@ import { Sideways } from "./sections/Sideways";
 import { Projects } from "./sections/Projects";
 import { Photos } from "./sections/Photos";
 import { Contact } from "./sections/Contact";
-import { Menu } from "./sections/Menu";
+import { Header } from "./sections/Header";
+import { Gate } from "./sections/Gate";
 import { Details } from "./sections/Details";
 import { createScroll } from "./world/scroll";
 
-const SEEN = "bee-awake";
-const SLEEP_MS = 1100;
+const SEEN = "sky-open";
+const FAR = 1.6;
+
+const ease = (v) => v * v * (3 - 2 * v);
 
 function canFly() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   if (window.innerHeight < 480) return false;
   return Boolean(document.createElement("canvas").getContext("webgl2"));
-}
-
-// A honeycomb-shaped hole in the loading screen; 0 is closed, 1 is fully open.
-function hexHole(open) {
-  if (!open) return "none";
-  const r = Math.pow(open, 2.2) * Math.hypot(window.innerWidth, window.innerHeight) * 0.75;
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight * 0.46;
-  const hex = Array.from({ length: 7 }, (_, i) => {
-    const a = (Math.PI / 3) * i - Math.PI / 2 + open * 0.6;
-    return `${cx + Math.cos(a) * r}px ${cy + Math.sin(a) * r}px`;
-  });
-  return `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${hex.join(", ")}, 0 0)`;
 }
 
 export default function App() {
@@ -36,7 +26,6 @@ export default function App() {
   const [item, setItem] = useState(null);
   const rootRef = useRef(null);
   const hostRef = useRef(null);
-  const loaderRef = useRef(null);
   const engine = useRef(null);
 
   useEffect(() => {
@@ -49,6 +38,8 @@ export default function App() {
     let frame = 0;
     let stopped = false;
     let last = performance.now();
+    // Clouds outside of scrolling: `to` is 1 while closing and 0 while clearing.
+    const veil = { value: 1, to: 1, rate: 1, then: null };
     history.scrollRestoration = "manual";
 
     function measure() {
@@ -62,54 +53,59 @@ export default function App() {
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
       lenis.raf(now);
-      const state = scroll.update();
+      const step = dt * veil.rate;
+      veil.value = veil.to ? Math.min(1, veil.value + step) : Math.max(0, veil.value - step);
+      if (veil.value === 1 && veil.then) {
+        veil.then();
+        Object.assign(veil, { then: null, to: 0, rate: 1 / 1.1 });
+      }
+      const state = scroll.update(now, ease(veil.value));
       stage?.update(now, dt, state);
     }
 
-    const go = (el, options) => lenis.scrollTo(scroll.positionOf(el), { duration: 1.8, force: true, ...options });
-    engine.current = { go, visit: (el) => stage?.visit(el) };
+    // Far jumps close the clouds, move behind them, and clear.
+    const go = (el, options) => {
+      const to = scroll.positionOf(el);
+      const jump = () => lenis.scrollTo(scroll.positionOf(el), { immediate: true, force: true });
+      if (options || Math.abs(to - window.scrollY) < window.innerHeight * FAR) {
+        lenis.scrollTo(to, { duration: 1.2, force: true, ...options });
+      } else Object.assign(veil, { to: 1, rate: 1 / 0.8, then: jump });
+    };
+    engine.current = go;
 
     // Tabbing to something further along the track brings it into view.
     const onFocus = (e) => {
       const r = e.target.getBoundingClientRect();
-      if (e.target.closest("[data-track]") && (r.left < 0 || r.right > window.innerWidth)) go(e.target, { duration: 0.6 });
+      if (e.target.closest("[data-track]") && (r.left < 0 || r.right > window.innerWidth || r.bottom < 0)) go(e.target, { duration: 0.6 });
     };
     root.addEventListener("focusin", onFocus);
 
     async function start() {
       lenis.stop();
-      const began = performance.now();
-      const [{ createStage }] = await Promise.all([import("./world/stage"), document.fonts.ready]);
+      const [{ createStage }] = await Promise.all([
+        import("./world/stage"),
+        document.fonts.ready,
+        ...[...root.querySelectorAll("[data-gate] img")].map((img) => img.decode().catch(() => {})),
+      ]);
       if (stopped) return;
       stage = createStage({
         host: hostRef.current,
         root,
         lite: window.innerWidth < 800,
-        onOpen(open) {
-          const el = loaderRef.current;
-          if (!el) return;
-          el.style.clipPath = hexHole(open);
-          if (open > 0.35) lenis.start();
-          if (open === 1) {
-            setLoading(false);
-            sessionStorage.setItem(SEEN, "1");
-          }
-        },
       });
       measure();
-      [root.querySelector("[data-inner]"), root.querySelector("[data-track]"), root.querySelector("[data-pile]")].forEach(
-        (el) => observer.observe(el)
-      );
+      ["[data-inner]", "[data-track]", "#projects", "#involvement"].forEach((s) => observer.observe(root.querySelector(s)));
       const linked = document.getElementById(window.location.hash.slice(1));
       if (linked) go(linked, { immediate: true });
-      frame = requestAnimationFrame(tick);
+      scroll.update(performance.now(), 1);
       await stage.warm();
       if (stopped) return;
-      const seen = linked || sessionStorage.getItem(SEEN);
-      if (!seen) await new Promise((r) => setTimeout(r, Math.max(0, SLEEP_MS - (performance.now() - began))));
-      if (stopped) return;
+      Object.assign(veil, { to: 0, rate: linked || sessionStorage.getItem(SEEN) ? 1 : 1 / 2.2 });
+      sessionStorage.setItem(SEEN, "1");
+      setLoading(false);
+      lenis.start();
       last = performance.now();
-      stage.open(seen ? 1.05 : 0);
+      frame = requestAnimationFrame(tick);
     }
     start().catch((error) => {
       console.error(error);
@@ -135,26 +131,26 @@ export default function App() {
     e.preventDefault();
     const hash = e.currentTarget.getAttribute("href");
     window.history.replaceState(null, "", hash);
-    engine.current.go(document.getElementById(hash.slice(1)));
+    engine.current(document.getElementById(hash.slice(1)));
   }, []);
-  const onVisit = useCallback((el) => engine.current?.visit(el), []);
   const onClose = useCallback(() => setItem(null), []);
 
   return (
     <div ref={rootRef} className="site" data-plain={plain ? "" : undefined} data-loading={loading ? "" : undefined}>
       <div data-backdrop className="backdrop" />
-      <Menu onGo={onGo} />
+      <Header onGo={onGo} />
       <main>
-        <Sideways />
-        <Projects onOpen={setItem} onVisit={onVisit} />
+        <Sideways onGo={onGo} />
+        <Projects />
         <Photos onOpen={setItem} />
       </main>
       <Contact />
       <Details item={item} onClose={onClose} />
+      {!plain && <Gate />}
       {loading && (
-        <div ref={loaderRef} className="loader" role="status">
-          <span>Loading</span>
-        </div>
+        <p className="sr-only" role="status">
+          Loading
+        </p>
       )}
       <div ref={hostRef} className="world" aria-hidden="true" />
     </div>

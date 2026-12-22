@@ -1,13 +1,21 @@
 .site {
   position: relative;
   z-index: 0;
+  overflow-x: clip;
 }
 
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   background: var(--sky);
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%, rgb(255 255 255 / 0.72));
 }
 
 .world {
@@ -21,55 +29,88 @@
   display: block;
 }
 
-.loader {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: grid;
-  place-items: end center;
-  padding-bottom: 22vh;
-  background: var(--butter);
-  font-weight: 600;
-}
-
 .cloud {
   position: absolute;
   z-index: -1;
   pointer-events: none;
 }
 
-.cloud canvas {
+.cloud img {
   display: block;
   width: 100%;
+  height: auto;
 }
 
-.cell {
-  fill: rgba(255, 255, 255, 0.72);
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: clip;
+  pointer-events: none;
 }
 
-.honey {
-  fill: #ffb92e;
-  transform: scale(0);
-  transition: transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1);
+[data-loading] .gate {
+  pointer-events: auto;
 }
 
-.shine {
-  fill: #fff;
-  opacity: 0;
-  transition: opacity 200ms ease-out;
+.gate-sheet {
+  position: absolute;
+  inset: 0;
+  background: #f1f8fd;
 }
 
-[data-on] .honey {
-  transform: scale(0.9);
+.gate img {
+  position: absolute;
+  width: 92vmax;
+  height: auto;
+  margin: -24vmax 0 0 -46vmax;
+  will-change: transform;
 }
 
-[data-on] .shine {
-  opacity: 0.75;
+.heading {
+  font-family: var(--font-display);
+  font-weight: 350;
+  font-size: clamp(3rem, 8vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: #fff;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background-color 160ms ease-out;
+}
+
+.perch {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .pill:hover {
+    background: #28507c;
+  }
 }
 
 [data-over-bee] body {
@@ -78,11 +119,4 @@
 
 [data-plain] .cloud {
   display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .honey,
-  .shine {
-    transition: none;
-  }
 }
