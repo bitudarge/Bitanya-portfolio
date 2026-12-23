@@ -1,10 +1,9 @@
 :root {
-  /* White and light blue with navy ink. Soft pink and yellow are only fills
+  /* White and light blue with navy ink. Soft pink is only for fills
      and fine lines; links and titles turn the accent pink on hover. */
   --sky: #cfe6f8;
   --pink-mark: #ffc4d6;
   --pink-strong: #f08fb0;
-  --yellow-mark: #ffe48a;
 
   --color-bg: #f8fbfe;
   --color-surface: #e6f1fa;
