@@ -33,7 +33,7 @@ export function Photos() {
               return (
                 <li key={item.title} data-float={depth} data-host style={{ "--width": `${width}%`, alignSelf: lean }}>
                   <i className="perch" data-perch data-size="84" data-yaw="-0.5" style={{ right: "10%", top: "-12px" }} />
-                  <img src={getImageUrl(item.src)} alt="" loading="lazy" />
+                  <img src={getImageUrl(item.src)} alt="" width={item.size[0]} height={item.size[1]} loading="lazy" />
                   <div className={styles.note}>
                     <h3>{item.title}</h3>
                     {item.when && <p className={styles.role}>{item.when}</p>}
