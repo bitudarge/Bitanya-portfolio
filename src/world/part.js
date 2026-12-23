@@ -25,8 +25,8 @@ export function createParting(images) {
         const fromX = c.x - offset * (1 - c.depth) - pointer.x;
         const fromY = c.y - pointer.y;
         const far = Math.hypot(fromX, fromY) || 1;
-        const push = pointer.active ? clamp(1 - far / (c.w * 0.62 + 90)) : 0;
-        const reach = Math.sqrt(push) * c.w * 0.55;
+        const push = pointer.active ? clamp(1 - far / (c.w * 0.66 + 110)) : 0;
+        const reach = Math.sqrt(push) * c.w * 0.72;
         const follow = 1 - Math.exp(-dt * (push ? 4 : 1.4));
         c.dx += ((fromX / far) * reach - c.dx) * follow;
         c.dy += ((fromY / far) * reach * 0.7 - c.dy) * follow;

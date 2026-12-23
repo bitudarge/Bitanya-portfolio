@@ -8,7 +8,7 @@ const TOOLS = "Python, SQL, JavaScript, pandas, scikit-learn, Power BI, Tableau,
 
 const FACTS = [
   ["80%", "less time finding part numbers at John Deere"],
-  ["85%", "accuracy predicting student outcomes at Augustana"],
+  ["85%", "accuracy predicting student outcomes"],
   ["140", "members in the Data Analytics Club I founded"],
 ];
 
@@ -55,7 +55,7 @@ export function Sideways({ plain, loading }) {
           ))}
 
           <div data-panel data-bg="#cfe6f8" id="home" className={`${styles.panel} ${styles.home}`}>
-            <i className="perch" data-perch data-chase data-spark="0.5" data-size="120" data-sweep="0.2" style={{ left: "50%", top: "29%" }} />
+            <i className="perch" data-perch data-chase data-spark="0.8" data-size="120" data-sweep="0.2" style={{ left: "50%", top: "29%" }} />
             <h1 data-clear>Hi, I’m Bitanya</h1>
             <Typewriter still={plain} waiting={loading} />
           </div>
@@ -64,7 +64,7 @@ export function Sideways({ plain, loading }) {
             <h2 className="heading">About</h2>
             <div className={styles.portrait}>
               <img src={getImageUrl("connect/bitanya.jpg")} alt="Bitanya Darge" width="480" height="480" />
-              <Cloud name="puff-2" style={{ left: "-14%", bottom: "-17%", width: "128%", zIndex: 1 }} />
+              <Cloud name="puff-2" style={{ left: "-14%", bottom: "-26%", width: "128%", zIndex: 1 }} />
             </div>
             <div className={styles.text}>
               <p className={styles.lede}>
