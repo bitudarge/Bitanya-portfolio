@@ -17,11 +17,14 @@
   {
     "title": "CampusEX",
     "imageSrc": "projects/campusex.webp",
-    "description": "A student-only marketplace for buying and selling on campus, where I led product planning and development.",
+    "description": "A student-only marketplace for buying and selling on campus. As product manager, I focused on product planning, brand identity, and marketing.",
     "skills": [
-      "Next.js",
-      "React",
-      "Supabase"
+      "Jira",
+      "Figma",
+      "Canva",
+      "SQL",
+      "Product Strategy",
+      "Marketing"
     ],
     "demo": "https://www.campus-ex.com/"
   },
