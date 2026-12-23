@@ -1,6 +1,7 @@
 import styles from "./Projects.module.css";
 import projects from "../data/projects.json";
 import { getImageUrl } from "../utils";
+import { storyId } from "../place";
 
 const linksOf = ({ demo, source, poster }) =>
   [
@@ -17,7 +18,7 @@ export function Projects() {
         {projects.map((project) => {
           const links = linksOf(project);
           return (
-            <article key={project.title} data-host>
+            <article key={project.title} id={project.story && storyId(project.story)} data-host>
               <i className={`perch ${styles.perch}`} data-perch data-size="76" data-yaw="-0.4" />
               <a
                 className={styles.picture}

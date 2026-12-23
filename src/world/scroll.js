@@ -194,7 +194,9 @@ export function createScroll(root) {
 
   /** Page scroll position that brings `el` into view. */
   function positionOf(el) {
-    if (!track.contains(el)) return el.getBoundingClientRect().top + window.scrollY;
+    if (!track.contains(el)) {
+      return el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+    }
     const x = el.getBoundingClientRect().left - track.getBoundingClientRect().left;
     return clamp(el.matches("[data-panel]") ? x : x - m.W * 0.3, 0, m.distance);
   }

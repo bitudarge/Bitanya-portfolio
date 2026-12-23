@@ -75,6 +75,10 @@
   letter-spacing: -0.03em;
 }
 
+[id^="story-"] {
+  scroll-margin-top: 90px;
+}
+
 .perch {
   position: absolute;
   width: 1px;

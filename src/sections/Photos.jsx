@@ -1,6 +1,7 @@
 import styles from "./Photos.module.css";
 import story from "../data/involvementStory.json";
 import { getImageUrl } from "../utils";
+import { storyId } from "../place";
 import { Cloud } from "./Cloud";
 
 // One per story: its column, width in % of that column, the side it leans to,
@@ -33,7 +34,7 @@ export function Photos() {
             {column.map(({ item, i }) => {
               const [, width, lean, depth] = SPOTS[i];
               return (
-                <li key={item.title} data-float={depth} data-host style={{ "--width": `${width}%`, alignSelf: lean, order: i }}>
+                <li key={item.title} id={item.link && storyId(item.link.href)} data-float={depth} data-host style={{ "--width": `${width}%`, alignSelf: lean, order: i }}>
                   <i className="perch" data-perch data-size="84" data-yaw="-0.5" style={{ right: "10%", top: "-12px" }} />
                   <img src={getImageUrl(item.src)} alt="" width={item.size[0]} height={item.size[1]} loading="lazy" />
                   <div className={styles.note}>
