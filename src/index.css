@@ -29,11 +29,26 @@ body {
 }
 
 ::selection {
-  background: rgba(var(--color-accent-rgb), 0.18);
+  background: var(--pink-mark);
 }
 
 a {
   text-underline-offset: 0.2em;
+}
+
+/* Links change color on hover, and under a finger on touch screens. */
+.mark {
+  transition: color 160ms ease-out;
+}
+
+a:active .mark {
+  color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  a:hover .mark {
+    color: var(--color-accent);
+  }
 }
 
 /* Cross-page transition between the portfolio and the journal: the new

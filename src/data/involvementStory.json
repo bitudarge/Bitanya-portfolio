@@ -1,6 +1,7 @@
 [
   {
     "src": "involvement/dac-first-meeting.jpg",
+    "size": [1179, 855],
     "title": "Data Analytics Club",
     "when": "Founder & President",
     "body": "Built a community of 140 members around technical learning, collaboration, and professional growth.",
@@ -11,35 +12,41 @@
   },
   {
     "src": "involvement/dac-datafest-award.jpg",
+    "size": [1179, 883],
     "title": "ASA DataFest",
     "when": "Loyola University Chicago",
     "body": "Earned the Best Insight Award alongside my team during a weekend-long data competition."
   },
   {
     "src": "involvement/datathon-group.jpg",
-    "title": "Augustana's First Datathon",
-    "body": "Organized Augustana's first datathon, bringing students together to tackle real-world data challenges."
+    "size": [1179, 863],
+    "title": "Augustana’s First Datathon",
+    "body": "Organized Augustana’s first datathon, bringing students together to tackle real-world data challenges."
   },
   {
     "src": "involvement/shpe-convention.jpg",
+    "size": [1600, 1200],
     "title": "SHPE National Convention",
-    "body": "Shared my Alzheimer's research and connected with researchers and professionals across STEM."
+    "body": "Shared my Alzheimer’s research and connected with researchers and professionals across STEM."
   },
   {
     "src": "journal/data-analytics-club/chicago-datanight.jpg",
+    "size": [1179, 867],
     "title": "Chicago Data Night",
-    "body": "Brought six Augustana students to connect with Chicago's data and technology community."
+    "body": "Brought six Augustana students to connect with Chicago’s data and technology community."
   },
   {
     "src": "involvement/ibm-techxchange.jpg",
+    "size": [1179, 1536],
     "title": "IBM TechXchange",
     "body": "Explored emerging technologies and their applications across industries."
   },
   {
     "src": "journal/senior-inquiry/cover.jpg",
+    "size": [1200, 1600],
     "title": "Senior Inquiry Research",
     "when": "Research with Dr. Corts",
-    "body": "Studied whether people who practice with AI can still solve problems on their own once it's gone.",
+    "body": "Studied whether people who practice with AI can still solve problems on their own once it’s gone.",
     "link": {
       "href": "/journal/thinking-without-ai",
       "label": "Read the research"
@@ -47,6 +54,7 @@
   },
   {
     "src": "involvement/research-poster.jpg",
+    "size": [1126, 1430],
     "title": "Memory & Attention Research",
     "when": "Research with Dr. Corts",
     "body": "Investigated directed forgetting and presented our research at the Midwestern Psychological Association conference."

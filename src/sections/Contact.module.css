@@ -1,0 +1,67 @@
+.contact {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 4.5vh, 44px);
+  min-height: 68vh;
+  min-height: 68lvh;
+  padding: 90px 20px 16vh;
+  overflow: clip;
+  text-align: center;
+}
+
+/* Fixed, so the section's top edge never cuts the trail. */
+.trail {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.contact ul {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+}
+
+.contact li a {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fff;
+  color: inherit;
+  transition: color 160ms ease-out, transform 160ms ease-out;
+}
+
+.contact svg {
+  fill: currentColor;
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.contact li a:active {
+  color: var(--color-accent);
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .contact li a:hover {
+    color: var(--color-accent);
+  }
+}
+
+:global([data-plain]) .contact {
+  min-height: 50svh;
+}

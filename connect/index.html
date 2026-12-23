@@ -9,14 +9,25 @@
     <meta property="og:description" content="Data Analyst at John Deere. Data Science & Neuroscience at Augustana College." />
     <meta property="og:image" content="https://bitanyadarge.com/assets/connect/bitanya.jpg" />
     <meta name="theme-color" content="#f6f2ec" />
-    <link rel="icon" type="image/x-icon" href="/bitanya_icon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script type="module">
       import "@fontsource-variable/newsreader/opsz.css";
       import "@fontsource-variable/geist";
-      import "../src/vars.css";
     </script>
     <style>
       :root {
+        --color-bg: #f6f2ec;
+        --color-surface: #ede6dc;
+        --color-text: #1b1714;
+        --color-text-muted: #5f5650;
+        --color-border: rgba(27, 23, 20, 0.12);
+        --color-accent: #7a2e3a;
+        --color-accent-rgb: 122, 46, 58;
+        --shadow-color: 27, 23, 20;
+        --font-display: "Newsreader Variable", Georgia, serif;
+        --font-body: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
         /* The card borrows the portfolio's dark Involvement palette. */
         --card-bg: #1b1714;
         --card-text: #f3ede6;
@@ -221,12 +232,10 @@
       .tile:active { transform: scale(0.98); }
       .tile.logo { height: 60px; }
       .tile.primary { background: var(--color-text); border-color: var(--color-text); }
-      .tile.resume { height: 48px; }
-      .tile.resume svg { color: var(--color-accent); }
       @media (hover: hover) {
         .tile:hover { border-color: var(--color-accent); }
       }
-      .wallet { display: flex; align-items: center; justify-content: center; height: 48px; }
+      .wallet { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; height: 48px; }
       .wallet img { height: 44px; width: auto; max-width: 100%; display: block; }
 
       .links {
@@ -309,10 +318,6 @@
         </a>
         <a class="wallet" id="wallet" href="/bitanya-darge.pkpass">
           <img id="wallet-badge" src="/assets/wallet/add-to-apple-wallet.svg" alt="Add to Apple Wallet" />
-        </a>
-        <a class="tile resume" href="/Bitanya_Darge_Resume.pdf" target="_blank" rel="noopener">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          Resume
         </a>
       </nav>
 

@@ -1,61 +1,181 @@
-import { useEffect, useRef } from "react";
-import { ReactLenis, useLenis } from "lenis/react";
-import { MotionConfig } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import styles from "./App.module.css";
-import { Navbar } from "./components/Navbar/Navbar";
-import { Hero } from "./components/Hero/Hero";
-import { About } from "./components/About/About";
-import { Experience } from "./components/Experience/Experience";
-import { Projects } from "./components/Projects/Projects";
-import { Involvement } from "./components/Involvement/Involvement";
-import { Footer } from "./components/Footer/Footer";
-import { Morph } from "./components/Morph/Morph";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Lenis from "lenis";
+import { Sideways } from "./sections/Sideways";
+import { Projects } from "./sections/Projects";
+import { Photos } from "./sections/Photos";
+import { Contact } from "./sections/Contact";
+import { Header } from "./sections/Header";
+import { Gate } from "./sections/Gate";
+import { createScroll } from "./world/scroll";
 
-gsap.registerPlugin(ScrollTrigger);
-gsap.ticker.lagSmoothing(0);
-ScrollTrigger.config({ ignoreMobileResize: true });
+const SEEN = "sky-open";
+const FAR = 1.6;
+// How long the page takes to carry itself through the clouds, in seconds.
+const CROSSING = 2.1;
 
-function LenisScrollTriggerBridge() {
-  useLenis(() => ScrollTrigger.update());
-  return null;
+/** Eases to a stop from a starting speed, where 1 covers the distance in the given time. */
+const glide = (speed) => (v) => speed * v * (1 - v) ** 2 + v * v * (3 - 2 * v);
+const ease = (v) => v * v * (3 - 2 * v);
+
+function canFly() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  if (window.innerHeight < 480) return false;
+  return Boolean(document.createElement("canvas").getContext("webgl2"));
 }
 
-function App() {
-  const lenisRef = useRef(null);
+export default function App() {
+  const [plain, setPlain] = useState(() => !canFly());
+  const [loading, setLoading] = useState(!plain);
+  const rootRef = useRef(null);
+  const hostRef = useRef(null);
+  const engine = useRef(null);
 
   useEffect(() => {
-    // Drive Lenis from GSAP's ticker (autoRaf: false below) so smooth
-    // scrolling and ScrollTrigger read the same scroll position each frame.
-    function update(time) {
-      lenisRef.current?.lenis?.raf(time * 1000);
+    if (plain) return;
+    const root = rootRef.current;
+    const scroll = createScroll(root);
+    const lenis = new Lenis({ autoRaf: false, lerp: 0.09 });
+    const observer = new ResizeObserver(() => measure());
+    let stage = null;
+    let frame = 0;
+    let stopped = false;
+    let last = performance.now();
+    // Clouds outside of scrolling: `to` is 1 while closing and 0 while clearing.
+    const veil = { value: 1, to: 1, rate: 1, then: null };
+    history.scrollRestoration = "manual";
+
+    // Once the scroll enters the clouds it goes all the way through, so they
+    // never sit half closed. It takes over at the speed the page already has.
+    // Touch scrolling is left to finish by itself first.
+    let still = 0;
+    let speed = 0;
+    let lastY = 0;
+    function carry(dt) {
+      const { m, heading, pointer } = scroll.state;
+      const y = window.scrollY;
+      still = Math.abs(y - lastY) > 0.5 || (pointer.active && pointer.touch) ? 0 : still + dt;
+      speed += ((y - lastY) / Math.max(dt, 0.001) - speed) * 0.4;
+      lastY = y;
+      const edge = m.H * 0.03;
+      if (lenis.isLocked || veil.to || y < m.distance + edge || y > m.end - edge) return;
+      if (lenis.isScrolling !== "smooth" && still < 0.12) return;
+      const to = heading > 0 ? m.end : m.distance;
+      const pace = Math.max(0, speed / (to - y));
+      // Past 2.5 the curve would overshoot, so a fast flick gets a shorter glide.
+      const duration = Math.min(CROSSING * Math.max(0.4, Math.abs(to - y) / (m.end - m.distance)), 2.5 / pace);
+      lenis.scrollTo(to, { duration, easing: glide(pace * duration), lock: true, force: true });
     }
-    gsap.ticker.add(update);
-    return () => gsap.ticker.remove(update);
+
+    function measure() {
+      scroll.measure();
+      stage?.measure(scroll.state.m);
+      lenis.resize();
+    }
+
+    function tick(now) {
+      frame = requestAnimationFrame(tick);
+      const dt = Math.min(0.033, (now - last) / 1000);
+      last = now;
+      lenis.raf(now);
+      const step = dt * veil.rate;
+      veil.value = veil.to ? Math.min(1, veil.value + step) : Math.max(0, veil.value - step);
+      if (veil.value === 1 && veil.then) {
+        veil.then();
+        Object.assign(veil, { then: null, to: 0, rate: 1 / 1.1 });
+      }
+      const state = scroll.update(now, ease(veil.value));
+      carry(dt);
+      stage?.update(now, dt, state);
+    }
+
+    // Far jumps close the clouds, move behind them, and clear.
+    const go = (el, options) => {
+      const to = scroll.positionOf(el);
+      const jump = () => lenis.scrollTo(scroll.positionOf(el), { immediate: true, force: true });
+      if (options || Math.abs(to - window.scrollY) < window.innerHeight * FAR) {
+        lenis.scrollTo(to, { duration: 1.2, force: true, ...options });
+      } else Object.assign(veil, { to: 1, rate: 1 / 0.8, then: jump });
+    };
+    engine.current = go;
+
+    // Tabbing to something further along the track brings it into view.
+    const onFocus = (e) => {
+      const r = e.target.getBoundingClientRect();
+      if (e.target.closest("[data-track]") && (r.left < 0 || r.right > window.innerWidth || r.bottom < 0)) go(e.target, { duration: 0.6 });
+    };
+    root.addEventListener("focusin", onFocus);
+
+    async function start() {
+      lenis.stop();
+      const [{ createStage }] = await Promise.all([
+        import("./world/stage"),
+        document.fonts.ready,
+        ...[...root.querySelectorAll("[data-gate] img")].map((img) => img.decode().catch(() => {})),
+      ]);
+      if (stopped) return;
+      stage = createStage({
+        host: hostRef.current,
+        root,
+        lite: window.innerWidth < 800,
+      });
+      measure();
+      ["[data-inner]", "[data-track]", "#projects", "#involvement"].forEach((s) => observer.observe(root.querySelector(s)));
+      const linked = document.getElementById(window.location.hash.slice(1));
+      if (linked) go(linked, { immediate: true });
+      scroll.update(performance.now(), 1);
+      await stage.warm();
+      if (stopped) return;
+      Object.assign(veil, { to: 0, rate: linked || sessionStorage.getItem(SEEN) ? 1 : 1 / 2.2 });
+      sessionStorage.setItem(SEEN, "1");
+      setLoading(false);
+      lenis.start();
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+    start().catch((error) => {
+      console.error(error);
+      if (stopped) return;
+      setLoading(false);
+      setPlain(true);
+    });
+
+    return () => {
+      stopped = true;
+      engine.current = null;
+      cancelAnimationFrame(frame);
+      root.removeEventListener("focusin", onFocus);
+      observer.disconnect();
+      scroll.destroy();
+      stage?.destroy();
+      lenis.destroy();
+    };
+  }, [plain]);
+
+  const onGo = useCallback((e) => {
+    if (!engine.current) return;
+    e.preventDefault();
+    const hash = e.currentTarget.getAttribute("href");
+    window.history.replaceState(null, "", hash);
+    engine.current(document.getElementById(hash.slice(1)));
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <ReactLenis
-        root
-        ref={lenisRef}
-        options={{ autoRaf: false, lerp: 0.1, duration: 1.1, anchors: true }}
-      >
-        <LenisScrollTriggerBridge />
-        <Morph />
-        <div className={styles.App}>
-          <Navbar />
-          <Hero />
-          <About />
-          <Experience />
-          <Projects />
-          <Involvement />
-          <Footer />
-        </div>
-      </ReactLenis>
-    </MotionConfig>
+    <div ref={rootRef} className="site" data-plain={plain ? "" : undefined} data-loading={loading ? "" : undefined}>
+      <div data-backdrop className="backdrop" />
+      <Header onGo={onGo} />
+      <main>
+        <Sideways plain={plain} loading={loading} />
+        <Projects />
+        <Photos />
+      </main>
+      <Contact />
+      {!plain && <Gate />}
+      {loading && (
+        <p className="sr-only" role="status">
+          Loading
+        </p>
+      )}
+      <div ref={hostRef} className="world" aria-hidden="true" />
+    </div>
   );
 }
-
-export default App;

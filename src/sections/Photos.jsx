@@ -1,0 +1,55 @@
+import styles from "./Photos.module.css";
+import story from "../data/involvementStory.json";
+import { getImageUrl } from "../utils";
+import { Cloud } from "./Cloud";
+
+// Width in % of the column, the side it leans to, then how far it drifts.
+const SPOTS = [
+  [100, "start", 0.35],
+  [74, "end", 0.15],
+  [68, "end", 0.12],
+  [100, "start", 0.4],
+  [88, "start", 0.3],
+  [66, "start", 0.12],
+  [62, "end", 0.35],
+  [80, "end", 0.25],
+];
+
+const COLUMNS = [0, 1].map((side) => story.map((item, i) => ({ item, i })).filter(({ i }) => i % 2 === side));
+
+export function Photos() {
+  return (
+    <section id="involvement" data-bg="#d6eaf9" className={styles.photos}>
+      <Cloud name="puff-4" float="0.2" style={{ right: "-10%", top: "12%", width: "46%" }} />
+      <Cloud name="puff-3" float="0.25" style={{ left: "-18%", top: "34%", width: "58%" }} />
+      <Cloud name="puff-2" float="0.4" style={{ right: "-14%", top: "56%", width: "52%" }} />
+      <Cloud name="puff-1" float="0.3" style={{ left: "-10%", top: "80%", width: "56%" }} />
+      <h2 className="heading">Involvement</h2>
+      <div className={styles.columns}>
+        {COLUMNS.map((column, side) => (
+          <ul key={side}>
+            {column.map(({ item, i }) => {
+              const [width, lean, depth] = SPOTS[i];
+              return (
+                <li key={item.title} data-float={depth} data-host style={{ "--width": `${width}%`, alignSelf: lean }}>
+                  <i className="perch" data-perch data-size="84" data-yaw="-0.5" style={{ right: "10%", top: "-12px" }} />
+                  <img src={getImageUrl(item.src)} alt="" width={item.size[0]} height={item.size[1]} loading="lazy" />
+                  <div className={styles.note}>
+                    <h3>{item.title}</h3>
+                    {item.when && <p className={styles.role}>{item.when}</p>}
+                    <p>{item.body}</p>
+                    {item.link && (
+                      <a href={item.link.href} aria-label={`Read the full story: ${item.title}`}>
+                        <span className="mark">Read the full story</span>
+                      </a>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+      </div>
+    </section>
+  );
+}

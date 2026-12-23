@@ -1,0 +1,341 @@
+.sideways {
+  position: relative;
+}
+
+/* Large viewport height, so clouds stay put when a phone's address bar slides
+   away; panels use the small one, so their text always fits. */
+.inner {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: clip;
+}
+
+.track {
+  --pad: clamp(28px, 8vw, 140px);
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+
+.panel {
+  position: relative;
+  flex: none;
+  height: 100vh;
+  height: 100svh;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2svh, 20px);
+  width: 100vw;
+  padding-top: 6svh;
+  text-align: center;
+}
+
+.home h1 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(2.7rem, 6vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.about {
+  --photo: min(68vw, 40svh, 400px);
+  --perch-x: calc(var(--pad) + var(--photo) * 0.94);
+  display: grid;
+  grid-template-columns: var(--photo) min(88vw, 720px);
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: clamp(44px, 7vw, 120px);
+  align-items: center;
+  padding: 88px var(--pad) 40px;
+}
+
+.about h2 {
+  grid-area: 2 / 2;
+  margin-bottom: clamp(14px, 2.4svh, 24px);
+}
+
+/* Two fine rings sit off-center behind it; a cloud covers the lower edge. */
+.portrait {
+  position: relative;
+  z-index: 0;
+  grid-area: 2 / 1 / 4 / 2;
+  width: var(--photo);
+  aspect-ratio: 1;
+}
+
+.portrait::before,
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  border: 2px solid var(--pink-strong);
+  transform: translate(-5%, 3%);
+}
+
+.portrait::after {
+  border-color: var(--yellow-strong);
+  transform: translate(5%, -4%);
+}
+
+.portrait > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: clamp(7px, 0.8vw, 12px) solid #fff;
+  border-radius: 50%;
+}
+
+.text {
+  grid-area: 3 / 2;
+}
+
+.lede {
+  max-width: 28em;
+  font-size: clamp(1.25rem, 1.75vw, 1.65rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.more {
+  max-width: 38em;
+  margin-top: clamp(8px, 1.4svh, 14px);
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 36px);
+  margin: clamp(18px, 3.6svh, 40px) 0 clamp(18px, 3.6svh, 36px);
+  list-style: none;
+}
+
+.facts b {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: clamp(2.9rem, 5vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.facts li {
+  --ink: var(--color-accent);
+}
+
+.facts li:nth-child(2) {
+  --ink: #a97400;
+}
+
+.facts li:nth-child(3) {
+  --ink: #2b6ca3;
+}
+
+.roles li {
+  --mark: var(--pink-mark);
+}
+
+.roles li:nth-child(4n + 2) {
+  --mark: var(--yellow-mark);
+}
+
+.roles li:nth-child(4n + 3) {
+  --mark: var(--blue-mark);
+}
+
+.facts span {
+  display: block;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.8svh, 16px) clamp(18px, 2vw, 28px);
+  list-style: none;
+}
+
+.tools li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 550;
+}
+
+.tools img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.ribbon {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: visible;
+}
+
+.empty {
+  fill: #dcebf7;
+}
+
+.experience {
+  --step: clamp(290px, 38vw, 620px);
+  padding: 0 52vw 0 var(--pad);
+}
+
+.experience h2 {
+  position: absolute;
+  top: 14svh;
+  left: var(--pad);
+}
+
+.roles {
+  display: flex;
+  height: 100%;
+  padding-left: clamp(60px, 36vw, 580px);
+  list-style: none;
+}
+
+.roles li {
+  position: relative;
+  width: var(--step);
+}
+
+/* --y is where the flight path passes this role, set by scroll.js. Text goes
+   above the peaks and below the valleys, clear of the bee. */
+.roles div {
+  position: absolute;
+  bottom: calc(100% - var(--y, 50%) + 76px);
+  left: 0;
+  width: calc(var(--step) - 28px);
+}
+
+.roles li:nth-child(even) div {
+  top: calc(var(--y, 50%) + 52px);
+  bottom: auto;
+}
+
+.roles h3 {
+  font-weight: 700;
+  font-size: clamp(1.6rem, min(2.7vw, 4.6svh), 2.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.org {
+  width: fit-content;
+  margin: 12px 0 8px;
+  padding: 3px 12px;
+  border-radius: 10px;
+  background: var(--mark);
+  font-size: clamp(1.02rem, 1.25vw, 1.15rem);
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.dates {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* Reduced motion, no WebGL or a very short screen: an ordinary page. */
+:global([data-plain]) .sideways,
+:global([data-plain]) .inner,
+:global([data-plain]) .panel {
+  height: auto;
+}
+:global([data-plain]) .inner {
+  position: static;
+}
+:global([data-plain]) .track {
+  position: relative;
+  flex-direction: column;
+  width: auto;
+  height: auto;
+}
+:global([data-plain]) .panel {
+  width: auto;
+  padding: clamp(56px, 9vh, 110px) var(--page-x);
+}
+:global([data-plain]) .home {
+  min-height: 70svh;
+}
+:global([data-plain]) .about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 36px;
+}
+:global([data-plain]) .about h2 {
+  align-self: auto;
+  margin: 0;
+}
+:global([data-plain]) .experience h2,
+:global([data-plain]) .roles div {
+  position: static;
+}
+:global([data-plain]) .roles {
+  display: grid;
+  gap: 36px;
+  height: auto;
+  margin-top: 40px;
+  padding: 0;
+}
+:global([data-plain]) .roles li,
+:global([data-plain]) .roles div {
+  width: auto;
+}
+:global([data-plain]) .ribbon {
+  display: none;
+}
+:global([data-plain]) .portrait {
+  order: -1;
+}
+
+/* The first screen of About on a phone is the heading with the portrait. */
+@media (max-width: 700px) {
+  .about {
+    grid-template-rows: 1fr auto auto 1fr;
+    padding-top: 80px;
+  }
+  .about h2 {
+    grid-area: 2 / 1;
+    margin-bottom: 40px;
+  }
+  .portrait {
+    grid-area: 3 / 1;
+  }
+  .text {
+    grid-area: 2 / 2 / 4 / 3;
+  }
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .facts li {
+    display: grid;
+    grid-template-columns: 7.2rem minmax(0, 1fr);
+    align-items: center;
+  }
+  .facts b {
+    margin: 0;
+  }
+}

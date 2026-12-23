@@ -3,7 +3,7 @@
 .page {
   min-height: 100vh;
   min-height: 100svh;
-  background: var(--color-bg);
+  background: linear-gradient(var(--sky), var(--color-bg) 520px);
 }
 
 .header {
@@ -12,13 +12,12 @@
   justify-content: space-between;
   gap: 16px;
   padding: 14px var(--page-x);
-  border-bottom: 1px solid var(--color-border);
 }
 
 .name {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 500;
+  font-size: 1.2rem;
+  font-weight: 650;
   color: var(--color-text);
   text-decoration: none;
 }
@@ -50,10 +49,10 @@
 
 .listTitle {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 650;
   font-size: clamp(2.6rem, 6vw, 4.5rem);
   line-height: 1.05;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   margin-bottom: clamp(32px, 6vh, 64px);
 }
 
@@ -67,7 +66,7 @@
 
 .coverWrap {
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 20px;
   background: var(--color-surface);
   aspect-ratio: 3 / 2;
 }
@@ -109,10 +108,10 @@
 
 .featuredTitle {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 650;
   font-size: clamp(1.9rem, 3.6vw, 3rem);
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   margin-bottom: 16px;
   transition: color 160ms ease-out;
 }
@@ -148,7 +147,7 @@
 
 .rowTitle {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 650;
   font-size: clamp(1.4rem, 2.2vw, 1.75rem);
   line-height: 1.2;
   margin-bottom: 8px;
@@ -157,7 +156,7 @@
 
 .thumb {
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 20px;
   background: var(--color-surface);
   aspect-ratio: 3 / 2;
 }
@@ -182,16 +181,15 @@
 
 .postTitle {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 650;
   font-size: clamp(2.2rem, 5.5vw, 3.6rem);
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   margin-bottom: 20px;
 }
 
 .dek {
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
   line-height: 1.4;
   color: var(--color-text-muted);
   padding-bottom: 32px;
@@ -216,7 +214,7 @@
 
 .prose h2 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 650;
   font-size: 1.75rem;
   line-height: 1.25;
   margin: 2em 0 0.5em;
@@ -245,7 +243,7 @@
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 4px;
+  border-radius: 20px;
 }
 
 .prose figcaption {
@@ -266,9 +264,19 @@
 
 .nextTitle {
   font-family: var(--font-display);
+  font-weight: 650;
   font-size: clamp(1.4rem, 2.6vw, 1.9rem);
   line-height: 1.25;
   transition: color 160ms ease-out;
+}
+
+.navLink:active,
+.back:active,
+.next:active .nextTitle,
+.featured:active .featuredTitle,
+.featuredPlain:active .featuredTitle,
+.row:active .rowTitle {
+  color: var(--color-accent);
 }
 
 @media (hover: hover) {

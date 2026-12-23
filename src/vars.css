@@ -1,20 +1,27 @@
 :root {
-  /* Warm ivory paper, near-black ink, one deep wine accent.
-     Contrast on --color-bg: text 16:1, muted 6.4:1, accent 8.3:1. */
-  --color-bg: #f6f2ec;
-  --color-surface: #ede6dc;
-  --color-text: #1b1714;
-  --color-text-muted: #5f5650;
-  --color-border: rgba(27, 23, 20, 0.12);
+  /* White and light blue with navy ink. Soft pink and yellow are only fills
+     and fine lines; links and titles turn the accent pink on hover. */
+  --sky: #cfe6f8;
+  --pink-mark: #ffc4d6;
+  --pink-strong: #f08fb0;
+  --yellow-mark: #ffe48a;
+  --yellow-strong: #f0c04c;
+  --blue-mark: #bfe0f7;
 
-  --color-accent: #7a2e3a;
-  --color-accent-rgb: 122, 46, 58;
+  --color-bg: #f8fbfe;
+  --color-surface: #e6f1fa;
+  --color-text: #17304f;
+  --color-text-muted: #48607c;
+  --color-border: rgba(23, 48, 79, 0.14);
 
-  --shadow-color: 27, 23, 20;
+  --color-accent: #a8325f;
+  --color-accent-rgb: 168, 50, 95;
 
-  --font-display: "Newsreader Variable", Georgia, serif;
-  --font-body: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-color: 23, 48, 79;
 
-  --page-x: clamp(16px, 6vw, 96px);
+  --font-display: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --page-x: clamp(20px, 5vw, 80px);
   --max-w: 1180px;
 }

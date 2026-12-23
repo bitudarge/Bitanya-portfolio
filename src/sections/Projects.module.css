@@ -1,0 +1,132 @@
+.projects {
+  position: relative;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(110px, 17vh, 180px) var(--page-x) clamp(60px, 10vh, 120px);
+}
+
+/* Slides under the end of the sideways track while clouds hide both. */
+:global(.site:not([data-plain])) .projects {
+  margin-top: -100vh;
+  margin-top: -100lvh;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(56px, 9vh, 84px) clamp(28px, 3vw, 44px);
+  margin-top: clamp(56px, 9vh, 88px);
+}
+
+.grid article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.perch {
+  top: -14px;
+  right: 16%;
+}
+
+.picture {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 22px;
+  border-radius: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  transition: transform 300ms ease-out;
+}
+
+/* Charts sit whole on the tile instead of being cropped. */
+.picture[data-fit="contain"] {
+  padding: 7%;
+}
+
+.picture[data-fit="contain"] img {
+  object-fit: contain;
+  object-position: 50%;
+  mix-blend-mode: multiply;
+}
+
+.grid h3 {
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.grid p {
+  margin-top: 8px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.grid .skills {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.links span {
+  text-decoration: underline 2px var(--pink-mark);
+  transition: color 160ms ease-out, text-decoration-color 160ms ease-out;
+}
+
+.links a:active span {
+  text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+  .links a:hover span {
+    text-decoration-color: currentColor;
+  }
+  .picture:hover img {
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture img {
+    transition: none;
+  }
+}

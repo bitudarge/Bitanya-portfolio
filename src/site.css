@@ -1,0 +1,103 @@
+.site {
+  position: relative;
+  z-index: 0;
+  overflow-x: clip;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--sky);
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%, rgb(255 255 255 / 0.72));
+}
+
+.world {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.world canvas {
+  display: block;
+}
+
+.cloud {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.cloud img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: clip;
+  pointer-events: none;
+}
+
+[data-loading] .gate {
+  pointer-events: auto;
+}
+
+.gate-sheet {
+  position: absolute;
+  inset: 0;
+  background: #f1f8fd;
+}
+
+.gate img {
+  position: absolute;
+  width: 92vmax;
+  height: auto;
+  margin: -24vmax 0 0 -46vmax;
+  will-change: transform;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.perch {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+[data-over-bee] body {
+  cursor: pointer;
+}
+
+[data-plain] .cloud {
+  display: none;
+}
