@@ -1,7 +1,7 @@
 [
   {
     "title": "Nibbles",
-    "imageSrc": "projects/nibbles-site.webp",
+    "imageSrc": "projects/nibbles.png",
     "description": "A social reading app with personalized, explainable book recommendations.",
     "skills": [
       "React",
