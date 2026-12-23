@@ -6,7 +6,6 @@ const LINKS = [
   ["#experience", "Experience"],
   ["#projects", "Projects"],
   ["#involvement", "Involvement"],
-  ["#contact", "Contact"],
 ];
 
 export function Header({ onGo }) {
@@ -17,12 +16,14 @@ export function Header({ onGo }) {
       {LINKS.map(([href, label]) => (
         <li key={href}>
           <a href={href} onClick={onLink}>
-            {label}
+            <span className="mark">{label}</span>
           </a>
         </li>
       ))}
       <li>
-        <a href="/journal">Journal</a>
+        <a href="/journal">
+          <span className="mark">Journal</span>
+        </a>
       </li>
     </ul>
   );

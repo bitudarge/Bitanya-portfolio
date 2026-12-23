@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { createBee } from "./bee.js";
+import { createSparkles } from "./sparkle.js";
 import { createTrail } from "./trail.js";
 
 const FOV = 30;
@@ -34,6 +35,8 @@ export function createStage({ host, root, lite }) {
   bee.group.rotation.order = "YXZ";
   scene.add(bee.group);
 
+  const sparkles = createSparkles();
+  scene.add(sparkles.points);
   const trail = createTrail(root.querySelector("[data-trail]"));
 
   let W = 1;
@@ -54,11 +57,12 @@ export function createStage({ host, root, lite }) {
     perches = [...root.querySelectorAll("[data-perch]")];
   }
 
-  const pointer = { x: -9999, y: -9999, link: null, seen: false };
+  const pointer = { x: -9999, y: -9999, clear: null, perch: null, seen: false };
   const onMove = (e) => {
     pointer.x = e.clientX;
     pointer.y = e.clientY;
-    pointer.link = e.target.closest?.("a");
+    pointer.clear = e.target.closest?.("a, [data-clear]");
+    pointer.perch = e.target.closest?.("[data-host]")?.querySelector("[data-perch]");
     pointer.seen = e.pointerType !== "touch";
     const near = pointer.seen && Math.hypot(pointer.x - pos.x, pointer.y + pos.y) < size * 0.45;
     document.documentElement.toggleAttribute("data-over-bee", near);
@@ -92,33 +96,37 @@ export function createStage({ host, root, lite }) {
         yaw: Math.cos(k * 7) * 0.8 * s.heading,
       };
     }
-    if (s.route) return { x: s.route.x, y: s.route.y - 6, size: 84 * small, yaw: 0.95 * s.heading, exact: true };
+    if (s.route) return { x: s.route.x, y: s.route.y - 6, size: 84 * small, yaw: 0.95 * s.heading, exact: true, spark: 0.75 + s.glow * 0.6 };
     let best = null;
     let score = Infinity;
     for (const el of perches) {
       const r = el.getBoundingClientRect();
-      const away = Math.hypot((r.left - W / 2) / W, (r.top - H / 2) / H);
+      // She comes to the card under the mouse, if its perch is on screen.
+      const picked = el === pointer.perch && pointer.seen && r.top > 60 && r.top < H;
+      const away = picked ? -1 : Math.hypot((r.left - W / 2) / W, (r.top - H / 2) / H);
       if (away >= score) continue;
       score = away;
       best = { el, x: r.left, y: r.top };
     }
-    const { size: px, yaw: turn = 0, sweep = 0 } = best.el.dataset;
+    const { size: px, yaw: turn = 0, sweep = 0, spark = 0 } = best.el.dataset;
+    best.spark = Number(spark);
     best.size = Number(px) * small;
     best.yaw = Number(turn);
-    if (sweep) {
+    const chasing = "chase" in best.el.dataset && s.pointer.active;
+    if (sweep && !chasing) {
       best.x += Math.sin(t * 0.5) * W * sweep * (small < 1 ? 1.3 : 1);
       best.y += Math.cos(t) * 12;
       best.yaw = Math.cos(t * 0.5) * 0.85;
     }
-    if ("chase" in best.el.dataset) {
-      if (pointer.seen) {
-        const link = pointer.link?.getBoundingClientRect();
-        best.x = pointer.x;
-        best.y = Math.max(H * 0.2, link ? link.top - best.size * 0.45 : pointer.y - 46);
-      } else {
-        best.x += Math.sin(t * 0.62) * W * 0.36;
-        best.y += Math.sin(t * 1.24) * H * 0.08;
-      }
+    if (chasing) {
+      const { x, y, touch } = s.pointer;
+      const clear = !touch && pointer.clear?.getBoundingClientRect();
+      best.x = x;
+      best.y = Math.max(H * 0.2, clear ? clear.top - best.size * 0.45 : y - (touch ? 80 : 46));
+      best.exact = true;
+    } else if ("chase" in best.el.dataset && !sweep) {
+      best.x += Math.sin(t * 0.62) * W * 0.36;
+      best.y += Math.sin(t * 1.24) * H * 0.08;
       best.exact = true;
     }
     return best;
@@ -160,6 +168,13 @@ export function createStage({ host, root, lite }) {
     const lookY = pointer.seen ? clamp((-pointer.y - pos.y) / 320, -1, 1) : Math.sin(t * 0.5) * 0.25;
     bee.update(t, dt, { lookX, lookY, velocity: beeSpace });
     s.bee = { x: pos.x, y: -pos.y };
+    sparkles.update(t, dt, {
+      x: pos.x,
+      y: size * 0.12 - pos.y,
+      offset: s.offset,
+      strength: s.gate > 0.3 ? 0 : perch.spark ?? 0,
+      sharpness,
+    });
   }
 
   // Slow machines trade sharpness for smoothness a step at a time. A step that
@@ -225,6 +240,7 @@ export function createStage({ host, root, lite }) {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       document.documentElement.removeAttribute("data-over-bee");
+      sparkles.destroy();
       environment.dispose();
       renderer.dispose();
       renderer.domElement.remove();

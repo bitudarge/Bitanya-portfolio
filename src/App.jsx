@@ -6,7 +6,6 @@ import { Photos } from "./sections/Photos";
 import { Contact } from "./sections/Contact";
 import { Header } from "./sections/Header";
 import { Gate } from "./sections/Gate";
-import { Details } from "./sections/Details";
 import { createScroll } from "./world/scroll";
 
 const SEEN = "sky-open";
@@ -23,7 +22,6 @@ function canFly() {
 export default function App() {
   const [plain, setPlain] = useState(() => !canFly());
   const [loading, setLoading] = useState(!plain);
-  const [item, setItem] = useState(null);
   const rootRef = useRef(null);
   const hostRef = useRef(null);
   const engine = useRef(null);
@@ -59,7 +57,7 @@ export default function App() {
         veil.then();
         Object.assign(veil, { then: null, to: 0, rate: 1 / 1.1 });
       }
-      const state = scroll.update(now, ease(veil.value));
+      const state = scroll.update(now, dt, ease(veil.value));
       stage?.update(now, dt, state);
     }
 
@@ -97,7 +95,7 @@ export default function App() {
       ["[data-inner]", "[data-track]", "#projects", "#involvement"].forEach((s) => observer.observe(root.querySelector(s)));
       const linked = document.getElementById(window.location.hash.slice(1));
       if (linked) go(linked, { immediate: true });
-      scroll.update(performance.now(), 1);
+      scroll.update(performance.now(), 0, 1);
       await stage.warm();
       if (stopped) return;
       Object.assign(veil, { to: 0, rate: linked || sessionStorage.getItem(SEEN) ? 1 : 1 / 2.2 });
@@ -133,19 +131,17 @@ export default function App() {
     window.history.replaceState(null, "", hash);
     engine.current(document.getElementById(hash.slice(1)));
   }, []);
-  const onClose = useCallback(() => setItem(null), []);
 
   return (
     <div ref={rootRef} className="site" data-plain={plain ? "" : undefined} data-loading={loading ? "" : undefined}>
       <div data-backdrop className="backdrop" />
       <Header onGo={onGo} />
       <main>
-        <Sideways onGo={onGo} />
+        <Sideways plain={plain} loading={loading} />
         <Projects />
-        <Photos onOpen={setItem} />
+        <Photos />
       </main>
       <Contact />
-      <Details item={item} onClose={onClose} />
       {!plain && <Gate />}
       {loading && (
         <p className="sr-only" role="status">

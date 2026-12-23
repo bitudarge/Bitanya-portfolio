@@ -1,88 +1,95 @@
 .photos {
   position: relative;
-  padding: clamp(100px, 18vh, 190px) 0 clamp(80px, 14vh, 160px);
-}
-
-.photos h2 {
-  padding: 0 var(--page-x);
-  margin-bottom: clamp(48px, 8vh, 96px);
-}
-
-.sky {
-  position: relative;
   z-index: 0;
+  padding: clamp(100px, 18vh, 190px) var(--page-x) clamp(90px, 15vh, 170px);
+  overflow-x: clip;
 }
 
-.sky ul {
-  position: relative;
-  height: 126vw;
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(36px, 7vw, 120px);
+  max-width: 1320px;
+  margin: clamp(48px, 8vh, 88px) auto 0;
+}
+
+.columns ul {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(64px, 8vw, 120px);
   list-style: none;
 }
 
-.sky li {
-  position: absolute;
-  top: var(--top);
-  left: var(--left);
-  width: var(--width);
+.columns ul:last-child {
+  padding-top: clamp(40px, 11vw, 170px);
 }
 
-.sky button {
-  display: block;
-  width: 100%;
-  border: 0;
-  background: none;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
+.columns li {
+  position: relative;
+  width: max(var(--width), min(100%, 290px));
 }
 
-.sky li img {
+.columns img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: clamp(18px, 1.8vw, 32px);
-  box-shadow: 0 30px 60px -34px rgba(var(--shadow-color), 0.5);
-  transition: transform 300ms ease-out;
+  border-radius: clamp(20px, 1.9vw, 30px);
 }
 
-.sky span {
-  display: block;
-  padding-top: 14px;
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.6vw, 1.6rem);
-  line-height: 1.2;
+.note {
+  position: relative;
+  width: min(92%, 440px);
+  margin: -26px 0 0 auto;
+  padding: 18px 22px 20px;
+  border-radius: 20px;
+  background: var(--yellow-soft);
+  line-height: 1.5;
 }
 
-@media (hover: hover) {
-  .sky button:hover img {
-    transform: scale(1.02);
-  }
-  .sky button:hover span {
-    color: var(--color-accent);
-  }
+.columns li:nth-child(even) .note {
+  margin-left: 0;
+}
+
+.columns ul:first-child li:nth-child(even) .note,
+.columns ul:last-child li:nth-child(odd) .note {
+  background: var(--pink-soft);
+}
+
+.note h3 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.role {
+  font-weight: 550;
+}
+
+.note p:last-of-type {
+  margin-top: 6px;
+}
+
+.note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: -10px;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.note a span {
+  text-decoration: underline 2px;
 }
 
 @media (max-width: 760px) {
-  .sky ul {
-    display: grid;
-    gap: 52px;
-    height: auto;
-    padding: 0 var(--page-x);
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
   }
-  .sky li {
-    position: relative;
-    top: 0;
-    left: 0;
-    width: 78%;
-  }
-  .sky li:nth-child(even) {
-    justify-self: end;
-    width: 64%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sky li img {
-    transition: none;
+  .columns ul:last-child {
+    padding-top: 0;
   }
 }

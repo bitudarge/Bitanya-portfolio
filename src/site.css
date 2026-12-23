@@ -69,23 +69,10 @@
 
 .heading {
   font-family: var(--font-display);
-  font-weight: 350;
-  font-size: clamp(3rem, 8vw, 8rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 28px;
-  border-radius: 999px;
-  background: var(--color-text);
-  color: #fff;
-  font-weight: 550;
-  text-decoration: none;
-  transition: background-color 160ms ease-out;
+  font-weight: 650;
+  font-size: clamp(2.6rem, 5.6vw, 5.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 .perch {
@@ -103,14 +90,8 @@
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-text);
   outline-offset: 3px;
-}
-
-@media (hover: hover) {
-  .pill:hover {
-    background: #28507c;
-  }
 }
 
 [data-over-bee] body {

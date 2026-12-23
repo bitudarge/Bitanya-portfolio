@@ -5,9 +5,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  min-height: 100lvh;
-  padding: 100px 20px 18vh;
+  gap: clamp(28px, 4.5vh, 44px);
+  min-height: 68vh;
+  min-height: 68lvh;
+  padding: 90px 20px 16vh;
   overflow: clip;
   text-align: center;
 }
@@ -20,44 +21,44 @@
   height: 100%;
 }
 
-.contact h2 {
-  font-size: 1.15rem;
-  font-weight: 500;
-}
-
-.email {
-  margin: 14px 0 26px;
-  color: inherit;
-  font-family: var(--font-display);
-  font-weight: 350;
-  font-size: clamp(1.9rem, 6.4vw, 6.4rem);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) 0 96% / 0 2px no-repeat;
-  transition: background-size 300ms ease-out;
-}
-
 .contact ul {
   display: flex;
-  gap: 32px;
+  gap: 16px;
   list-style: none;
 }
 
 .contact li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fff;
   color: inherit;
-  font-size: 1.15rem;
+  transition: background-color 160ms ease-out, transform 160ms ease-out;
+}
+
+.contact svg {
+  fill: currentColor;
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.contact li a:active {
+  transform: scale(0.96);
 }
 
 @media (hover: hover) {
-  .email:hover {
-    background-size: 100% 2px;
+  .contact li a:hover {
+    background: var(--pink-mark);
   }
 }
 
 :global([data-plain]) .contact {
-  min-height: 70svh;
+  min-height: 50svh;
 }

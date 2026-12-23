@@ -29,11 +29,27 @@ body {
 }
 
 ::selection {
-  background: rgba(var(--color-accent-rgb), 0.18);
+  background: var(--pink-mark);
 }
 
 a {
   text-underline-offset: 0.2em;
+}
+
+/* Soft pink sweeps in behind the words on hover. */
+.mark {
+  background: linear-gradient(var(--pink-mark), var(--pink-mark)) 0 0 / 0 100% no-repeat;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 220ms ease-out;
+}
+
+@media (hover: hover) {
+  .mark:hover,
+  a:hover .mark {
+    background-size: 100% 100%;
+  }
 }
 
 /* Cross-page transition between the portfolio and the journal: the new

@@ -1,9 +1,13 @@
 :root {
-  /* White and light blue with navy ink. Pink and yellow only ever touch text:
-     pink is the accent (at least 4.5:1 on every background used), yellow marks. */
+  /* White and light blue with navy ink. Soft pink and yellow are only fills or
+     underlines behind navy text; soft pink is the hover color everywhere. */
   --sky: #cfe6f8;
   --pink-mark: #ffc4d6;
+  --pink-soft: #ffe6ee;
+  --pink-strong: #f08fb0;
   --yellow-mark: #ffe48a;
+  --yellow-soft: #fff5d1;
+  --blue-mark: #bfe0f7;
 
   --color-bg: #f8fbfe;
   --color-surface: #e6f1fa;
@@ -16,7 +20,7 @@
 
   --shadow-color: 23, 48, 79;
 
-  --font-display: "Playfair Variable", Georgia, serif;
+  --font-display: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Figtree Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --page-x: clamp(20px, 5vw, 80px);

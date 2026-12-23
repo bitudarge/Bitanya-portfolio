@@ -1,3 +1,5 @@
+import { createParting } from "./part";
+
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (v) => v * v * (3 - 2 * v);
 
@@ -21,8 +23,7 @@ export function createScroll(root) {
   const inner = q("[data-inner]");
   const track = q("[data-track]");
   const backdrop = q("[data-backdrop]");
-  const route = q("[data-route]");
-  const flown = q("[data-flown]");
+  const parting = createParting(all("[data-part]"));
   const sheet = q("[data-sheet]");
   const gate = q("[data-gate]");
   const puffs = [...gate.querySelectorAll("img")].map((el) => ({
@@ -37,22 +38,35 @@ export function createScroll(root) {
   let floats = [];
   let stops = [];
 
-  // `bee` is written by the stage; the flown part of the route ends at her.
-  const state = { offset: 0, gate: 0, crossing: 0, route: null, heading: 1, pointerX: 0, pointerY: 0, bee: null, m };
+  // The mouse or a finger, in screen pixels.
+  const pointer = { x: 0, y: 0, active: false, touch: false };
+  // `bee` is written by the stage; `glow` is 1 when she is right at a role.
+  const state = { offset: 0, gate: 0, crossing: 0, route: null, glow: 0, heading: 1, pointerX: 0, pointerY: 0, pointer, bee: null, m };
 
-  const pointer = { x: 0, y: 0 };
   const onMove = (e) => {
-    if (e.pointerType === "touch") return;
-    pointer.x = (e.clientX / m.W) * 2 - 1;
-    pointer.y = (e.clientY / m.H) * 2 - 1;
+    if (e.pointerType !== "touch") Object.assign(pointer, { x: e.clientX, y: e.clientY, active: true, touch: false });
   };
-  window.addEventListener("pointermove", onMove, { passive: true });
+  // Touch events keep coming while the page scrolls; pointer events do not.
+  const onTouch = (e) => {
+    const { clientX, clientY } = e.touches[0];
+    Object.assign(pointer, { x: clientX, y: clientY, active: true, touch: true });
+  };
+  const onLeave = () => (pointer.active = false);
+  const listeners = [
+    [window, "pointermove", onMove],
+    [window, "touchstart", onTouch],
+    [window, "touchmove", onTouch],
+    [window, "touchend", onLeave],
+    [window, "touchcancel", onLeave],
+    [document.documentElement, "mouseleave", onLeave],
+  ];
+  listeners.forEach(([on, type, fn]) => on.addEventListener(type, fn, { passive: true }));
 
   const routeY = (x) => path.mid + Math.cos(((x - path.first) / path.step) * Math.PI) * -path.height;
 
   function measureRoute() {
-    const panel = route.parentElement;
     const items = all("[data-stop]");
+    const panel = items[0].closest("[data-panel]");
     const screen = panel.offsetHeight;
     path.left = panel.offsetLeft;
     path.width = panel.offsetWidth;
@@ -60,11 +74,8 @@ export function createScroll(root) {
     path.step = items[1].offsetLeft - items[0].offsetLeft;
     path.mid = screen * 0.57;
     path.height = screen * 0.07;
-    stops = items.map((el) => ({ el, x: el.offsetLeft, passed: false }));
+    stops = items.map((el) => ({ el, x: el.offsetLeft }));
     stops.forEach(({ el, x }) => el.style.setProperty("--y", `${routeY(x)}px`));
-    let d = "";
-    for (let x = 0; x <= path.width; x += 12) d += `${d ? "L" : "M"}${x} ${routeY(x).toFixed(1)}`;
-    route.querySelectorAll("path").forEach((p) => p.setAttribute("d", d));
   }
 
   function measure() {
@@ -93,6 +104,7 @@ export function createScroll(root) {
       return { el, i, depth: Number(el.dataset.float), y: box.top + box.height / 2 + window.scrollY, h: box.height };
     });
     measureRoute();
+    parting.measure();
   }
 
   function mix(at) {
@@ -119,13 +131,15 @@ export function createScroll(root) {
 
   let lastColor = "";
   let lastY = window.scrollY;
-  function update(now, veil) {
+  function update(now, dt, veil) {
     const y = window.scrollY;
     if (Math.abs(y - lastY) > 1) state.heading = Math.sign(y - lastY);
     lastY = y;
     state.offset = clamp(y, 0, m.distance);
-    state.pointerX += (pointer.x - state.pointerX) * 0.06;
-    state.pointerY += (pointer.y - state.pointerY) * 0.06;
+    const aimX = pointer.active && !pointer.touch ? (pointer.x / m.W) * 2 - 1 : 0;
+    const aimY = pointer.active && !pointer.touch ? (pointer.y / m.H) * 2 - 1 : 0;
+    state.pointerX += (aimX - state.pointerX) * 0.06;
+    state.pointerY += (aimY - state.pointerY) * 0.06;
     track.style.transform = `translate3d(${-state.offset}px, 0, 0)`;
     inner.style.opacity = y > m.end - m.H * 0.8 ? 0 : 1;
     root.toggleAttribute("data-down", y > m.end - m.H * 0.8);
@@ -146,6 +160,7 @@ export function createScroll(root) {
     clouds.forEach(({ el, depth }) => {
       el.style.transform = `translate3d(${state.offset * depth}px, 0, 0)`;
     });
+    parting.update(now, dt, state);
     floats.forEach(({ el, i, depth, y: center, h }) => {
       const from = center - y - m.H / 2;
       if (Math.abs(from) > m.H + h) return;
@@ -158,12 +173,7 @@ export function createScroll(root) {
     const at = ride + state.offset - path.left;
     state.route = state.crossing < 0.5 && at > 0 && at < path.width ? { x: ride, y: routeY(at) } : null;
     const reached = clamp((state.bee?.x ?? ride) + state.offset - path.left, 0, path.width);
-    flown.setAttribute("width", reached);
-    stops.forEach((stop) => {
-      const passed = reached > stop.x - 4;
-      if (passed !== stop.passed) stop.el.toggleAttribute("data-passed", passed);
-      stop.passed = passed;
-    });
+    state.glow = Math.max(...stops.map(({ x }) => clamp(1.25 - Math.abs(reached - x) / 170)));
     return state;
   }
 
@@ -180,7 +190,7 @@ export function createScroll(root) {
     update,
     positionOf,
     destroy() {
-      window.removeEventListener("pointermove", onMove);
+      listeners.forEach(([on, type, fn]) => on.removeEventListener(type, fn));
     },
   };
 }

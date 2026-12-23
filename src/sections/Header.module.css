@@ -45,8 +45,8 @@
 
 .name {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.3rem;
+  font-weight: 650;
+  font-size: 1.2rem;
   letter-spacing: -0.01em;
 }
 
@@ -56,9 +56,9 @@
   list-style: none;
 }
 
-.links a {
-  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) / 0 1px no-repeat;
-  transition: background-size 220ms ease-out;
+.links span {
+  padding: 2px 7px;
+  margin: 0 -7px;
 }
 
 .toggle {
@@ -125,17 +125,11 @@
   padding: 10px 0;
   color: inherit;
   font-family: var(--font-display);
-  font-weight: 350;
+  font-weight: 600;
   font-size: clamp(2.2rem, 6.4svh, 3rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-decoration: none;
-}
-
-@media (hover: hover) {
-  .links a:hover {
-    background-size: 100% 1px;
-  }
 }
 
 @media (max-width: 760px) {
@@ -148,8 +142,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .panel,
-  .links a {
+  .panel {
     transition: none;
   }
 }

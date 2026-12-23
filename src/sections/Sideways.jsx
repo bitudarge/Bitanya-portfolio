@@ -1,22 +1,36 @@
 import styles from "./Sideways.module.css";
 import history from "../data/history.json";
 import { Cloud } from "./Cloud";
+import { Typewriter } from "./Typewriter";
+import { getImageUrl } from "../utils";
 
-const TOOLS = [
-  { label: "Languages", tools: ["Python", "SQL", "JavaScript"] },
-  { label: "Data and ML", tools: ["pandas", "scikit-learn", "NumPy", "Jupyter"] },
-  { label: "Dashboards", tools: ["Power BI", "Tableau"] },
-  { label: "Platforms", tools: ["Databricks", "React", "Git"] },
+const TOOLS = "Python, SQL, JavaScript, pandas, scikit-learn, Power BI, Tableau, Databricks, React";
+
+const FACTS = [
+  ["80%", "less time finding part numbers at John Deere"],
+  ["85%", "accuracy predicting student outcomes at Augustana"],
+  ["140", "members in the Data Analytics Club I founded"],
 ];
 
 const ROLES = [...history].sort((a, b) => a.start.localeCompare(b.start));
+
+// Left in vw, top in %, width in vw.
+const PARTING = [
+  ["puff-2", -8, 24, 30],
+  ["puff-4", 14, 34, 32],
+  ["puff-1", 40, 28, 34],
+  ["puff-3", 68, 32, 32],
+  ["puff-4", 2, 56, 34],
+  ["puff-3", 30, 54, 36],
+  ["puff-2", 58, 58, 36],
+];
 
 const month = (value) => {
   const [y, m] = value.split("-").map(Number);
   return new Date(y, m - 1, 1).toLocaleString("en-US", { month: "short", year: "numeric" });
 };
 
-export function Sideways({ onGo }) {
+export function Sideways({ plain, loading }) {
   return (
     <section data-sideways className={styles.sideways}>
       <div data-inner className={styles.inner}>
@@ -30,63 +44,53 @@ export function Sideways({ onGo }) {
           <Cloud name="puff-4" depth={0.3} style={{ left: "300vw", top: "64%", width: "max(52vw, 420px)" }} />
           <Cloud name="wisp-1" depth={0.45} style={{ left: "300vw", top: "6%", width: "max(30vw, 280px)" }} />
 
+          {PARTING.map(([name, left, top, width]) => (
+            <Cloud
+              key={`${left} ${top}`}
+              name={name}
+              depth={0.2}
+              part
+              style={{ left: `${left}vw`, top: `${top}%`, width: `max(${width}vw, ${width * 9}px)` }}
+            />
+          ))}
+
           <div data-panel data-bg="#cfe6f8" id="home" className={`${styles.panel} ${styles.home}`}>
-            <i className="perch" data-perch data-size="128" data-sweep="0.2" style={{ left: "50%", top: "29%" }} />
-            <h1>Hi, I’m Bitanya</h1>
-            <a className="pill" href="#projects" onClick={onGo}>
-              View projects
-            </a>
+            <i className="perch" data-perch data-chase data-spark="0.5" data-size="120" data-sweep="0.2" style={{ left: "50%", top: "29%" }} />
+            <h1 data-clear>Hi, I’m Bitanya</h1>
+            <Typewriter still={plain} waiting={loading} />
           </div>
 
           <div data-panel data-bg="#e4f1fb" id="about" className={`${styles.panel} ${styles.about}`}>
             <h2 className="heading">About</h2>
-            <p className={styles.lede}>
-              I just graduated from Augustana College with a degree in data science and neuroscience. I like
-              taking something messy and making it useful to the people who need it.
-            </p>
-            <div className={styles.text}>
-              <p>
-                As a data analyst at John Deere, I automated a manual part-number lookup with SQL and
-                Databricks, which cut search time by <b className={styles.pink}>80%</b>. At Augustana’s
-                Institutional Research office, I built a model that predicts student outcomes with{" "}
-                <b className={styles.yellow}>85%</b> accuracy, so staff could reach students who needed support
-                earlier.
-              </p>
-              <p>
-                I founded Augustana’s Data Analytics Club and grew it to about{" "}
-                <b className={styles.pink}>140</b> members before handing it to a new board. I was also an RA
-                for <b className={styles.yellow}>96</b> residents. The work I like most sits where data,
-                products and people meet.
-              </p>
+            <div className={styles.portrait}>
+              <img src={getImageUrl("connect/bitanya.jpg")} alt="Bitanya Darge" width="480" height="480" />
+              <Cloud name="puff-2" style={{ left: "-14%", bottom: "-17%", width: "128%", zIndex: 1 }} />
             </div>
-            <dl className={styles.tools}>
-              {TOOLS.map(({ label, tools }) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{tools.join(", ")}</dd>
-                </div>
-              ))}
-            </dl>
-            <i className="perch" data-perch data-size="92" data-yaw="-0.5" style={{ left: "46%", top: "21%" }} />
+            <div className={styles.text}>
+              <p className={styles.lede}>
+                I just graduated from Augustana College in data science and neuroscience.
+              </p>
+              <ul className={styles.facts}>
+                {FACTS.map(([number, label]) => (
+                  <li key={number}>
+                    <b>{number}</b>
+                    <span>{label}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className={styles.tools}>{TOOLS}</p>
+            </div>
+            <i className="perch" data-perch data-size="92" data-yaw="-0.5" style={{ left: "var(--perch-x)", top: "24%" }} />
           </div>
 
           <div data-panel data-bg="#f3f9fd" id="experience" className={`${styles.panel} ${styles.experience}`}>
             <h2 className="heading">Experience</h2>
-            <svg data-route className={styles.route} aria-hidden="true">
-              <defs>
-                <clipPath id="flown">
-                  <rect data-flown height="100%" />
-                </clipPath>
-              </defs>
-              <path className={styles.ahead} />
-              <path className={styles.flown} clipPath="url(#flown)" />
-            </svg>
             <ol className={styles.roles}>
               {ROLES.map(({ id, org, role, start, end }) => (
                 <li key={id} data-stop>
                   <div>
-                    <h3>{org}</h3>
-                    <p>{role}</p>
+                    <h3>{role}</h3>
+                    <p className={styles.org}>{org}</p>
                     <p className={styles.dates}>
                       {month(start)} – {month(end)}
                     </p>
