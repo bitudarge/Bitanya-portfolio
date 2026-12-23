@@ -10,7 +10,10 @@ import { createScroll } from "./world/scroll";
 
 const SEEN = "sky-open";
 const FAR = 1.6;
+// How long the page takes to carry itself through the clouds, in seconds.
+const CROSSING = 1.7;
 
+const glide = (v) => (v < 0.5 ? 2 * v * v : 1 - 2 * (1 - v) ** 2);
 const ease = (v) => v * v * (3 - 2 * v);
 
 function canFly() {
@@ -40,6 +43,23 @@ export default function App() {
     const veil = { value: 1, to: 1, rate: 1, then: null };
     history.scrollRestoration = "manual";
 
+    // Once the scroll enters the clouds it goes all the way through, so they
+    // never sit half closed. Touch scrolling is left to finish by itself first.
+    let still = 0;
+    let lastY = 0;
+    function carry(dt) {
+      const { m, heading, pointer } = scroll.state;
+      const y = window.scrollY;
+      still = Math.abs(y - lastY) > 0.5 || (pointer.active && pointer.touch) ? 0 : still + dt;
+      lastY = y;
+      const edge = m.H * 0.03;
+      if (lenis.isLocked || veil.to || y < m.distance + edge || y > m.end - edge) return;
+      if (lenis.isScrolling !== "smooth" && still < 0.12) return;
+      const to = heading > 0 ? m.end : m.distance;
+      const duration = CROSSING * Math.max(0.4, Math.abs(to - y) / (m.end - m.distance));
+      lenis.scrollTo(to, { duration, easing: glide, lock: true, force: true });
+    }
+
     function measure() {
       scroll.measure();
       stage?.measure(scroll.state.m);
@@ -57,7 +77,8 @@ export default function App() {
         veil.then();
         Object.assign(veil, { then: null, to: 0, rate: 1 / 1.1 });
       }
-      const state = scroll.update(now, dt, ease(veil.value));
+      const state = scroll.update(now, ease(veil.value));
+      carry(dt);
       stage?.update(now, dt, state);
     }
 
@@ -95,7 +116,7 @@ export default function App() {
       ["[data-inner]", "[data-track]", "#projects", "#involvement"].forEach((s) => observer.observe(root.querySelector(s)));
       const linked = document.getElementById(window.location.hash.slice(1));
       if (linked) go(linked, { immediate: true });
-      scroll.update(performance.now(), 0, 1);
+      scroll.update(performance.now(), 1);
       await stage.warm();
       if (stopped) return;
       Object.assign(veil, { to: 0, rate: linked || sessionStorage.getItem(SEEN) ? 1 : 1 / 2.2 });

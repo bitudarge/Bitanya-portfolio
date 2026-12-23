@@ -4,7 +4,7 @@ import { Cloud } from "./Cloud";
 import { Typewriter } from "./Typewriter";
 import { getImageUrl } from "../utils";
 
-const TOOLS = "Python, SQL, JavaScript, pandas, scikit-learn, Power BI, Tableau, Databricks, React";
+const TOOLS = ["Python", "SQL", "JavaScript", "pandas", "scikit-learn", "Power BI", "Tableau", "Databricks", "React"];
 
 const FACTS = [
   ["80%", "less time finding part numbers at John Deere"],
@@ -15,7 +15,7 @@ const FACTS = [
 const ROLES = [...history].sort((a, b) => a.start.localeCompare(b.start));
 
 // Left in vw, top in %, width in vw.
-const PARTING = [
+const HOME_CLOUDS = [
   ["puff-2", -8, 24, 30],
   ["puff-4", 14, 34, 32],
   ["puff-1", 40, 28, 34],
@@ -35,21 +35,19 @@ export function Sideways({ plain, loading }) {
     <section data-sideways className={styles.sideways}>
       <div data-inner className={styles.inner}>
         <div data-track className={styles.track}>
-          <Cloud name="puff-1" depth={0.3} style={{ left: "-16vw", top: "56%", width: "max(56vw, 460px)" }} />
-          <Cloud name="puff-3" depth={0.18} style={{ left: "60vw", top: "52%", width: "max(64vw, 520px)" }} />
-          <Cloud name="wisp-2" depth={0.5} style={{ left: "64vw", top: "8%", width: "max(30vw, 260px)" }} />
-          <Cloud name="wisp-1" depth={0.55} style={{ left: "2vw", top: "14%", width: "max(24vw, 220px)" }} />
+          <Cloud name="puff-1" style={{ left: "-16vw", top: "56%", width: "max(56vw, 460px)" }} />
+          <Cloud name="puff-3" style={{ left: "60vw", top: "52%", width: "max(64vw, 520px)" }} />
+          <Cloud name="wisp-2" style={{ left: "64vw", top: "8%", width: "max(30vw, 260px)" }} />
+          <Cloud name="wisp-1" style={{ left: "2vw", top: "14%", width: "max(24vw, 220px)" }} />
           <Cloud name="puff-2" depth={0.35} style={{ left: "170vw", top: "66%", width: "max(48vw, 400px)" }} />
           <Cloud name="wisp-2" depth={0.5} style={{ left: "190vw", top: "4%", width: "max(34vw, 300px)" }} />
           <Cloud name="puff-4" depth={0.3} style={{ left: "300vw", top: "64%", width: "max(52vw, 420px)" }} />
           <Cloud name="wisp-1" depth={0.45} style={{ left: "300vw", top: "6%", width: "max(30vw, 280px)" }} />
 
-          {PARTING.map(([name, left, top, width]) => (
+          {HOME_CLOUDS.map(([name, left, top, width]) => (
             <Cloud
               key={`${left} ${top}`}
               name={name}
-              depth={0.2}
-              part
               style={{ left: `${left}vw`, top: `${top}%`, width: `max(${width}vw, ${width * 9}px)` }}
             />
           ))}
@@ -70,6 +68,10 @@ export function Sideways({ plain, loading }) {
               <p className={styles.lede}>
                 I just graduated from Augustana College in data science and neuroscience.
               </p>
+              <p className={styles.more}>
+                I love making sense of things, whether that’s messy data or how people think. Away from work, I’m
+                usually baking bread, doing bead embroidery or starting one more side project.
+              </p>
               <ul className={styles.facts}>
                 {FACTS.map(([number, label]) => (
                   <li key={number}>
@@ -78,12 +80,33 @@ export function Sideways({ plain, loading }) {
                   </li>
                 ))}
               </ul>
-              <p className={styles.tools}>{TOOLS}</p>
+              <ul className={styles.tools} aria-label="Tools">
+                {TOOLS.map((tool) => (
+                  <li key={tool}>
+                    <img src={getImageUrl(`tools/${tool.toLowerCase().replace(" ", "-")}.svg`)} alt="" width="24" height="24" />
+                    {tool}
+                  </li>
+                ))}
+              </ul>
             </div>
             <i className="perch" data-perch data-size="92" data-yaw="-0.5" style={{ left: "var(--perch-x)", top: "24%" }} />
           </div>
 
           <div data-panel data-bg="#f3f9fd" id="experience" className={`${styles.panel} ${styles.experience}`}>
+            <svg data-ribbon className={styles.ribbon} aria-hidden="true">
+              <defs>
+                <linearGradient id="tint" data-tint gradientUnits="userSpaceOnUse" />
+                <linearGradient id="glint" data-glint gradientUnits="userSpaceOnUse" />
+                <clipPath id="filled">
+                  <rect data-filled height="100%" />
+                </clipPath>
+              </defs>
+              <path data-band className={styles.empty} />
+              <g clipPath="url(#filled)">
+                <path data-band fill="url(#tint)" />
+                <path data-stars fill="url(#glint)" />
+              </g>
+            </svg>
             <h2 className="heading">Experience</h2>
             <ol className={styles.roles}>
               {ROLES.map(({ id, org, role, start, end }) => (

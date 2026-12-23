@@ -108,11 +108,19 @@
   text-wrap: pretty;
 }
 
+.more {
+  max-width: 38em;
+  margin-top: clamp(8px, 1.4svh, 14px);
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
 .facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(20px, 2.4vw, 36px);
-  margin: clamp(24px, 5svh, 48px) 0 clamp(20px, 4svh, 40px);
+  margin: clamp(18px, 3.6svh, 40px) 0 clamp(18px, 3.6svh, 36px);
   list-style: none;
 }
 
@@ -131,16 +139,19 @@
 .facts li,
 .roles li {
   --mark: var(--pink-mark);
+  --star: var(--pink-strong);
 }
 
 .facts li:nth-child(2),
 .roles li:nth-child(4n + 2) {
   --mark: var(--yellow-mark);
+  --star: #f3bd3a;
 }
 
 .facts li:nth-child(3),
 .roles li:nth-child(4n + 3) {
   --mark: var(--blue-mark);
+  --star: #6fb2e3;
 }
 
 .facts span {
@@ -151,9 +162,33 @@
 }
 
 .tools {
-  color: var(--color-text-muted);
-  line-height: 1.5;
-  text-wrap: pretty;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 1.8svh, 16px) clamp(18px, 2vw, 28px);
+  list-style: none;
+}
+
+.tools li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 550;
+}
+
+.tools img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.ribbon {
+  position: absolute;
+  inset: 0 auto auto 0;
+  overflow: visible;
+}
+
+.empty {
+  fill: #dcebf7;
 }
 
 .experience {
@@ -263,6 +298,9 @@
 :global([data-plain]) .roles li,
 :global([data-plain]) .roles div {
   width: auto;
+}
+:global([data-plain]) .ribbon {
+  display: none;
 }
 :global([data-plain]) .portrait {
   order: -1;
