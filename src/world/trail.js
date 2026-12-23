@@ -1,7 +1,7 @@
 const LIFE = 3.4;
 const GAP = 9;
 
-/** A soft white trail behind the bee, drawn on a canvas in the last section. */
+/** A soft white trail behind the bee, shown once the last section is mostly in view. */
 export function createTrail(canvas) {
   const g = canvas.getContext("2d");
   const puff = document.createElement("canvas");
@@ -14,6 +14,7 @@ export function createTrail(canvas) {
   p.fillStyle = fade;
   p.fillRect(0, 0, 64, 64);
 
+  const section = canvas.parentElement;
   let points = [];
   let last = null;
   return {
@@ -24,7 +25,7 @@ export function createTrail(canvas) {
     },
     /** `x` and `y` are where the bee is, in screen pixels. */
     update(dt, x, y) {
-      const box = canvas.getBoundingClientRect();
+      const box = section.getBoundingClientRect();
       if (box.top > window.innerHeight) {
         points = [];
         last = null;
@@ -36,13 +37,14 @@ export function createTrail(canvas) {
         points.push({ x: last.x + ((to.x - last.x) * d) / gap, y: last.y + ((to.y - last.y) * d) / gap, age: 0 });
       }
       if (!last || gap >= GAP) last = to;
+      const shown = Math.min(1, Math.max(0, ((window.innerHeight - box.top) / box.height) * 2 - 1));
       g.clearRect(0, 0, canvas.width, canvas.height);
       points = points.filter((o) => (o.age += dt) < LIFE);
       points.forEach((o) => {
         const k = o.age / LIFE;
         const r = 9 + k * 30;
-        g.globalAlpha = (1 - k) * (1 - k) * 0.5;
-        g.drawImage(puff, o.x - r, o.y - r, r * 2, r * 2);
+        g.globalAlpha = (1 - k) * (1 - k) * 0.5 * shown;
+        g.drawImage(puff, o.x + box.left - r, o.y + box.top - r, r * 2, r * 2);
       });
       g.globalAlpha = 1;
     },

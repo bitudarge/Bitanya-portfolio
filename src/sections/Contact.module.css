@@ -13,12 +13,14 @@
   text-align: center;
 }
 
+/* Fixed, so the section's top edge never cuts the trail. */
 .trail {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: -1;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
 
 .contact ul {
