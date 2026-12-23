@@ -106,7 +106,7 @@ export function Sideways({ plain, loading }) {
             </svg>
             <h2 className="heading">Experience</h2>
             <ol className={styles.roles}>
-              {ROLES.map(({ id, org, role, start, end }) => (
+              {ROLES.map(({ id, org, role, start, end, summary, tools }) => (
                 <li key={id} data-stop>
                   <div>
                     <h3>{role}</h3>
@@ -114,6 +114,12 @@ export function Sideways({ plain, loading }) {
                     <p className={styles.dates}>
                       {month(start)} – {month(end)}
                     </p>
+                    <p className={styles.summary}>{summary}</p>
+                    <ul className={styles.used} aria-label="Tools used">
+                      {tools.map((tool) => (
+                        <li key={tool}>{tool}</li>
+                      ))}
+                    </ul>
                   </div>
                 </li>
               ))}

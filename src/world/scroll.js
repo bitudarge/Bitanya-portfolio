@@ -71,8 +71,10 @@ export function createScroll(root) {
     path.width = panel.offsetWidth;
     path.first = items[0].offsetLeft;
     path.step = items[1].offsetLeft - items[0].offsetLeft;
-    path.mid = screen * 0.57;
-    path.height = screen * 0.07;
+    // Phones have no room above the path for a role's text, so it runs high.
+    const narrow = m.W <= 700;
+    path.mid = screen * (narrow ? 0.27 : 0.57);
+    path.height = screen * (narrow ? 0.025 : screen < 720 ? 0.05 : 0.07);
     stops = items.map((el) => ({ el, x: el.offsetLeft }));
     stops.forEach(({ el, x }) => el.style.setProperty("--y", `${routeY(x)}px`));
     ribbon.measure({ from: path.first - path.step * 0.55, to: path.width + (m.H * CROSSING) / 4, height: screen, y: routeY });

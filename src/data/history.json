@@ -6,11 +6,13 @@
     "location": "",
     "start": "2025-03",
     "end": "2026-12",
+    "summary": "Developed a portfolio of tools to support supplier transitions, automate part number lookups, and streamline inventory analysis.",
     "tools": [
       "SQL",
-      "Python",
       "Databricks",
-      "Power BI"
+      "Power BI",
+      "Excel",
+      "Python"
     ]
   },
   {
@@ -20,10 +22,12 @@
     "location": "",
     "start": "2026-05",
     "end": "2026-08",
+    "summary": "Analyzed academic performance data and built predictive models to identify students at risk of falling behind.",
     "tools": [
-      "SQL",
-      "Tableau",
-      "Predictive modeling"
+      "Python",
+      "Pandas",
+      "Scikit-learn",
+      "SQL"
     ]
   },
   {
@@ -33,10 +37,12 @@
     "location": "",
     "start": "2025-09",
     "end": "2025-12",
+    "summary": "Developed machine learning models to investigate the relationship between brain injury, biological markers, and Alzheimer’s disease.",
     "tools": [
       "Python",
-      "SQL",
-      "Machine learning"
+      "Scikit-learn",
+      "Pandas",
+      "Matplotlib"
     ]
   },
   {
@@ -46,10 +52,12 @@
     "location": "",
     "start": "2025-05",
     "end": "2026-05",
+    "summary": "Supported the development of an in-house platform for campus event tracking, student engagement, and club discovery.",
     "tools": [
-      "Roadmapping",
-      "User research",
-      "Usage analytics"
+      "SQL",
+      "Supabase",
+      "Figma",
+      "Jira"
     ]
   }
 ]
