@@ -17,4 +17,5 @@ The home page is one page scroll turned into three moves: a sideways track (Home
 - Reduced motion, no WebGL 2, or a window under 480px tall gives `data-plain`: the same content as a normal page, without three.js being downloaded.
 - The full-length opening plays once per browser session. Later visits and direct links such as `/#projects` get a shorter one.
 - `src/place.js` remembers the scroll position when someone opens the journal. The browser’s Back button and the journal’s “Back to …” link both return there, since the page sets its own scroll position on load.
+- The build writes one HTML file per story and `sitemap.xml` from `src/journal/posts/posts.json` (`vite.config.js`), so a new story reaches search engines without extra steps.
 - `/connect` keeps its own colors and fonts, because it matches the printed NFC card.
