@@ -1,32 +1,19 @@
-const GAP = 24;
-const EDGE = 14;
 const HOLD = 0.38;
-
-// The same scatter on every visit.
-const noise = (i) => {
-  const v = Math.sin(i * 127.1) * 43758.5453;
-  return v - Math.floor(v);
-};
-
-const star = (x, y, r) => {
-  const q = r * 0.16;
-  return `M${x} ${y - r}Q${x + q} ${y - q} ${x + r} ${y}Q${x + q} ${y + q} ${x} ${y + r}Q${x - q} ${y + q} ${x - r} ${y}Q${x - q} ${y - q} ${x} ${y - r}Z`;
-};
 
 /** The ribbon that joins the Experience roles and fills in behind the bee. */
 export function createRibbon(svg) {
   const band = svg.querySelectorAll("[data-band]");
-  const stars = svg.querySelector("[data-stars]");
   const filled = svg.querySelector("[data-filled]");
   let width = 1;
   let shown = -1;
 
-  function paint(gradient, stops, name) {
+  function paint(stops) {
+    const gradient = svg.querySelector("[data-tint]");
     gradient.setAttribute("x2", width);
     gradient.replaceChildren(
       ...stops.flatMap(({ el, x }) => {
         // Each color holds around its role, so blends between two stay short.
-        const color = getComputedStyle(el).getPropertyValue(name).trim();
+        const color = getComputedStyle(el).getPropertyValue("--mark").trim();
         return [-HOLD, HOLD].map((side) => {
           const stop = document.createElementNS("http://www.w3.org/2000/svg", "stop");
           stop.setAttribute("offset", (x + side * el.offsetWidth) / width);
@@ -51,15 +38,7 @@ export function createRibbon(svg) {
         bottom.unshift(`${x} ${(y(x) + half).toFixed(1)}`);
       }
       band.forEach((el) => el.setAttribute("d", `M${top.join("L")}L${bottom.join("L")}Z`));
-      let d = "";
-      for (let x = from + 60, i = 1; x < to; x += GAP * (0.6 + noise(i) * 0.8), i++) {
-        const side = i % 2 ? 1 : -1;
-        const away = noise(i + 500) ** 2 * 22;
-        d += star(x, y(x) + side * (EDGE * 0.4 + away), 4 + noise(i + 900) ** 2 * 8);
-      }
-      stars.setAttribute("d", d);
-      paint(svg.querySelector("[data-tint]"), stops, "--mark");
-      paint(svg.querySelector("[data-glint]"), stops, "--star");
+      paint(stops);
       shown = -1;
     },
     /** Colors the ribbon up to `x`. */

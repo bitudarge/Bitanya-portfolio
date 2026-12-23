@@ -67,12 +67,12 @@ export function Sideways({ plain, loading }) {
             </div>
             <div className={styles.text}>
               <p className={styles.lede}>
-                I just graduated from Augustana College in data science and neuroscience.
+                I recently graduated from Augustana College with a double major in Data Science and Neuroscience.
               </p>
               <p className={styles.more}>
-                I love making sense of things, especially data and why people do what they do. When I’m not working,
-                I’m usually reading, baking bread or starting one more side project. Always happy to meet curious
-                people doing interesting things :)
+                I like figuring out why things happen, especially when people are involved. I enjoy working with data,
+                exploring how we think and make decisions, and occasionally spending way too much time building
+                something that started as a passing thought.
               </p>
               <ul className={styles.facts}>
                 {FACTS.map(([number, label]) => (
@@ -98,16 +98,12 @@ export function Sideways({ plain, loading }) {
             <svg data-ribbon className={styles.ribbon} aria-hidden="true">
               <defs>
                 <linearGradient id="tint" data-tint gradientUnits="userSpaceOnUse" />
-                <linearGradient id="glint" data-glint gradientUnits="userSpaceOnUse" />
                 <clipPath id="filled">
                   <rect data-filled height="100%" />
                 </clipPath>
               </defs>
               <path data-band className={styles.empty} />
-              <g clipPath="url(#filled)">
-                <path data-band fill="url(#tint)" />
-                <path data-stars fill="url(#glint)" />
-              </g>
+              <path data-band fill="url(#tint)" clipPath="url(#filled)" />
             </svg>
             <h2 className="heading">Experience</h2>
             <ol className={styles.roles}>
