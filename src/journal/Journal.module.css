@@ -270,6 +270,18 @@
   transition: color 160ms ease-out;
 }
 
+/* A soft pink glow behind the whole title on hover. */
+.navLink,
+.back,
+.nextTitle,
+.featuredTitle,
+.rowTitle {
+  --glow: rgb(255 196 214 / 0.55);
+  width: fit-content;
+  border-radius: 0.4em;
+  transition: background-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
 @media (hover: hover) {
   .navLink:hover,
   .back:hover,
@@ -277,8 +289,8 @@
   .featured:hover .featuredTitle,
   .featuredPlain:hover .featuredTitle,
   .row:hover .rowTitle {
-    text-decoration: underline 0.14em var(--pink-mark);
-    text-underline-offset: 0.16em;
+    background-color: var(--glow);
+    box-shadow: 0 0 0.6em 0.35em var(--glow);
   }
   .featured:hover .cover,
   .row:hover .cover {
