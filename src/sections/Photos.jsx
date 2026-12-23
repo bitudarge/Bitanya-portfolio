@@ -41,8 +41,8 @@ export function Photos() {
                     {item.when && <p className={styles.role}>{item.when}</p>}
                     <p>{item.body}</p>
                     {item.link && (
-                      <a href={item.link.href} aria-label={`Read the full story: ${item.title}`}>
-                        <span className="mark">Read the full story</span>
+                      <a href={item.link.href} aria-label={`Read the story: ${item.title}`}>
+                        <span className="mark">Read the story</span>&nbsp;↗
                       </a>
                     )}
                   </div>

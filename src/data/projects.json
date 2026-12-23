@@ -2,7 +2,7 @@
   {
     "title": "Nibbles",
     "imageSrc": "projects/nibbles.png",
-    "description": "A social reading app with personalized, explainable book recommendations.",
+    "description": "A social reading app inspired by my book club’s struggle to decide what to read next.",
     "skills": [
       "React",
       "TypeScript",
@@ -11,12 +11,13 @@
       "Vite"
     ],
     "source": "https://github.com/bitudarge/nibble",
-    "demo": "https://readnibbles.vercel.app"
+    "demo": "https://readnibbles.vercel.app",
+    "story": "/journal/building-nibbles"
   },
   {
     "title": "CampusEX",
     "imageSrc": "projects/campusex.webp",
-    "description": "A student-only marketplace for buying and selling on campus. I was mostly the product manager on this one.",
+    "description": "A student-only marketplace for buying and selling on campus, where I led product planning and development.",
     "skills": [
       "Next.js",
       "React",
@@ -27,7 +28,7 @@
   {
     "title": "Alzheimer’s Screening Model",
     "imageSrc": "projects/alzheimers.png",
-    "description": "Exploring early Alzheimer’s detection through machine learning and biomarker data.",
+    "description": "Exploring the role of biomarkers and traumatic brain injury in Alzheimer’s screening through machine learning.",
     "skills": [
       "Python",
       "Machine Learning"
@@ -38,7 +39,7 @@
   {
     "title": "Digi Pet Bunny",
     "imageSrc": "projects/digi-pet-bunny.jpg",
-    "description": "An interactive 3D bunny that responds to hand gestures.",
+    "description": "An interactive 3D bunny that responds to hand gestures through your webcam.",
     "skills": [
       "JavaScript",
       "Three.js",
@@ -50,7 +51,7 @@
   {
     "title": "SaaS Churn Prediction",
     "imageSrc": "projects/saas.png",
-    "description": "Predicting customer churn and identifying what drives it.",
+    "description": "Predicting customer churn and uncovering the behaviors associated with subscription cancellations.",
     "skills": [
       "Python",
       "Logistic Regression"
@@ -60,7 +61,7 @@
   {
     "title": "Disease Insights",
     "imageSrc": "projects/diseaseinsight.png",
-    "description": "Exploring patterns and relationships within disease data.",
+    "description": "Exploring patterns and relationships across disease data through statistical analysis and visualization.",
     "skills": [
       "Python",
       "numpy",
@@ -72,7 +73,7 @@
   {
     "title": "Market Trends Analysis",
     "imageSrc": "projects/retailanalytics.png",
-    "description": "An interactive dashboard exploring sales performance and regional trends.",
+    "description": "An interactive Tableau dashboard exploring regional sales performance and market trends.",
     "skills": [
       "Tableau",
       "Data Analysis"

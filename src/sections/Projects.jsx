@@ -44,6 +44,11 @@ export function Projects() {
                     <span className="mark">{label}</span>
                   </a>
                 ))}
+                {project.story && (
+                  <a href={project.story} aria-label={`Read the story: ${project.title}`}>
+                    <span className="mark">Read the story</span>&nbsp;↗
+                  </a>
+                )}
               </div>
             </article>
           );

@@ -4,7 +4,7 @@
     "size": [1179, 855],
     "title": "Data Analytics Club",
     "when": "Founder & President",
-    "body": "Built a community of 140 members around technical learning, collaboration, and professional growth.",
+    "body": "Founded Augustana’s first Data Analytics Club and grew it to 140 members.",
     "link": {
       "href": "/journal/starting-the-data-analytics-club",
       "label": "Read the story"
@@ -15,14 +15,14 @@
     "size": [1179, 883],
     "title": "ASA DataFest",
     "when": "Loyola University Chicago",
-    "body": "Earned the Best Insight Award alongside my team during a weekend-long data competition."
+    "body": "Analyzed 7.7 million patient encounters with my team and won the Best Insight Award."
   },
   {
     "src": "journal/senior-inquiry/cover.jpg",
     "size": [1200, 1600],
     "title": "Senior Inquiry Research",
     "when": "Research with Dr. Corts",
-    "body": "Studied whether people who practice with AI can still solve problems on their own once it’s gone.",
+    "body": "Designed an experiment to investigate how access to AI affects independent problem-solving.",
     "link": {
       "href": "/journal/thinking-without-ai",
       "label": "Read the research"
@@ -32,7 +32,7 @@
     "src": "involvement/datathon-group.jpg",
     "size": [1179, 863],
     "title": "Augustana’s First Datathon",
-    "body": "Organized Augustana’s first datathon, bringing students together to tackle real-world data challenges."
+    "body": "Organized a campus-wide data competition bringing together five student teams."
   },
   {
     "src": "involvement/ibm-techxchange.jpg",
