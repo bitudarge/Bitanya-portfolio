@@ -35,10 +35,10 @@ export function Sideways({ plain, loading }) {
     <section data-sideways className={styles.sideways}>
       <div data-inner className={styles.inner}>
         <div data-track className={styles.track}>
-          <Cloud name="puff-1" style={{ left: "-16vw", top: "56%", width: "max(56vw, 460px)" }} />
-          <Cloud name="puff-3" style={{ left: "60vw", top: "52%", width: "max(64vw, 520px)" }} />
-          <Cloud name="wisp-2" style={{ left: "64vw", top: "8%", width: "max(30vw, 260px)" }} />
-          <Cloud name="wisp-1" style={{ left: "2vw", top: "14%", width: "max(24vw, 220px)" }} />
+          <Cloud name="puff-1" depth={0} style={{ left: "-16vw", top: "56%", width: "max(56vw, 460px)" }} />
+          <Cloud name="puff-3" depth={0} style={{ left: "60vw", top: "52%", width: "max(64vw, 520px)" }} />
+          <Cloud name="wisp-2" depth={0} style={{ left: "64vw", top: "8%", width: "max(30vw, 260px)" }} />
+          <Cloud name="wisp-1" depth={0} style={{ left: "2vw", top: "14%", width: "max(24vw, 220px)" }} />
           <Cloud name="puff-2" depth={0.35} style={{ left: "170vw", top: "66%", width: "max(48vw, 400px)" }} />
           <Cloud name="wisp-2" depth={0.5} style={{ left: "190vw", top: "4%", width: "max(34vw, 300px)" }} />
           <Cloud name="puff-4" depth={0.3} style={{ left: "300vw", top: "64%", width: "max(52vw, 420px)" }} />
@@ -48,6 +48,7 @@ export function Sideways({ plain, loading }) {
             <Cloud
               key={`${left} ${top}`}
               name={name}
+              depth={0}
               style={{ left: `${left}vw`, top: `${top}%`, width: `max(${width}vw, ${width * 9}px)` }}
             />
           ))}
