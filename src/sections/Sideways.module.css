@@ -227,18 +227,16 @@
 .used {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 14px;
   margin-top: clamp(8px, 1.4svh, 14px);
   list-style: none;
 }
 
-.used li {
-  padding: 3px 11px;
-  border-radius: 99px;
-  background: var(--pink-mark);
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.4;
+.used img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 
 /* Short laptop windows: text sits closer to the flight path. */
