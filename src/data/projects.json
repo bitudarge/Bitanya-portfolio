@@ -49,8 +49,7 @@
   },
   {
     "title": "SaaS Churn Prediction",
-    "imageSrc": "projects/saas-chart.webp",
-    "imageFit": "contain",
+    "imageSrc": "projects/saas.png",
     "description": "Predicting customer churn and identifying what drives it.",
     "skills": [
       "Python",
@@ -60,8 +59,7 @@
   },
   {
     "title": "Disease Insights",
-    "imageSrc": "projects/disease-heatmap.webp",
-    "imageFit": "contain",
+    "imageSrc": "projects/diseaseinsight.png",
     "description": "Exploring patterns and relationships within disease data.",
     "skills": [
       "Python",
