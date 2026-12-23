@@ -231,12 +231,10 @@
       .tile:active { transform: scale(0.98); }
       .tile.logo { height: 60px; }
       .tile.primary { background: var(--color-text); border-color: var(--color-text); }
-      .tile.resume { height: 48px; }
-      .tile.resume svg { color: var(--color-accent); }
       @media (hover: hover) {
         .tile:hover { border-color: var(--color-accent); }
       }
-      .wallet { display: flex; align-items: center; justify-content: center; height: 48px; }
+      .wallet { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; height: 48px; }
       .wallet img { height: 44px; width: auto; max-width: 100%; display: block; }
 
       .links {
@@ -319,10 +317,6 @@
         </a>
         <a class="wallet" id="wallet" href="/bitanya-darge.pkpass">
           <img id="wallet-badge" src="/assets/wallet/add-to-apple-wallet.svg" alt="Add to Apple Wallet" />
-        </a>
-        <a class="tile resume" href="/Bitanya_Darge_Resume.pdf" target="_blank" rel="noopener">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          Resume
         </a>
       </nav>
 
