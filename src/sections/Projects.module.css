@@ -49,17 +49,6 @@
   transition: transform 300ms ease-out;
 }
 
-/* Charts sit whole on the tile instead of being cropped. */
-.picture[data-fit="contain"] {
-  padding: 7%;
-}
-
-.picture[data-fit="contain"] img {
-  object-fit: contain;
-  object-position: 50%;
-  mix-blend-mode: multiply;
-}
-
 .grid h3 {
   font-size: 1.45rem;
   font-weight: 650;

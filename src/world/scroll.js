@@ -75,7 +75,7 @@ export function createScroll(root) {
     path.height = screen * 0.07;
     stops = items.map((el) => ({ el, x: el.offsetLeft }));
     stops.forEach(({ el, x }) => el.style.setProperty("--y", `${routeY(x)}px`));
-    ribbon.measure({ from: path.first - path.step * 0.55, to: path.width + (m.H * CROSSING) / 4, height: screen, stops, y: routeY });
+    ribbon.measure({ from: path.first - path.step * 0.55, to: path.width + (m.H * CROSSING) / 4, height: screen, y: routeY });
   }
 
   function measure() {
@@ -118,34 +118,22 @@ export function createScroll(root) {
   let drawn = "";
   const redrawn = (key) => drawn !== (drawn = key);
 
-  /** Clouds that part and close in place: 0 is an open sky, 1 covers the screen. */
-  function cover(value) {
-    if (!redrawn(`cover ${value}`)) return;
+  /**
+   * Clouds that close over the screen and part again: 0 is an open sky, 1
+   * covers it. `t` is how far the page is through the crossing. It keeps them
+   * drifting, first left with the track and then up with the page, so they are
+   * still moving at the moment they are fully closed.
+   */
+  function cover(value, t = 0.5, reach = 1) {
+    if (!redrawn(`${value} ${t} ${reach}`)) return;
     gate.style.visibility = value > 0 ? "" : "hidden";
     sheet.style.opacity = smooth(clamp((value - 0.5) / 0.4));
+    const x = m.W * 0.3 * ((1 - t) ** 2 - 0.25);
+    const y = m.H * 0.3 * (0.25 - t * t);
     puffs.forEach(({ el, dx, dy }, i) => {
       const away = 1 - smooth(clamp(value * 1.3 - (i % 4) * 0.1));
-      el.style.transform = `translate3d(${dx * m.W * away}px, ${dy * m.H * away}px, 0) scale(${1 + away * 0.35})`;
+      el.style.transform = `translate3d(${dx * m.W * away * reach + x}px, ${dy * m.H * away * reach + y}px, 0) scale(${1 + away * 0.35})`;
       el.style.opacity = clamp((1 - away) * 5);
-    });
-  }
-
-  /**
-   * One bank of clouds between sections, at `t` from 0 to 1. It follows an arc
-   * that turns the track's sideways travel into the page's upward travel. The
-   * arc never slows to a stop, and at 0.5 every cloud is at its covering spot.
-   */
-  function sweep(t) {
-    if (!redrawn(`sweep ${t}`)) return;
-    const long = Math.max(m.W, m.H);
-    const across = (m.W + long * 0.48) / 0.75;
-    const up = (m.H * 1.05 + long * 0.26) / 0.75;
-    gate.style.visibility = t > 0 && t < 1 ? "" : "hidden";
-    sheet.style.opacity = smooth(clamp((0.34 - Math.abs(t - 0.5)) / 0.22));
-    puffs.forEach(({ el }, i) => {
-      const near = 1 + (i % 4) * 0.12;
-      el.style.transform = `translate3d(${across * near * ((1 - t) ** 2 - 0.25)}px, ${up * near * (0.25 - t * t)}px, 0)`;
-      el.style.opacity = 1;
     });
   }
 
@@ -177,7 +165,8 @@ export function createScroll(root) {
 
     state.gate = 1 - Math.abs(state.crossing * 2 - 1);
     if (veil > 0) cover(Math.max(state.gate, veil));
-    else sweep(state.crossing);
+    // On wide screens they start nearer the edge, so they drift in instead of rushing.
+    else cover(state.gate, state.crossing, m.W > m.H ? 0.7 : 1);
 
     clouds.forEach(({ el, depth }, i) => {
       const dx = state.offset * depth + Math.sin(now / 3400 + i * 1.9) * 12;

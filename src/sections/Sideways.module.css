@@ -117,18 +117,6 @@
   letter-spacing: -0.04em;
 }
 
-.roles li {
-  --mark: var(--pink-mark);
-}
-
-.roles li:nth-child(4n + 2) {
-  --mark: var(--yellow-mark);
-}
-
-.roles li:nth-child(4n + 3) {
-  --mark: var(--blue-mark);
-}
-
 .facts span {
   display: block;
   font-size: clamp(1rem, 1.2vw, 1.12rem);
@@ -164,6 +152,10 @@
 
 .empty {
   fill: #dcebf7;
+}
+
+.full {
+  fill: var(--pink-mark);
 }
 
 .experience {
@@ -212,11 +204,8 @@
 }
 
 .org {
-  width: fit-content;
-  margin: 12px 0 8px;
-  padding: 3px 12px;
-  border-radius: 10px;
-  background: var(--mark);
+  margin: 10px 0 4px;
+  color: var(--color-accent);
   font-size: clamp(1.02rem, 1.25vw, 1.15rem);
   font-weight: 550;
   line-height: 1.4;

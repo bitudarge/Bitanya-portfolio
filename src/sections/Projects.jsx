@@ -21,7 +21,6 @@ export function Projects() {
               <i className={`perch ${styles.perch}`} data-perch data-size="76" data-yaw="-0.4" />
               <a
                 className={styles.picture}
-                data-fit={project.imageFit}
                 href={links[0].href}
                 target="_blank"
                 rel="noopener noreferrer"
