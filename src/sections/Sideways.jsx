@@ -70,8 +70,9 @@ export function Sideways({ plain, loading }) {
                 I just graduated from Augustana College in data science and neuroscience.
               </p>
               <p className={styles.more}>
-                I love making sense of things, whether that’s messy data or how people think. Away from work, I’m
-                usually baking bread, doing bead embroidery or starting one more side project.
+                I love making sense of things, especially data and why people do what they do. When I’m not working,
+                I’m usually reading, baking bread or starting one more side project. Always happy to meet curious
+                people doing interesting things :)
               </p>
               <ul className={styles.facts}>
                 {FACTS.map(([number, label]) => (
