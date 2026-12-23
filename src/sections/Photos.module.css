@@ -37,32 +37,21 @@
 }
 
 .note {
-  position: relative;
-  width: min(92%, 440px);
-  margin: -26px 0 0 auto;
-  padding: 18px 22px 20px;
-  border-radius: 20px;
-  background: var(--yellow-soft);
+  max-width: 460px;
+  margin-top: 20px;
+  font-size: 1.05rem;
   line-height: 1.5;
 }
 
-.columns li:nth-child(even) .note {
-  margin-left: 0;
-}
-
-.columns ul:first-child li:nth-child(even) .note,
-.columns ul:last-child li:nth-child(odd) .note {
-  background: var(--pink-soft);
-}
-
 .note h3 {
-  font-size: 1.25rem;
+  font-size: 1.45rem;
   font-weight: 650;
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
 
 .role {
+  color: var(--color-accent);
   font-weight: 550;
 }
 
@@ -74,8 +63,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-bottom: -10px;
-  color: inherit;
+  color: var(--color-accent);
   font-weight: 650;
   text-decoration: none;
 }
