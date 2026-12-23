@@ -37,7 +37,7 @@
   border-radius: 50%;
   background: #fff;
   color: inherit;
-  transition: background-color 160ms ease-out, transform 160ms ease-out;
+  transition: color 160ms ease-out, transform 160ms ease-out;
 }
 
 .contact svg {
@@ -52,12 +52,13 @@
 }
 
 .contact li a:active {
+  color: var(--color-accent);
   transform: scale(0.96);
 }
 
 @media (hover: hover) {
   .contact li a:hover {
-    background: var(--pink-mark);
+    color: var(--color-accent);
   }
 }
 

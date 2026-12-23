@@ -37,6 +37,7 @@
   margin-bottom: 22px;
   border-radius: 24px;
   background: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
 
 .picture img {
@@ -96,9 +97,17 @@
 
 .links span {
   text-decoration: underline 2px var(--pink-mark);
+  transition: color 160ms ease-out, text-decoration-color 160ms ease-out;
+}
+
+.links a:active span {
+  text-decoration-color: currentColor;
 }
 
 @media (hover: hover) {
+  .links a:hover span {
+    text-decoration-color: currentColor;
+  }
   .picture:hover img {
     transform: scale(1.03);
   }

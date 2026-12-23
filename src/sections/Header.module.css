@@ -56,11 +56,6 @@
   list-style: none;
 }
 
-.links span {
-  padding: 2px 7px;
-  margin: 0 -7px;
-}
-
 .toggle {
   display: none;
   place-items: center;

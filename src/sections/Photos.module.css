@@ -48,6 +48,7 @@
   font-weight: 650;
   line-height: 1.25;
   letter-spacing: -0.01em;
+  transition: color 160ms ease-out;
 }
 
 .role {
@@ -70,6 +71,24 @@
 
 .note a span {
   text-decoration: underline 2px;
+}
+
+/* The title takes the accent, so the link, already in it, goes navy. */
+.columns li:active h3 {
+  color: var(--color-accent);
+}
+
+.note a:active span {
+  color: var(--color-text);
+}
+
+@media (hover: hover) {
+  .columns li:hover h3 {
+    color: var(--color-accent);
+  }
+  .note a:hover span {
+    color: var(--color-text);
+  }
 }
 
 @media (max-width: 760px) {

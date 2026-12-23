@@ -36,19 +36,18 @@ a {
   text-underline-offset: 0.2em;
 }
 
-/* Soft pink sweeps in behind the words on hover. */
+/* Links change color on hover, and under a finger on touch screens. */
 .mark {
-  background: linear-gradient(var(--pink-mark), var(--pink-mark)) 0 0 / 0 100% no-repeat;
-  border-radius: 4px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  transition: background-size 220ms ease-out;
+  transition: color 160ms ease-out;
+}
+
+a:active .mark {
+  color: var(--color-accent);
 }
 
 @media (hover: hover) {
-  .mark:hover,
   a:hover .mark {
-    background-size: 100% 100%;
+    color: var(--color-accent);
   }
 }
 
