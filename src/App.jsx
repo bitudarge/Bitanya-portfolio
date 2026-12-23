@@ -34,7 +34,7 @@ export default function App() {
     if (plain) return;
     const root = rootRef.current;
     const scroll = createScroll(root);
-    const lenis = new Lenis({ autoRaf: false, lerp: 0.09 });
+    const lenis = new Lenis({ autoRaf: false, lerp: 0.09, virtualScroll: (e) => onInput(e) });
     const observer = new ResizeObserver(() => measure());
     let stage = null;
     let frame = 0;
@@ -44,26 +44,34 @@ export default function App() {
     const veil = { value: 1, to: 1, rate: 1, then: null };
     history.scrollRestoration = "manual";
 
-    // Once the scroll enters the clouds it goes all the way through, so they
-    // never sit half closed. It takes over at the speed the page already has.
-    // Touch scrolling is left to finish by itself first.
-    let still = 0;
+    // The clouds follow the scroll. If it stops among them, the page finishes
+    // the crossing at the speed it still has, so they never rest half closed.
+    let quiet = 0;
     let speed = 0;
     let lastY = 0;
+    const carrying = () => (lenis.isScrolling === "smooth" && lenis.userData.carry) || 0;
+    function onInput({ deltaY, event }) {
+      // A trackpad fades out in tiny steps; waiting for the last one would stall the clouds.
+      if (event.type !== "wheel" || Math.abs(deltaY) > 10) quiet = 0;
+      // More scrolling the same way would only slow the glide; the other way turns it back.
+      if (event.type !== "wheel" || event.ctrlKey || deltaY * carrying() <= 0) return true;
+      event.preventDefault();
+      return false;
+    }
     function carry(dt) {
       const { m, heading, pointer } = scroll.state;
       const y = window.scrollY;
-      still = Math.abs(y - lastY) > 0.5 || (pointer.active && pointer.touch) ? 0 : still + dt;
+      const native = lenis.isScrolling !== "smooth" && Math.abs(y - lastY) > 0.5;
+      quiet = native || (pointer.active && pointer.touch) ? 0 : quiet + dt;
       speed += ((y - lastY) / Math.max(dt, 0.001) - speed) * 0.4;
       lastY = y;
       const edge = m.H * 0.03;
-      if (lenis.isLocked || veil.to || y < m.distance + edge || y > m.end - edge) return;
-      if (lenis.isScrolling !== "smooth" && still < 0.12) return;
+      if (quiet < 0.15 || carrying() || veil.to || y < m.distance + edge || y > m.end - edge) return;
       const to = heading > 0 ? m.end : m.distance;
       const pace = Math.max(0, speed / (to - y));
       // Past 2.5 the curve would overshoot, so a fast flick gets a shorter glide.
       const duration = Math.min(CROSSING * Math.max(0.4, Math.abs(to - y) / (m.end - m.distance)), 2.5 / pace);
-      lenis.scrollTo(to, { duration, easing: glide(pace * duration), lock: true, force: true });
+      lenis.scrollTo(to, { duration, easing: glide(pace * duration), force: true, userData: { carry: heading } });
     }
 
     function measure() {
