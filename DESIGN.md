@@ -1,6 +1,6 @@
 # Design
 
-The home page is one page scroll turned into three moves: a sideways track (Home, About, Experience), clouds that close and clear, then ordinary vertical sections. The look is white and light blue with navy ink; soft pink and light yellow are small accents: the fine rings around the portrait, the three About numbers (in deeper pink, ochre and blue), tags, the Experience ribbon, small pink text in Involvement and the bee's sparkles. On hover, links and titles change color, with no glow or fill behind them. Figtree is the only typeface.
+The home page is one page scroll turned into three moves: a sideways track (Home, About, Experience), clouds that close and clear, then ordinary vertical sections. The look is white and light blue with navy ink; soft pink and light yellow are small accents: tags, the Experience ribbon, small pink text in Involvement and the bee's sparkles. About stays navy and white, so the tool logos are its only color. On hover, links and titles change color, with no glow or fill behind them. Figtree is the only typeface.
 
 - `src/world/scroll.js` owns layout. It measures once per resize, then only writes transforms, so scrolling never forces layout. Background color comes from each section's `data-bg`.
 - Projects slides up under the end of the track by a negative margin of one screen, while the clouds hide both.
