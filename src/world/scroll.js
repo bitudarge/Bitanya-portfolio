@@ -75,7 +75,7 @@ export function createScroll(root) {
     path.height = screen * 0.07;
     stops = items.map((el) => ({ el, x: el.offsetLeft }));
     stops.forEach(({ el, x }) => el.style.setProperty("--y", `${routeY(x)}px`));
-    ribbon.measure({ from: path.first - path.step * 0.55, to: path.width + (m.H * CROSSING) / 4, height: screen, stops, y: routeY });
+    ribbon.measure({ from: path.first - path.step * 0.55, to: path.width + (m.H * CROSSING) / 4, height: screen, y: routeY });
   }
 
   function measure() {
