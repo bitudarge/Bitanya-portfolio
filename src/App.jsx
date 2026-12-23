@@ -7,6 +7,7 @@ import { Contact } from "./sections/Contact";
 import { Header } from "./sections/Header";
 import { Gate } from "./sections/Gate";
 import { createScroll } from "./world/scroll";
+import { arrival, leave } from "./place";
 
 const SEEN = "sky-open";
 const FAR = 1.6;
@@ -31,7 +32,12 @@ export default function App() {
   const engine = useRef(null);
 
   useEffect(() => {
-    if (plain) return;
+    if (plain) {
+      const { y, el } = arrival();
+      if (y !== null) window.scrollTo(0, y);
+      else el?.scrollIntoView();
+      return;
+    }
     const root = rootRef.current;
     const scroll = createScroll(root);
     const lenis = new Lenis({ autoRaf: false, lerp: 0.09, virtualScroll: (e) => onInput(e) });
@@ -128,12 +134,13 @@ export default function App() {
       });
       measure();
       ["[data-inner]", "[data-track]", "#projects", "#involvement"].forEach((s) => observer.observe(root.querySelector(s)));
-      const linked = document.getElementById(window.location.hash.slice(1));
-      if (linked) go(linked, { immediate: true });
+      const { y, el } = arrival();
+      if (y !== null) lenis.scrollTo(y, { immediate: true, force: true });
+      else if (el) go(el, { immediate: true });
       scroll.update(performance.now(), 1);
       await stage.warm();
       if (stopped) return;
-      Object.assign(veil, { to: 0, rate: linked || sessionStorage.getItem(SEEN) ? 1 : 1 / 2.2 });
+      Object.assign(veil, { to: 0, rate: el || y !== null || sessionStorage.getItem(SEEN) ? 1 : 1 / 2.2 });
       sessionStorage.setItem(SEEN, "1");
       setLoading(false);
       lenis.start();
@@ -168,7 +175,7 @@ export default function App() {
   }, []);
 
   return (
-    <div ref={rootRef} className="site" data-plain={plain ? "" : undefined} data-loading={loading ? "" : undefined}>
+    <div ref={rootRef} onClick={leave} className="site" data-plain={plain ? "" : undefined} data-loading={loading ? "" : undefined}>
       <div data-backdrop className="backdrop" />
       <Header onGo={onGo} />
       <main>

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import styles from "./Journal.module.css";
 import { POSTS } from "./posts";
+import { lastPlace } from "../place";
 
 // One page serves both /journal and /journal/<slug> (see the rewrites in
 // vercel.json and vite.config.js), so the path decides what to render.
@@ -39,10 +40,23 @@ export function Journal() {
   );
 }
 
+/** Back to the card on the portfolio that led here, if one did. */
+function Return() {
+  const place = lastPlace();
+  return (
+    place && (
+      <a className={styles.back} href={`/#${place.card}`}>
+        &larr; Back to {place.from}
+      </a>
+    )
+  );
+}
+
 function PostList() {
   const [featured, ...rest] = POSTS;
   return (
     <>
+      <Return />
       <h1 className={styles.listTitle}>Journal</h1>
 
       <a
@@ -88,9 +102,12 @@ function Post({ post }) {
   const next = POSTS[(POSTS.indexOf(post) + 1) % POSTS.length];
   return (
     <article className={styles.article}>
-      <a className={styles.back} href="/journal">
-        &larr; All posts
-      </a>
+      <nav className={styles.ways} aria-label="Back">
+        <Return />
+        <a className={styles.back} href="/journal">
+          {lastPlace() ? "All posts" : "← All posts"}
+        </a>
+      </nav>
       <h1 className={styles.postTitle}>{post.title}</h1>
       <p className={styles.dek}>{post.summary}</p>
       <div className={styles.prose}>
@@ -102,6 +119,7 @@ function Post({ post }) {
           <span className={styles.nextTitle}>{next.title} &rarr;</span>
         </a>
       )}
+      <Return />
     </article>
   );
 }
