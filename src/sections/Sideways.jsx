@@ -12,6 +12,8 @@ const FACTS = [
   ["140", "members in the Data Analytics Club I founded"],
 ];
 
+const logoOf = (tool) => getImageUrl(`tools/${tool.toLowerCase().replace(" ", "-")}.svg`);
+
 const ROLES = [...history].sort((a, b) => a.start.localeCompare(b.start));
 
 // Left in vw, top in %, width in vw.
@@ -85,7 +87,7 @@ export function Sideways({ plain, loading }) {
               <ul className={styles.tools} aria-label="Tools">
                 {TOOLS.map((tool) => (
                   <li key={tool}>
-                    <img src={getImageUrl(`tools/${tool.toLowerCase().replace(" ", "-")}.svg`)} alt="" width="24" height="24" />
+                    <img src={logoOf(tool)} alt="" width="24" height="24" />
                     {tool}
                   </li>
                 ))}
@@ -106,7 +108,7 @@ export function Sideways({ plain, loading }) {
             </svg>
             <h2 className="heading">Experience</h2>
             <ol className={styles.roles}>
-              {ROLES.map(({ id, org, role, start, end }) => (
+              {ROLES.map(({ id, org, role, start, end, summary, tools }) => (
                 <li key={id} data-stop>
                   <div>
                     <h3>{role}</h3>
@@ -114,6 +116,14 @@ export function Sideways({ plain, loading }) {
                     <p className={styles.dates}>
                       {month(start)} – {month(end)}
                     </p>
+                    <p className={styles.summary}>{summary}</p>
+                    <ul className={styles.used} aria-label="Tools used">
+                      {tools.map((tool) => (
+                        <li key={tool}>
+                          <img src={logoOf(tool)} alt={tool} title={tool} width="28" height="28" />
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </li>
               ))}

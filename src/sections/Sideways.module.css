@@ -159,7 +159,7 @@
 }
 
 .experience {
-  --step: clamp(290px, 38vw, 620px);
+  --step: clamp(400px, 50vw, 860px);
   padding: 0 52vw 0 var(--pad);
 }
 
@@ -176,7 +176,7 @@
   list-style: none;
 }
 
-.roles li {
+.roles > li {
   position: relative;
   width: var(--step);
 }
@@ -187,10 +187,10 @@
   position: absolute;
   bottom: calc(100% - var(--y, 50%) + 76px);
   left: 0;
-  width: calc(var(--step) - 28px);
+  width: calc(var(--step) - clamp(28px, 6vw, 110px));
 }
 
-.roles li:nth-child(even) div {
+.roles > li:nth-child(even) div {
   top: calc(var(--y, 50%) + 52px);
   bottom: auto;
 }
@@ -214,6 +214,39 @@
 .dates {
   color: var(--color-text-muted);
   font-size: 0.95rem;
+}
+
+.summary {
+  max-width: 30em;
+  margin-top: clamp(6px, 1.2svh, 12px);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.used {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(8px, 1.4svh, 14px);
+  list-style: none;
+}
+
+.used img {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Short laptop windows: text sits closer to the flight path. */
+@media (max-height: 719px) and (min-width: 701px) {
+  .roles div {
+    bottom: calc(100% - var(--y, 50%) + 60px);
+  }
+  .roles > li:nth-child(even) div {
+    top: calc(var(--y, 50%) + 40px);
+  }
 }
 
 /* Reduced motion, no WebGL or a very short screen: an ordinary page. */
@@ -259,7 +292,7 @@
   margin-top: 40px;
   padding: 0;
 }
-:global([data-plain]) .roles li,
+:global([data-plain]) .roles > li,
 :global([data-plain]) .roles div {
   width: auto;
 }
@@ -270,8 +303,17 @@
   order: -1;
 }
 
-/* The first screen of About on a phone is the heading with the portrait. */
 @media (max-width: 700px) {
+  /* The flight path runs high here (scroll.js), so all the text goes below it. */
+  .experience {
+    --step: min(88vw, 360px);
+  }
+  .roles div,
+  .roles > li:nth-child(even) div {
+    top: calc(var(--y, 28%) + 44px);
+    bottom: auto;
+  }
+  /* The first screen of About is the heading with the portrait. */
   .about {
     grid-template-rows: 1fr auto auto 1fr;
     padding-top: 80px;
