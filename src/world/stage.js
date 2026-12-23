@@ -87,7 +87,7 @@ export function createStage({ host, root, lite }) {
   /** Where the bee should be: the clouds, the flight path, or the nearest perch. */
   function choosePerch(t, s) {
     const small = W < 700 ? 0.74 : 1;
-    if (s.crossing > 0.12 && s.crossing < 0.96) {
+    if (s.crossing > 0.12 && s.crossing < 0.88) {
       const k = s.crossing;
       return {
         x: W * (0.5 + Math.sin(k * 7) * 0.2),
