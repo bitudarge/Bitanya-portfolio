@@ -15,8 +15,8 @@
   },
   {
     "title": "CampusEX",
-    "imageSrc": "projects/campusex-site.webp",
-    "description": "A student-only marketplace for buying and selling on campus.",
+    "imageSrc": "projects/campusex-logo.webp",
+    "description": "A student-only marketplace for buying and selling on campus. I was mostly the product manager on this one.",
     "skills": [
       "Next.js",
       "React",

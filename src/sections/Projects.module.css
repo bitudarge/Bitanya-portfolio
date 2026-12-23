@@ -74,8 +74,8 @@
 }
 
 .grid .skills {
-  color: var(--color-text-muted);
   font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .links {
