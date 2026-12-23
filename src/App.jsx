@@ -11,9 +11,10 @@ import { createScroll } from "./world/scroll";
 const SEEN = "sky-open";
 const FAR = 1.6;
 // How long the page takes to carry itself through the clouds, in seconds.
-const CROSSING = 1.7;
+const CROSSING = 2.1;
 
-const glide = (v) => (v < 0.5 ? 2 * v * v : 1 - 2 * (1 - v) ** 2);
+/** Eases to a stop from a starting speed, where 1 covers the distance in the given time. */
+const glide = (speed) => (v) => speed * v * (1 - v) ** 2 + v * v * (3 - 2 * v);
 const ease = (v) => v * v * (3 - 2 * v);
 
 function canFly() {
@@ -44,20 +45,25 @@ export default function App() {
     history.scrollRestoration = "manual";
 
     // Once the scroll enters the clouds it goes all the way through, so they
-    // never sit half closed. Touch scrolling is left to finish by itself first.
+    // never sit half closed. It takes over at the speed the page already has.
+    // Touch scrolling is left to finish by itself first.
     let still = 0;
+    let speed = 0;
     let lastY = 0;
     function carry(dt) {
       const { m, heading, pointer } = scroll.state;
       const y = window.scrollY;
       still = Math.abs(y - lastY) > 0.5 || (pointer.active && pointer.touch) ? 0 : still + dt;
+      speed += ((y - lastY) / Math.max(dt, 0.001) - speed) * 0.4;
       lastY = y;
       const edge = m.H * 0.03;
       if (lenis.isLocked || veil.to || y < m.distance + edge || y > m.end - edge) return;
       if (lenis.isScrolling !== "smooth" && still < 0.12) return;
       const to = heading > 0 ? m.end : m.distance;
-      const duration = CROSSING * Math.max(0.4, Math.abs(to - y) / (m.end - m.distance));
-      lenis.scrollTo(to, { duration, easing: glide, lock: true, force: true });
+      const pace = Math.max(0, speed / (to - y));
+      // Past 2.5 the curve would overshoot, so a fast flick gets a shorter glide.
+      const duration = Math.min(CROSSING * Math.max(0.4, Math.abs(to - y) / (m.end - m.distance)), 2.5 / pace);
+      lenis.scrollTo(to, { duration, easing: glide(pace * duration), lock: true, force: true });
     }
 
     function measure() {
