@@ -3,19 +3,21 @@ import story from "../data/involvementStory.json";
 import { getImageUrl } from "../utils";
 import { Cloud } from "./Cloud";
 
-// Width in % of the column, the side it leans to, then how far it drifts.
+// One per story: its column, width in % of that column, the side it leans to,
+// then how far it drifts. The last four swap sides to keep IBM TechXchange and
+// Chicago Data Night, where the outfit is the same, well apart.
 const SPOTS = [
-  [100, "start", 0.35],
-  [74, "end", 0.15],
-  [68, "end", 0.12],
-  [100, "start", 0.4],
-  [88, "start", 0.3],
-  [66, "start", 0.12],
-  [62, "end", 0.35],
-  [80, "end", 0.25],
+  [0, 100, "start", 0.35],
+  [1, 74, "end", 0.15],
+  [0, 64, "end", 0.12],
+  [1, 100, "start", 0.4],
+  [1, 62, "end", 0.3],
+  [0, 88, "start", 0.12],
+  [1, 70, "start", 0.35],
+  [0, 100, "start", 0.25],
 ];
 
-const COLUMNS = [0, 1].map((side) => story.map((item, i) => ({ item, i })).filter(({ i }) => i % 2 === side));
+const COLUMNS = [0, 1].map((side) => story.map((item, i) => ({ item, i })).filter(({ i }) => SPOTS[i][0] === side));
 
 export function Photos() {
   return (
@@ -29,9 +31,9 @@ export function Photos() {
         {COLUMNS.map((column, side) => (
           <ul key={side}>
             {column.map(({ item, i }) => {
-              const [width, lean, depth] = SPOTS[i];
+              const [, width, lean, depth] = SPOTS[i];
               return (
-                <li key={item.title} data-float={depth} data-host style={{ "--width": `${width}%`, alignSelf: lean }}>
+                <li key={item.title} data-float={depth} data-host style={{ "--width": `${width}%`, alignSelf: lean, order: i }}>
                   <i className="perch" data-perch data-size="84" data-yaw="-0.5" style={{ right: "10%", top: "-12px" }} />
                   <img src={getImageUrl(item.src)} alt="" width={item.size[0]} height={item.size[1]} loading="lazy" />
                   <div className={styles.note}>

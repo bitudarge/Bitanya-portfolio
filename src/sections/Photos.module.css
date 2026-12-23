@@ -92,11 +92,13 @@
 }
 
 @media (max-width: 760px) {
+  /* One list, in the order of the stories instead of column by column. */
   .columns {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 64px;
   }
-  .columns ul:last-child {
-    padding-top: 0;
+  .columns ul {
+    display: contents;
   }
 }
